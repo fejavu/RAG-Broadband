@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# Locally vendored dependencies (no pip inside the sandbox)
+.pylibs/
+.tmp/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Raw/internal data (never publish without anonymization)
+data/raw/
+data/corpus/
+data/eval/
+data/derived/
+data/index/
+.qdrant/
+
+# Runtime
+*.log
+traces.db
+eval_reports/
+reports/
