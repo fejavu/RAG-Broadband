@@ -33,9 +33,10 @@ dev = [
 
 [project.scripts]
 ragbot-build = "ragbot.ingest.build:main"
-ragbot-index = "ragbot.index.build:main"
-ragbot-eval = "ragbot.eval.run:main"
-ragbot-serve = "ragbot.serve.app:main"
+ragbot-index = "ragbot.index.bm25:main"
+ragbot-eval = "ragbot.eval.retrieval:main"
+ragbot-eval-ablation = "ragbot.eval.ablation:main"
+# ragbot-serve will be added back in Phase 5 once ragbot.serve.app exists.
 
 [tool.setuptools.packages.find]
 where = ["src"]

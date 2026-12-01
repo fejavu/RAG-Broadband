@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: install
+        run: pip install -e ".[dev]"
+
+      - name: unit tests
+        run: python -m pytest -q
+
+      # 允许先失败：M1 代码的历史风格问题会在阶段 0 之后逐步清理
+      - name: ruff
+        run: python -m ruff check src tests
+        continue-on-error: true

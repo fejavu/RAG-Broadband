@@ -31,3 +31,9 @@ data/index/
 traces.db
 eval_reports/
 reports/
+
+# Local workspace tooling (sandbox workarounds, not part of the project)
+.gitpublish/
+.githome/
+.ssh/
+.session-dump/
