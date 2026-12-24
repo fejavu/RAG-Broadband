@@ -1,0 +1,17 @@
+pricing.frontierbrief.app {
+    encode gzip zstd
+
+    # 安全响应头（基础加固）
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # SSE 流式接口禁用代理缓冲，确保检索与工具进度帧实时吐到浏览器
+    reverse_proxy web:8000 {
+        flush_interval -1
+        header_up X-Real-IP {remote_host}
+    }
+}

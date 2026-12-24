@@ -1,0 +1,36 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: frontierbrief-pricing-web
+    env_file:
+      - .env
+    environment:
+      RAGBOT_CORPUS: cloud_pricing
+      TRUST_PROXY: "true"
+      TRACE_DB_PATH: /app/runtime_data/traces.db
+    volumes:
+      - ./runtime_data:/app/runtime_data
+      - ./data/public/cloud_pricing:/app/data/public/cloud_pricing:ro
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: frontierbrief-pricing-caddy
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

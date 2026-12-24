@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "verified_at": "2026-12-08",
+  "rules": [
+    {
+      "rule_id": "RULE-DS-OFFPEAK",
+      "provider": "DeepSeek",
+      "category": "discount",
+      "summary": "DeepSeek 高峰时段外享受 50% 错峰折扣",
+      "detail": "高峰时段为周一至周五 01:00–04:00 UTC 与 06:00–10:00 UTC（中国法定节假日除外）；其余非高峰时段输入、缓存命中、输出单价统一 5 折。",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "rule_id": "RULE-ALI-NO-STACK",
+      "provider": "Alibaba Cloud Bailian",
+      "category": "discount_conflict",
+      "summary": "阿里云百炼 Batch 5 折与显式缓存不可叠加",
+      "detail": "Batch 异步任务享受标准价 50% 折扣，但不可与显式缓存（创建 125%、命中 10%）叠加；若同时开启，算费工具必须拦截或二选一。",
+      "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    {
+      "rule_id": "RULE-ALI-TIERED-ALL",
+      "provider": "Alibaba Cloud Bailian",
+      "category": "tiered_billing",
+      "summary": "阿里云百炼阶梯计价按单次请求总输入全量跳档",
+      "detail": "当单次请求的上下文长度进入更高阶梯时，该次请求的全部 Token 均按高阶单价计费，而非仅对超出部分加价。",
+      "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    {
+      "rule_id": "RULE-GEM-2027-HIKE",
+      "provider": "Google Gemini",
+      "category": "effective_date",
+      "summary": "Gemini 3.8 Flash 将于 2027-01-01 起价格翻倍",
+      "detail": "截至 2026-12-31 为 $0.75/$0.075/$3.75（每百万 Token），缓存存储 $0.50/1M/hr；自 2027-01-01 起上调至 $1.50/$0.15/$7.50，缓存存储 $1.00/1M/hr。",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "rule_id": "RULE-OAI-BATCH-SLA",
+      "provider": "OpenAI",
+      "category": "discount",
+      "summary": "OpenAI Batch API 享 5 折但仅限 24 小时异步 SLA",
+      "detail": "实时对话或低延迟场景不可使用 Batch API 计价；仅离线批处理（24 小时内返回）适用 50% 折扣。",
+      "source_url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "rule_id": "RULE-OAI-RESIDENCY",
+      "provider": "OpenAI",
+      "category": "compliance_surcharge",
+      "summary": "OpenAI 指定区域数据驻留加收 10%",
+      "detail": "启用特定区域 Data Residency（如欧盟/美国数据驻留）时，Token 费用整体上浮 10%。",
+      "source_url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "rule_id": "RULE-CN-FILING",
+      "provider": "ALL",
+      "category": "compliance",
+      "summary": "中国大陆面向公众上线的服务必须选用已完成境内备案模型",
+      "detail": "国内合规场景仅允许选用 DeepSeek、腾讯混元（ADP）、阿里云百炼等境内合规通道，严禁将未备案的海外模型（Google Gemini / OpenAI）用于国内面向公众业务。",
+      "source_url": "internal_compliance_policy"
+    },
+    {
+      "rule_id": "RULE-KIMI-CACHE-WRITE",
+      "provider": "Kimi",
+      "category": "discount",
+      "summary": "Kimi Cache Write 不是五折：5 分钟写入 = 1.0× 输入价，1 小时写入 = 2.0×",
+      "detail": "不要把 5 分钟 TTL（5m）当成五折，也不要套用 Anthropic 的 1.25× 缓存写入倍率。K3 系列 Cache Write 按 TTL 分档，相对普通输入价：默认 5 分钟为 1.0×（kimi-k3.1-pro 为 $2 / 1M tokens），1 小时为 2.0×（$4 / 1M tokens）。写入只在前缀首次写入时收取；缓存命中只按 Cached Input 计费（kimi-k3.1-pro 为 $0.20 / 1M，即输入价的 1/10），不再加收写入费。重复请求前缀默认自动缓存，也可通过顶层 cache_control.ttl 显式指定 \"5m\" 或 \"1h\"。",
+      "source_url": "https://platform.kimi.ai/docs/pricing/chat"
+    }
+  ]
+}

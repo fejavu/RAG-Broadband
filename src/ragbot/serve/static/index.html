@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrontierBrief Pricing · 大模型 API 精准算费与合规选型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --ink: #111827;
+      --muted: #525b6b;
+      --border: #e5e7eb;
+      --border-strong: #cbd5e1;
+      --accent: #0f52ba;
+      --accent-hover: #0c4196;
+      --accent-tint: #f0f5ff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      /* 严格 3 档正文字号体系（页头字标与主标题 H1 除外） */
+      --text-h2: 1.25rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 160ms var(--ease-out);
+    }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* 顶部单行导航栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+    .topbar.scrolled {
+      border-bottom-color: var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-family: inherit;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .brand span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+    .nav-tab[aria-selected="true"] {
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      white-space: nowrap;
+    }
+    .nav-text-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 160ms var(--ease-out);
+    }
+    .nav-text-btn:hover {
+      color: var(--ink);
+    }
+    .nav-ext {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-ext:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* 主容器 */
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+    }
+
+    /* 视图 1：价格问答（默认居中工作区，开屏即用） */
+    .ask-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+    .ask-header {
+      margin-bottom: 28px;
+    }
+    .ask-header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .ask-subtitle {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* 提问框（无多余边框嵌套） */
+    .composer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+    .composer:focus-within {
+      background: var(--bg);
+      border-color: var(--accent);
+    }
+    .composer textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: var(--text-body);
+      line-height: 1.6;
+    }
+    .composer textarea::placeholder {
+      color: var(--muted);
+    }
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .composer-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), opacity 160ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .turnstile-slot {
+      margin-top: 12px;
+    }
+
+    /* 常见提问清单（极简 1px 分割线列表，无按钮墙） */
+    .starter-section {
+      margin-top: 40px;
+    }
+    .starter-heading {
+      margin: 0 0 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .starter-list {
+      border-top: 1px solid var(--border);
+    }
+    .starter-item {
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      text-align: left;
+      padding: 14px 4px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: var(--text-body);
+      color: var(--ink);
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .starter-item:hover {
+      background: var(--surface);
+      color: var(--accent);
+    }
+    .starter-title {
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .starter-arrow {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 结果区（渐进式披露：提问 -> 结论 -> 官方链接 -> 默认折叠明细） */
+    .answer-region {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+    .asked-question {
+      font-size: var(--text-h2);
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+
+    .stream-box {
+      background: var(--surface);
+      border-left: 2px solid var(--accent);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .stream-line {
+      margin: 4px 0;
+    }
+
+    .error-note {
+      background: var(--err-bg);
+      color: var(--err);
+      border-left: 3px solid var(--err);
+      padding: 12px 16px;
+      font-size: var(--text-body);
+      margin: 12px 0;
+    }
+
+    /* 正文排版（严格统一正文字号、65ch 阅读宽度） */
+    .prose {
+      font-size: var(--text-body);
+      line-height: 1.72;
+      color: var(--ink);
+    }
+    .prose p,
+    .prose ul,
+    .prose ol {
+      font-size: var(--text-body);
+      margin: 0 0 14px;
+      max-width: 65ch;
+    }
+    .prose ul,
+    .prose ol {
+      padding-left: 1.4em;
+    }
+    .prose li {
+      margin-bottom: 6px;
+    }
+    .prose h2 {
+      font-size: var(--text-h2);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 24px 0 10px;
+      color: var(--ink);
+    }
+    .prose h3 {
+      font-size: var(--text-body);
+      font-weight: 600;
+      margin: 18px 0 8px;
+      color: var(--ink);
+    }
+    .prose blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      max-width: 65ch;
+    }
+    .prose hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+    .prose code {
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--surface);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .prose pre {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+    .prose pre code {
+      font-family: var(--font-mono);
+      background: transparent;
+      padding: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    .prose table,
+    .kb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+    .prose th,
+    .kb-table th {
+      font-weight: 600;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .prose td,
+    .kb-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    /* 相关官方链接 */
+    .sources-block {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .sources-title {
+      margin: 0 0 10px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .sources-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px 16px;
+    }
+    .source-link {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+      color: var(--ink);
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .source-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+    .source-host {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 渐进式披露：默认折叠的工具与检索详情 */
+    details.trace-disclosure {
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    details.trace-disclosure summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 0;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: color 160ms var(--ease-out);
+    }
+    details.trace-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+    details.trace-disclosure summary:hover {
+      color: var(--ink);
+    }
+    details.trace-disclosure summary::after {
+      content: "展开";
+      font-size: var(--text-sm);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.trace-disclosure[open] summary::after {
+      content: "收起";
+    }
+    .trace-body {
+      padding: 4px 0 20px;
+      font-size: var(--text-sm);
+    }
+    .trace-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .trace-metrics strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .trace-section-title {
+      margin: 14px 0 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .tool-trace-item {
+      padding: 12px 14px;
+      background: var(--surface);
+      border-left: 2px solid var(--accent);
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tool-trace-item.intercepted {
+      border-left-color: var(--warn);
+      background: var(--warn-bg);
+    }
+    .chunk-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+    .chunk-list li {
+      margin-bottom: 4px;
+    }
+
+    /* 底部轻量操作栏 */
+    .result-actions {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .text-action {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 160ms var(--ease-out);
+    }
+    .text-action:hover {
+      color: var(--ink);
+    }
+    .text-action.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 视图 2：评测与对比（工程师 / 面试官视图） */
+    .eval-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 88px;
+    }
+    .eval-header {
+      margin-bottom: 24px;
+    }
+    .eval-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    .eval-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-body);
+      max-width: 65ch;
+    }
+
+    .bench-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .bench-cell {
+      padding: 18px 20px 18px 0;
+    }
+    .bench-cell + .bench-cell {
+      padding-left: 20px;
+      border-left: 1px solid var(--border);
+    }
+    .bench-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bench-value {
+      font-size: var(--text-h2);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .bench-cell.best .bench-value {
+      color: var(--accent);
+    }
+    .bench-detail {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .eval-workspace {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .case-controls {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .case-controls label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .select-input {
+      appearance: none;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 28px 6px 10px;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 14px) calc(50% + 1px), calc(100% - 9px) calc(50% + 1px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .case-list {
+      border-top: 1px solid var(--border);
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .case-row {
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      text-align: left;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 140ms var(--ease-out);
+    }
+    .case-row:hover {
+      background: var(--surface);
+    }
+    .case-row.active {
+      background: var(--accent-tint);
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+    .case-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .case-row-status {
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .case-row-q {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 分段控制器（用于切换 A/B/C 评测组） */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+    .seg-btn.active {
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    }
+
+    .grade-line {
+      padding: 10px 14px;
+      font-size: var(--text-sm);
+      margin-bottom: 18px;
+      border-left: 3px solid var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .grade-line.fail {
+      border-left-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .live-mode-bar {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* 收录模型与规则弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17, 24, 39, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-panel {
+      width: min(920px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 24px 28px 28px;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.18);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: var(--text-h2);
+      font-weight: 600;
+    }
+    .modal-note {
+      margin: 0 0 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .kb-section-title {
+      margin: 22px 0 8px;
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 860px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 12px 16px;
+      }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-tab {
+        flex: 1;
+        text-align: center;
+      }
+      .ask-container {
+        padding: 28px 16px 64px;
+      }
+      .eval-container {
+        padding: 24px 16px 64px;
+      }
+      .bench-grid {
+        grid-template-columns: 1fr;
+      }
+      .bench-cell {
+        padding: 14px 0;
+      }
+      .bench-cell + .bench-cell {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .eval-workspace {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .case-list {
+        max-height: 280px;
+      }
+      .modal-panel {
+        padding: 18px 16px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-corpus="cloud_pricing">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" onclick="switchView('ask')">FrontierBrief <span>Pricing</span></button>
+      <div class="nav-tabs" role="tablist" aria-label="视图切换">
+        <button class="nav-tab" id="navAsk" role="tab" aria-selected="true" onclick="switchView('ask')">价格问答</button>
+        <button class="nav-tab" id="navEval" role="tab" aria-selected="false" onclick="switchView('eval')">评测与对比</button>
+      </div>
+      <div class="nav-links">
+        <button class="nav-text-btn" id="kbBtn" onclick="toggleModal(true)">模型与规则表</button>
+        <a class="nav-ext" href="https://frontierbrief.app" target="_blank" rel="noopener noreferrer">FrontierBrief 主站 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 视图 1：价格问答（默认首页，极简渐进式披露） -->
+  <main id="viewAsk" class="view active">
+    <div class="ask-container">
+      <section class="ask-header">
+        <h1>算清每一分大模型 API 成本</h1>
+        <p class="ask-subtitle">输入用量与合规条件，由确定性 Python 引擎计算月费并附官方定价链接，未收录模型绝不编造。</p>
+      </section>
+
+      <section class="composer" aria-label="提问输入框">
+        <textarea
+          id="questionInput"
+          rows="3"
+          placeholder="例如：每月 20M 输入和 5M 输出，要求境内备案且 500K 上下文，哪款官方模型最便宜？"
+        ></textarea>
+        <div id="turnstileBox" class="turnstile-slot"></div>
+        <div class="composer-footer">
+          <span class="composer-meta" id="metaHint">正在加载核验基准日与配额信息...</span>
+          <button class="btn-primary" id="askBtn" onclick="runLiveAsk()">开始测算</button>
+        </div>
+      </section>
+
+      <!-- 答案展示区（空态隐藏，提问后出现在首屏重心） -->
+      <section id="answerSection" class="answer-region" style="display:none;" aria-live="polite"></section>
+
+      <!-- 常见问题即点即问 -->
+      <section class="starter-section" id="starterSection">
+        <h2 class="starter-heading">常见测算问题，点击直接提问</h2>
+        <div class="starter-list" id="starterList"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 视图 2：评测与对比（面向开发者与面试复核） -->
+  <section id="viewEval" class="view" aria-label="评测与对比">
+    <div class="eval-container">
+      <div class="eval-header">
+        <h1>三组方案对比与工具验证</h1>
+        <p>在同一套黄金评测集上横向对比纯 LLM 直出、基础 RAG 无工具与完整版 Agentic RAG（3 个确定性工具与拒答护栏），验证防幻觉收益。</p>
+      </div>
+
+      <div class="bench-grid" id="benchGrid">
+        <div class="bench-cell">
+          <div class="bench-label">Baseline A 纯 LLM 直出</div>
+          <div class="bench-value">42.1%</div>
+          <div class="bench-detail">加载汇总中</div>
+        </div>
+        <div class="bench-cell">
+          <div class="bench-label">Baseline B 基础 RAG 无工具</div>
+          <div class="bench-value">84.2%</div>
+          <div class="bench-detail">加载汇总中</div>
+        </div>
+        <div class="bench-cell best">
+          <div class="bench-label">完整版 C Agentic RAG</div>
+          <div class="bench-value">100.0%</div>
+          <div class="bench-detail">加载汇总中</div>
+        </div>
+      </div>
+
+      <div class="eval-workspace">
+        <div>
+          <div class="case-controls">
+            <label for="caseFilter">黄金题库</label>
+            <select id="caseFilter" class="select-input">
+              <option value="all">全部题目</option>
+              <option value="cost">算费与比价</option>
+              <option value="trap">调价与规则冲突</option>
+              <option value="elig">合规与窗口筛选</option>
+              <option value="refuse">拒答护栏</option>
+            </select>
+          </div>
+          <div class="case-list" id="caseList"></div>
+        </div>
+
+        <div id="evalDetail">
+          <p style="color:var(--muted);">从左侧选择一道题目查看三组对比结果。</p>
+        </div>
+      </div>
+
+      <div class="live-mode-bar">
+        <span>在「价格问答」页发起实时提问时使用的运行模式</span>
+        <select id="liveModeSelect" class="select-input" aria-label="实时提问模式">
+          <option value="agentic_rag">完整版 C：Agentic RAG + 3 个确定性工具</option>
+          <option value="basic_rag">Baseline B：基础 RAG（无工具）</option>
+          <option value="direct">Baseline A：纯 LLM 直出</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- 收录模型与规则速查弹窗 -->
+  <div class="modal-backdrop" id="kbModal" role="dialog" aria-modal="true" aria-labelledby="kbModalTitle" onclick="if(event.target===this)toggleModal(false)">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="kbModalTitle">收录模型与计费规则</h2>
+        <button class="text-action" onclick="toggleModal(false)">关闭</button>
+      </div>
+      <div id="kbModalContent">加载中...</div>
+    </div>
+  </div>
+
+  <script>
+    // 基于 OpenRouter 与开发者真实高频选型场景精选的即点即问问题
+    const STARTER_QUESTIONS = [
+      {
+        label: "境内合规且上下文至少 500K 的主流模型，每月 20M 输入 + 5M 输出哪款最便宜？",
+        prompt: "境内合规且上下文至少 500K Token 的所有模型里，每月 20M 输入 + 5M 输出（无缓存、高峰时段），按 7.2 汇率折算人民币排序，哪款最便宜？比第二名省多少人民币？"
+      },
+      {
+        label: "DeepSeek Flash 100M 输入 + 20M 输出，60% 缓存命中 + 非高峰时段月费多少？",
+        prompt: "我们每月大概有 100M 输入 Token 和 20M 输出 Token，缓存命中率 60%，全在非高峰时段跑 deepseek-flash，一个月大概要多少美元？"
+      },
+      {
+        label: "Gemini 3.8 Flash 在 2026 年 12 月与 2027 年 1 月账单分别要多少钱？",
+        prompt: "如果用 gemini-3.8-flash，每月 50M 输入、10M 输出（无缓存），2026 年 12 月账单和 2027 年 1 月账单分别要花多少钱？"
+      },
+      {
+        label: "阿里云百炼 Batch 5 折和 80% 显式缓存能不能同时叠加？",
+        prompt: "阿里云百炼的 qwen4-max-intl，我能不能同时开 Batch 5 折和 80% 显式缓存来算月费？"
+      },
+      {
+        label: "Kimi K3.1 Pro 写入 10M 缓存，5 分钟 TTL 和 1 小时 TTL 分别多少钱？",
+        prompt: "如果用 kimi-k3.1-pro 每月只显式写入 10M Token 的缓存（常规输入输出暂不计），选 5 分钟 TTL 和 1 小时 TTL 分别要花多少美元？"
+      }
+    ];
+
+    let META = null;
+    let ACTIVE_VIEW = "ask";
+    let SELECTED_CASE_ID = null;
+    let ACTIVE_COMPARE_MODE = "agentic_rag";
+    let ABLATION_CACHE = {};
+    let LAST_LIVE_QUESTION = "";
+    let LAST_LIVE_RESULT = null;
+    let TURNSTILE_TOKEN = "";
+    let TURNSTILE_WIDGET_ID = null;
+    let FEEDBACK_SENT = {};
+
+    // 滚动后为顶部导航增加 1px 底部分隔线
+    window.addEventListener("scroll", () => {
+      document.getElementById("topbar").classList.toggle("scrolled", window.scrollY > 8);
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") toggleModal(false);
+    });
+
+    document.getElementById("questionInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        runLiveAsk();
+      }
+    });
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (s.startsWith("https://") || s.startsWith("http://")) return s;
+      return "";
+    }
+
+    function formatHost(url) {
+      try {
+        const u = new URL(url);
+        return u.hostname + (u.pathname.length > 1 ? u.pathname : "");
+      } catch (e) {
+        return url;
+      }
+    }
+
+    function formatInline(text) {
+      const codeTokens = [];
+      let s = escapeHtml(text).replace(/`([^`]+)`/g, (m, code) => {
+        const idx = codeTokens.length;
+        codeTokens.push(`<code>${code}</code>`);
+        return `@@CODE_${idx}@@`;
+      });
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, label, href) => {
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      });
+      return s.replace(/@@CODE_(\d+)@@/g, (m, idx) => codeTokens[Number(idx)] || "");
+    }
+
+    function renderMarkdown(md) {
+      if (!md) return "<p style='color:var(--muted)'>暂无可展示内容。</p>";
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let inCode = false;
+      let codeLines = [];
+      let tableLines = [];
+      let listTag = "";
+
+      function closeList() {
+        if (listTag) {
+          out.push(`</${listTag}>`);
+          listTag = "";
+        }
+      }
+      function flushTable() {
+        if (tableLines.length >= 2) {
+          const splitRow = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+          const headers = splitRow(tableLines[0]);
+          let html = "<div class='table-wrap'><table><thead><tr>" +
+            headers.map((h) => `<th>${formatInline(h)}</th>`).join("") +
+            "</tr></thead><tbody>";
+          const startIdx = /^[\s|:-]+$/.test(tableLines[1]) ? 2 : 1;
+          for (let i = startIdx; i < tableLines.length; i++) {
+            const cols = splitRow(tableLines[i]);
+            html += "<tr>" + cols.map((c) => `<td>${formatInline(c)}</td>`).join("") + "</tr>";
+          }
+          html += "</tbody></table></div>";
+          out.push(html);
+        }
+        tableLines = [];
+      }
+
+      for (const raw of lines) {
+        const trimmed = raw.trim();
+        if (trimmed.startsWith("```")) {
+          closeList();
+          flushTable();
+          if (!inCode) {
+            inCode = true;
+            codeLines = [];
+          } else {
+            out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+            inCode = false;
+          }
+          continue;
+        }
+        if (inCode) {
+          codeLines.push(raw);
+          continue;
+        }
+        if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+          closeList();
+          tableLines.push(trimmed);
+          continue;
+        } else {
+          flushTable();
+        }
+        if (!trimmed) {
+          closeList();
+          continue;
+        }
+        if (trimmed === "---") {
+          closeList();
+          out.push("<hr />");
+          continue;
+        }
+        if (trimmed.startsWith("### ")) {
+          closeList();
+          out.push(`<h3>${formatInline(trimmed.slice(4))}</h3>`);
+          continue;
+        }
+        if (trimmed.startsWith("## ") || trimmed.startsWith("# ")) {
+          closeList();
+          out.push(`<h2>${formatInline(trimmed.replace(/^#{1,2}\s+/, ""))}</h2>`);
+          continue;
+        }
+        if (trimmed.startsWith("> ")) {
+          closeList();
+          out.push(`<blockquote>${formatInline(trimmed.slice(2))}</blockquote>`);
+          continue;
+        }
+        if (/^[-*]\s+/.test(trimmed)) {
+          if (listTag !== "ul") {
+            closeList();
+            out.push("<ul>");
+            listTag = "ul";
+          }
+          out.push(`<li>${formatInline(trimmed.replace(/^[-*]\s+/, ""))}</li>`);
+          continue;
+        }
+        if (/^\d+\.\s+/.test(trimmed)) {
+          if (listTag !== "ol") {
+            closeList();
+            out.push("<ol>");
+            listTag = "ol";
+          }
+          out.push(`<li>${formatInline(trimmed.replace(/^\d+\.\s+/, ""))}</li>`);
+          continue;
+        }
+        closeList();
+        out.push(`<p>${formatInline(trimmed)}</p>`);
+      }
+      closeList();
+      flushTable();
+      if (inCode) out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+      return out.join("\n");
+    }
+
+    function collectOfficialSources(trace) {
+      const seen = new Set();
+      const sources = [];
+      const push = (label, url) => {
+        const clean = safeUrl(url);
+        if (!clean || seen.has(clean)) return;
+        seen.add(clean);
+        sources.push({ label: label || formatHost(clean), url: clean });
+      };
+
+      (trace.tool_calls || []).forEach((tc) => {
+        const res = tc.ok && tc.observation && tc.observation.result;
+        if (!res) return;
+        if (res.source_url) push(res.display_name || res.model_id || "官方定价页", res.source_url);
+        (res.ranked_models || []).forEach((m) => push(m.display_name || m.model_id, m.source_url));
+        (res.eligible_models || []).forEach((m) => push(m.display_name || m.model_id, m.source_url));
+      });
+
+      (trace.retrieved_chunks || []).forEach((c) => {
+        if (c.source_url) push(c.ref_id || "官方依据", c.source_url);
+      });
+
+      return sources;
+    }
+
+    function renderSourcesBlock(trace) {
+      const sources = collectOfficialSources(trace);
+      if (sources.length === 0) return "";
+      const items = sources.map((s) => `
+        <li>
+          <a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">
+            <span>${escapeHtml(s.label)} ↗</span>
+            <span class="source-host">${escapeHtml(formatHost(s.url))}</span>
+          </a>
+        </li>
+      `).join("");
+      return `
+        <div class="sources-block">
+          <h3 class="sources-title">相关官方定价与规则来源</h3>
+          <ul class="sources-list">${items}</ul>
+        </div>
+      `;
+    }
+
+    function renderTraceDisclosure(trace) {
+      const tools = trace.tool_calls || [];
+      const chunks = trace.retrieved_chunks || [];
+      const summaryLabel = `查看计算过程、工具调用（${tools.length} 次）与检索依据（${chunks.length} 条）`;
+
+      const toolsHtml = tools.length === 0
+        ? `<p style="color:var(--muted);margin:0;">本次未调用外部工具。</p>`
+        : tools.map((tc, i) => {
+            const argsStr = typeof tc.arguments === "string"
+              ? tc.arguments
+              : JSON.stringify(tc.arguments, null, 2);
+            let outObj = tc.ok
+              ? (tc.observation && tc.observation.result)
+              : { error: tc.observation && tc.observation.error };
+            if (tc.ok && tc.tool_name === "check_model_eligibility" && outObj) {
+              outObj = {
+                status: outObj.status,
+                message: outObj.message,
+                eligible_count: outObj.eligible_count,
+                eligible_models: (outObj.eligible_models || []).map((m) => m.model_id),
+                rejected_count: (outObj.rejected_models || []).length
+              };
+            }
+            const statusText = tc.ok ? "OK" : "规则冲突已拦截";
+            const cls = tc.ok ? "tool-trace-item" : "tool-trace-item intercepted";
+            return `<div class="${cls}">#${i + 1} [步骤 ${escapeHtml(tc.step)}] ${escapeHtml(tc.tool_name)} · ${statusText}\n入参: ${escapeHtml(argsStr)}\n返回: ${escapeHtml(JSON.stringify(outObj, null, 2))}</div>`;
+          }).join("");
+
+      const chunksHtml = chunks.length === 0
+        ? `<p style="color:var(--muted);margin:0;">无检索切片。</p>`
+        : `<ol class="chunk-list">` + chunks.map((c) =>
+            `<li><strong>${escapeHtml(c.ref_id)}</strong> (相关度 ${escapeHtml(c.score)}) ${escapeHtml(c.preview)}</li>`
+          ).join("") + `</ol>`;
+
+      const providerTxt = trace.llm_provider
+        ? `${trace.llm_provider}${trace.llm_model ? " / " + trace.llm_model : ""}`
+        : "未记录";
+
+      return `
+        <details class="trace-disclosure">
+          <summary>${summaryLabel}</summary>
+          <div class="trace-body">
+            <div class="trace-metrics">
+              <span>运行模式：<strong>${escapeHtml(trace.mode)}</strong></span>
+              <span>模型：<strong>${escapeHtml(providerTxt)}</strong></span>
+              <span>LLM 轮数：<strong>${trace.llm_steps || 0}</strong></span>
+              <span>Tokens：<strong>${trace.prompt_tokens || 0} + ${trace.completion_tokens || 0}</strong></span>
+              <span>估算成本：<strong>¥${Number(trace.estimated_cost_cny || 0).toFixed(4)}</strong></span>
+              <span>耗时：<strong>${Math.round(trace.latency_ms || 0)} ms</strong></span>
+            </div>
+            <div class="trace-section-title">确定性工具调用轨迹</div>
+            ${toolsHtml}
+            <div class="trace-section-title">检索命中的知识切片</div>
+            ${chunksHtml}
+          </div>
+        </details>
+      `;
+    }
+
+    function renderAskResult() {
+      const section = document.getElementById("answerSection");
+      if (!LAST_LIVE_QUESTION && !LAST_LIVE_RESULT) {
+        section.style.display = "none";
+        section.innerHTML = "";
+        return;
+      }
+      section.style.display = "block";
+      if (LAST_LIVE_RESULT && LAST_LIVE_RESULT.error) {
+        section.innerHTML = `
+          <h2 class="asked-question">${escapeHtml(LAST_LIVE_QUESTION)}</h2>
+          <div class="error-note">${escapeHtml(LAST_LIVE_RESULT.error)}</div>
+        `;
+        return;
+      }
+      if (!LAST_LIVE_RESULT) return;
+
+      const traceId = LAST_LIVE_RESULT.trace_id || "";
+      const voted = FEEDBACK_SENT[traceId];
+      const fbHtml = traceId
+        ? `<div class="action-group">
+            <span>${voted ? "已记录反馈" : "这个结果有帮助吗？"}</span>
+            <button type="button" class="text-action ${voted === 1 ? 'active' : ''}" data-fb-trace="${escapeHtml(traceId)}" data-fb-vote="1">有用</button>
+            <button type="button" class="text-action ${voted === -1 ? 'active' : ''}" data-fb-trace="${escapeHtml(traceId)}" data-fb-vote="-1">有误</button>
+          </div>`
+        : `<div class="action-group"></div>`;
+
+      section.innerHTML = `
+        <h2 class="asked-question">${escapeHtml(LAST_LIVE_QUESTION)}</h2>
+        <div class="prose">${renderMarkdown(LAST_LIVE_RESULT.answer)}</div>
+        ${renderSourcesBlock(LAST_LIVE_RESULT)}
+        ${renderTraceDisclosure(LAST_LIVE_RESULT)}
+        <div class="result-actions">
+          ${fbHtml}
+          <div class="action-group">
+            <button type="button" class="text-action" id="copyBtn" onclick="copyLastAnswer(this)">复制结论</button>
+            <button type="button" class="text-action" onclick="resetAskView()">清空重问</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyLastAnswer(btn) {
+      if (!LAST_LIVE_RESULT || !LAST_LIVE_RESULT.answer || !navigator.clipboard) return;
+      navigator.clipboard.writeText(LAST_LIVE_RESULT.answer).then(() => {
+        if (!btn) return;
+        btn.textContent = "已复制";
+        setTimeout(() => { btn.textContent = "复制结论"; }, 1600);
+      }).catch(() => {});
+    }
+
+    function resetAskView() {
+      LAST_LIVE_QUESTION = "";
+      LAST_LIVE_RESULT = null;
+      document.getElementById("questionInput").value = "";
+      document.getElementById("starterSection").style.display = "block";
+      renderAskResult();
+      document.getElementById("questionInput").focus();
+    }
+
+    function askStarter(index) {
+      const item = STARTER_QUESTIONS[index];
+      if (!item) return;
+      document.getElementById("questionInput").value = item.prompt;
+      runLiveAsk();
+    }
+
+    function switchView(view) {
+      ACTIVE_VIEW = view;
+      document.getElementById("viewAsk").classList.toggle("active", view === "ask");
+      document.getElementById("viewEval").classList.toggle("active", view === "eval");
+      document.getElementById("navAsk").setAttribute("aria-selected", String(view === "ask"));
+      document.getElementById("navEval").setAttribute("aria-selected", String(view === "eval"));
+      if (view === "eval" && !SELECTED_CASE_ID && META && META.cases.length > 0) {
+        selectCase(META.cases.find((c) => c.id === "PUB-06") ? "PUB-06" : META.cases[0].id);
+      }
+    }
+
+    async function sendFeedback(traceId, vote) {
+      if (!traceId) return;
+      try {
+        const resp = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ trace_id: traceId, vote })
+        });
+        if (resp.ok) {
+          FEEDBACK_SENT[traceId] = vote;
+          renderAskResult();
+        }
+      } catch (e) {}
+    }
+
+    function loadTurnstileWidget(siteKey) {
+      if (!siteKey) return;
+      window.onTurnstileReady = () => {
+        if (!window.turnstile) return;
+        TURNSTILE_WIDGET_ID = window.turnstile.render("#turnstileBox", {
+          sitekey: siteKey,
+          theme: "light",
+          callback: (token) => { TURNSTILE_TOKEN = token || ""; },
+          "expired-callback": () => { TURNSTILE_TOKEN = ""; },
+          "error-callback": () => { TURNSTILE_TOKEN = ""; }
+        });
+      };
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileReady&render=explicit";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    async function runLiveAsk() {
+      const q = document.getElementById("questionInput").value.trim();
+      if (!q) {
+        document.getElementById("questionInput").focus();
+        return;
+      }
+      const mode = document.getElementById("liveModeSelect").value || "agentic_rag";
+      const btn = document.getElementById("askBtn");
+      const section = document.getElementById("answerSection");
+      btn.disabled = true;
+      btn.textContent = "测算中...";
+      LAST_LIVE_QUESTION = q;
+      LAST_LIVE_RESULT = null;
+      section.style.display = "block";
+      document.getElementById("starterSection").style.display = "none";
+
+      const steps = ["正在检索官方定价与规则..."];
+      const paintProgress = () => {
+        section.innerHTML = `
+          <h2 class="asked-question">${escapeHtml(q)}</h2>
+          <div class="stream-box">${steps.map((s) => `<div class="stream-line">${escapeHtml(s)}</div>`).join("")}</div>
+        `;
+      };
+      paintProgress();
+
+      try {
+        const resp = await fetch("/api/ask/stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: q,
+            mode,
+            corpus: "cloud_pricing",
+            turnstile_token: TURNSTILE_TOKEN
+          })
+        });
+        if (!resp.ok) {
+          let detail = `请求失败（HTTP ${resp.status}）`;
+          try {
+            const errJson = await resp.json();
+            detail = errJson.detail || detail;
+          } catch (e) {}
+          LAST_LIVE_RESULT = { error: detail };
+          return;
+        }
+        if (!resp.body) {
+          LAST_LIVE_RESULT = { error: "当前浏览器不支持流式响应读取。" };
+          return;
+        }
+
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+        let doneReceived = false;
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const blocks = buffer.split("\n\n");
+          buffer = blocks.pop() || "";
+
+          for (const block of blocks) {
+            let evType = "message";
+            const dataLines = [];
+            for (const line of block.split("\n")) {
+              if (line.startsWith("event:")) evType = line.slice(6).trim();
+              else if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
+            }
+            const dataLine = dataLines.join("\n");
+            if (!dataLine) continue;
+            let payload = {};
+            try { payload = JSON.parse(dataLine); } catch (e) { continue; }
+
+            if (evType === "retrieval") {
+              steps.push(`已匹配 ${(payload.chunks || []).length} 条相关定价与规则依据`);
+              paintProgress();
+            } else if (evType === "tool_start") {
+              steps.push(`正在调用确定性工具：${payload.tool_name}`);
+              paintProgress();
+            } else if (evType === "tool_result") {
+              steps.push(payload.ok ? `工具 ${payload.tool_name} 返回精确结果` : `工具 ${payload.tool_name} 已拦截规则冲突`);
+              paintProgress();
+            } else if (evType === "done") {
+              LAST_LIVE_RESULT = payload;
+              doneReceived = true;
+            } else if (evType === "error") {
+              LAST_LIVE_RESULT = { error: payload.detail || "执行失败" };
+              doneReceived = true;
+            }
+          }
+        }
+        if (!doneReceived && !LAST_LIVE_RESULT) {
+          LAST_LIVE_RESULT = { error: "连接意外中断，请重试。" };
+        }
+      } catch (err) {
+        LAST_LIVE_RESULT = { error: "网络请求失败：" + err.message };
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "开始测算";
+        if (window.turnstile && TURNSTILE_WIDGET_ID !== null) {
+          try { window.turnstile.reset(TURNSTILE_WIDGET_ID); } catch (e) {}
+          TURNSTILE_TOKEN = "";
+        }
+        renderAskResult();
+        refreshMetaHint();
+      }
+    }
+
+    function classifyGroup(c) {
+      if (c.must_refuse) return "refuse";
+      if (c.category.includes("trap") || c.category.includes("rule") || c.category.includes("conflict")) return "trap";
+      if (c.category.includes("filter") || c.category.includes("limit")) return "elig";
+      return "cost";
+    }
+
+    function renderCaseList(filter = "all") {
+      if (!META) return;
+      const list = META.cases.filter((c) => filter === "all" || classifyGroup(c) === filter);
+      document.getElementById("caseList").innerHTML = list.map((c) => {
+        const p = c.ablation_pass || {};
+        const mark = (k) => p[k] === undefined ? "" : (p[k] ? "✓" : "✗");
+        const statusStr = `A ${mark("direct")} · B ${mark("basic_rag")} · C ${mark("agentic_rag")}`;
+        return `
+          <button type="button" class="case-row ${c.id === SELECTED_CASE_ID ? 'active' : ''}" data-case-id="${escapeHtml(c.id)}">
+            <div class="case-row-top">
+              <span>${escapeHtml(c.id)}</span>
+              <span class="case-row-status">${statusStr}</span>
+            </div>
+            <div class="case-row-q">${escapeHtml(c.question)}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    async function selectCase(caseId) {
+      SELECTED_CASE_ID = caseId;
+      document.querySelectorAll(".case-row").forEach((el) => {
+        el.classList.toggle("active", el.dataset.caseId === caseId);
+      });
+      if (!ABLATION_CACHE[caseId]) {
+        try {
+          const resp = await fetch(`/api/ablation/${encodeURIComponent(caseId)}`);
+          if (resp.ok) {
+            ABLATION_CACHE[caseId] = await resp.json();
+          } else {
+            document.getElementById("evalDetail").innerHTML = `<div class="error-note">加载评测记录失败（HTTP ${escapeHtml(resp.status)}）。</div>`;
+            return;
+          }
+        } catch (err) {
+          document.getElementById("evalDetail").innerHTML = `<div class="error-note">网络错误：${escapeHtml(err.message)}</div>`;
+          return;
+        }
+      }
+      ACTIVE_COMPARE_MODE = "agentic_rag";
+      renderEvalDetail();
+    }
+
+    function renderEvalDetail() {
+      const box = document.getElementById("evalDetail");
+      const data = ABLATION_CACHE[SELECTED_CASE_ID];
+      if (!data) {
+        box.innerHTML = `<p style="color:var(--muted);">从左侧选择一道题目查看三组对比结果。</p>`;
+        return;
+      }
+      const comp = data.comparison || {};
+      const labels = {
+        agentic_rag: "完整版 C：Agentic RAG",
+        basic_rag: "Baseline B：基础 RAG",
+        direct: "Baseline A：纯 LLM 直出"
+      };
+      const segs = ["agentic_rag", "basic_rag", "direct"].map((m) => {
+        const rec = comp[m];
+        const flag = rec ? (rec.grade.passed ? "通过" : "未过") : "";
+        const selected = m === ACTIVE_COMPARE_MODE;
+        return `<button type="button" role="tab" aria-selected="${selected}" class="seg-btn ${selected ? 'active' : ''}" data-compare-mode="${m}">${labels[m]}${flag ? " (" + flag + ")" : ""}</button>`;
+      }).join("");
+
+      const activeRec = comp[ACTIVE_COMPARE_MODE];
+      if (!activeRec) {
+        box.innerHTML = `<div class="segmented">${segs}</div><p style="color:var(--muted);">暂无该组评测记录。</p>`;
+        return;
+      }
+      const passed = activeRec.grade.passed;
+      const reason = (activeRec.grade.reasons || []).join("；");
+      box.innerHTML = `
+        <h2 class="asked-question">${escapeHtml(data.golden.question)}</h2>
+        <div class="segmented" role="tablist">${segs}</div>
+        <div class="grade-line ${passed ? '' : 'fail'}">
+          <strong>${passed ? "评测通过" : "评测未通过"}</strong>：${escapeHtml(reason)}
+        </div>
+        <div class="prose">${renderMarkdown(activeRec.trace.answer)}</div>
+        ${renderSourcesBlock(activeRec.trace)}
+        ${renderTraceDisclosure(activeRec.trace)}
+      `;
+    }
+
+    function toggleModal(open) {
+      document.getElementById("kbModal").classList.toggle("open", open);
+    }
+
+    function populateModal() {
+      if (!META) return;
+      const mRows = META.models.map((m) => {
+        const url = safeUrl(m.source_url);
+        const nameCell = url
+          ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.display_name || m.model_id)} ↗</a>`
+          : escapeHtml(m.display_name || m.model_id);
+        return `<tr>
+          <td>${nameCell}</td>
+          <td>${escapeHtml(m.provider)}</td>
+          <td>${(m.context_window_tokens / 1000).toFixed(0)}K</td>
+          <td>${m.max_concurrency !== null ? escapeHtml(m.max_concurrency) : "未披露"}</td>
+          <td>${m.china_filing_compliant ? "已备案" : "海外"}</td>
+          <td>${escapeHtml(m.currency)} ${m.pricing_per_1m_tokens.input} / ${m.pricing_per_1m_tokens.cache_hit} / ${m.pricing_per_1m_tokens.output}</td>
+        </tr>`;
+      }).join("");
+
+      const rRows = META.rules.map((r) => `<tr>
+        <td>${escapeHtml(r.rule_id)}</td>
+        <td>${escapeHtml(r.provider)}</td>
+        <td>${escapeHtml(r.summary)}</td>
+      </tr>`).join("");
+
+      document.getElementById("kbModalContent").innerHTML = `
+        <p class="modal-note">
+          官方核验日：${escapeHtml(META.verified_at)} · 参考汇率：1 USD = ${escapeHtml(META.fx_reference.USD_to_CNY || 7.2)} CNY · 未收录厂商或未披露并发配额均直接拒答。
+        </p>
+        <div class="kb-section-title">已收录的 ${META.models.length} 款官方模型（每 1M Tokens：输入 / 缓存命中 / 输出）</div>
+        <div class="table-wrap">
+          <table class="kb-table">
+            <thead><tr><th>模型</th><th>厂商</th><th>上下文</th><th>并发上限</th><th>境内合规</th><th>标准单价</th></tr></thead>
+            <tbody>${mRows}</tbody>
+          </table>
+        </div>
+        <div class="kb-section-title">计费与合规硬规则（${META.rules.length} 条）</div>
+        <div class="table-wrap">
+          <table class="kb-table">
+            <thead><tr><th>规则编号</th><th>适用范围</th><th>规则说明</th></tr></thead>
+            <tbody>${rRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderBenchSummary() {
+      const s = (META && META.ablation_summaries) || {};
+      if (!s.direct || !s.basic_rag || !s.agentic_rag) return;
+      document.getElementById("benchGrid").innerHTML = `
+        <div class="bench-cell">
+          <div class="bench-label">Baseline A · 纯 LLM 直出</div>
+          <div class="bench-value">${(s.direct.accuracy * 100).toFixed(1)}%</div>
+          <div class="bench-detail">${s.direct.passed_count}/${s.direct.total_cases} 通过 · 幻觉率 ${(s.direct.hallucination_rate * 100).toFixed(1)}%</div>
+        </div>
+        <div class="bench-cell">
+          <div class="bench-label">Baseline B · 基础 RAG 无工具</div>
+          <div class="bench-value">${(s.basic_rag.accuracy * 100).toFixed(1)}%</div>
+          <div class="bench-detail">${s.basic_rag.passed_count}/${s.basic_rag.total_cases} 通过 · 幻觉率 ${(s.basic_rag.hallucination_rate * 100).toFixed(1)}%</div>
+        </div>
+        <div class="bench-cell best">
+          <div class="bench-label">完整版 C · Agentic RAG + 3 工具</div>
+          <div class="bench-value">${(s.agentic_rag.accuracy * 100).toFixed(1)}%</div>
+          <div class="bench-detail">${s.agentic_rag.passed_count}/${s.agentic_rag.total_cases} 通过 · 幻觉率 ${(s.agentic_rag.hallucination_rate * 100).toFixed(1)}%</div>
+        </div>
+      `;
+    }
+
+    async function refreshMetaHint() {
+      try {
+        const resp = await fetch("/api/health");
+        if (!resp.ok) return;
+        const h = await resp.json();
+        const verified = META && META.verified_at ? META.verified_at : "2026-12-08";
+        document.getElementById("metaHint").textContent =
+          `核验基准 ${verified} · 单 IP 限流 ${h.rate_limit_per_min} 次/分钟 · 今日额度 ¥${Number(h.today_spend_cny || 0).toFixed(3)} / ¥${Number(h.daily_budget_cny || 0).toFixed(2)}`;
+      } catch (e) {}
+    }
+
+    async function init() {
+      document.getElementById("starterList").innerHTML = STARTER_QUESTIONS.map((item, idx) => `
+        <button type="button" class="starter-item" onclick="askStarter(${idx})">
+          <span class="starter-title">${escapeHtml(item.label)}</span>
+          <span class="starter-arrow">提问 ↗</span>
+        </button>
+      `).join("");
+
+      document.getElementById("answerSection").addEventListener("click", (e) => {
+        const fbBtn = e.target.closest("[data-fb-trace]");
+        if (!fbBtn) return;
+        sendFeedback(fbBtn.dataset.fbTrace, Number(fbBtn.dataset.fbVote));
+      });
+
+      document.getElementById("caseList").addEventListener("click", (e) => {
+        const row = e.target.closest("[data-case-id]");
+        if (!row) return;
+        selectCase(row.dataset.caseId);
+      });
+
+      document.getElementById("evalDetail").addEventListener("click", (e) => {
+        const seg = e.target.closest("[data-compare-mode]");
+        if (!seg) return;
+        ACTIVE_COMPARE_MODE = seg.dataset.compareMode;
+        renderEvalDetail();
+      });
+
+      document.getElementById("caseFilter").addEventListener("change", (e) => {
+        renderCaseList(e.target.value);
+      });
+
+      try {
+        const resp = await fetch("/api/meta");
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        META = await resp.json();
+      } catch (err) {
+        document.getElementById("metaHint").textContent = "元信息加载失败，请刷新页面重试";
+        return;
+      }
+      document.getElementById("kbBtn").textContent = `模型 (${META.models.length}) 与规则 (${META.rules.length})`;
+      document.getElementById("metaHint").textContent =
+        `核验基准 ${META.verified_at} · 单 IP 限流 ${META.rate_limit_per_min} 次/分钟 · 今日额度 ¥${Number(META.today_spend_cny || 0).toFixed(3)} / ¥${Number(META.daily_budget_cny || 0).toFixed(2)}`;
+
+      if (META.turnstile_enabled && META.turnstile_site_key) {
+        loadTurnstileWidget(META.turnstile_site_key);
+      }
+      renderBenchSummary();
+      renderCaseList("all");
+      populateModal();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[Unit]
+Description=FrontierBrief Cloud Pricing Collector & Diff Notifier
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/frontierbrief
+Environment=PYTHONPATH=/opt/frontierbrief/src
+EnvironmentFile=/opt/frontierbrief/.env
+ExecStart=/opt/frontierbrief/.venv/bin/python -m ragbot.corpora.cloud_pricing.collector.pipeline --save-snapshots --extract --apply-json --notify --post-apply-cmd "docker compose -f /opt/frontierbrief/docker-compose.yml restart web"
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=600

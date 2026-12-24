@@ -1,0 +1,50 @@
+# 严禁打入公开 Docker 镜像的私有数据、密钥与本地工具
+.git/
+.github/
+.gitpublish/
+.githome/
+.ssh/
+.session-dump/
+.teaching/
+.venv/
+.pylibs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.*
+!.env.example
+*.docx
+traces.db
+runtime_data/
+*.log
+
+# 联通 5G 私有数据与私有解析源码（红线物理隔离）
+data/raw/
+data/corpus/
+data/derived/
+data/index/
+data/eval/
+src/ragbot/corpora/unicom_5g/
+src/ragbot/ingest/
+src/ragbot/retrieve/
+src/ragbot/eval/
+src/ragbot/index/
+src/ragbot/tools/
+src/ragbot/agent/
+src/ragbot/serve/
+src/ragbot/config.py
+src/ragbot/schemas.py
+
+# 采集器本地缓存快照不入镜像
+data/public/cloud_pricing/collector_snapshots/
+
+# 本地文档与测试不需要进生产镜像
+tests/
+docs/
+scripts/
+baseline/
+Agent.md
+SYNC_BOARD.md
