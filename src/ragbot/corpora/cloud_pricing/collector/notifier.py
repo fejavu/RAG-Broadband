@@ -24,7 +24,7 @@ from typing import Any, Literal
 
 import httpx
 
-EventType = Literal["pr_opened", "price_anomaly_alert", "fetch_failed"]
+EventType = Literal["pr_opened", "price_anomaly_alert", "fetch_failed", "zero_models_alert"]
 AuthHeaderMode = Literal["bearer", "hmac"]
 
 

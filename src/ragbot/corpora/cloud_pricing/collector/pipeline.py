@@ -62,6 +62,7 @@ class PipelineRunSummary:
     total_sources: int
     succeeded: int
     failed_sources: list[dict[str, str]] = field(default_factory=list)
+    zero_model_sources: list[dict[str, str]] = field(default_factory=list)
     changed_sources: list[SnapshotDiff] = field(default_factory=list)
     extracted_count: int = 0
     applied_json: bool = False
@@ -78,6 +79,7 @@ class PipelineRunSummary:
             "total_sources": self.total_sources,
             "succeeded": self.succeeded,
             "failed_sources": self.failed_sources,
+            "zero_model_sources": self.zero_model_sources,
             "changed_sources": [d.to_dict() for d in self.changed_sources],
             "extracted_count": self.extracted_count,
             "applied_json": self.applied_json,
@@ -190,14 +192,20 @@ def run_collection_pipeline(
         for src, snap, changed in fetched_pairs:
             if not changed and not force_extract:
                 continue
-            extracted_all.extend(
-                extract_models_from_snapshot(
-                    source=src,
-                    snapshot=snap,
-                    settings=cfg,
-                    http_client=llm_client or http_client,
-                )
+            src_models = extract_models_from_snapshot(
+                source=src,
+                snapshot=snap,
+                settings=cfg,
+                http_client=llm_client or http_client,
             )
+            if src.channel_type == "first_party" and not src_models:
+                summary.zero_model_sources.append({
+                    "source_id": src.source_id,
+                    "provider": src.provider,
+                    "url": src.url,
+                    "reason": "HTTP 200 but extracted 0 models",
+                })
+            extracted_all.extend(src_models)
         summary.extracted_count = len(extracted_all)
         if extracted_all and target_models_path.exists():
             existing_reg = json.loads(target_models_path.read_text(encoding="utf-8"))
@@ -253,6 +261,19 @@ def run_collection_pipeline(
                 f"{f['source_id']} ({f['url']}): {f['error']}" for f in summary.failed_sources
             ],
             action_required="部分官方定价页抓取失败，请检查反爬限制、URL 是否改版或网络连通性。",
+        )
+        summary.notifications.append(asdict(active_notifier.notify(ev)))
+
+    # 3.5 原厂源站 HTTP 200 但抽出 0 款模型告警（杜绝 SPA 空壳/概述页静默过期）
+    if summary.zero_model_sources and send_notifications and active_notifier is not None:
+        ev = WebhookEvent(
+            event_type="zero_models_alert",
+            run_id=run_id,
+            changed_providers=sorted({z["provider"] for z in summary.zero_model_sources}),
+            anomaly_alerts=[
+                f"{z['source_id']} ({z['url']}): {z['reason']}" for z in summary.zero_model_sources
+            ],
+            action_required="原厂官方页返回 200 但结构化抽出 0 款模型，请检查 URL 是否指向概述页或页面结构已改版。",
         )
         summary.notifications.append(asdict(active_notifier.notify(ev)))
 

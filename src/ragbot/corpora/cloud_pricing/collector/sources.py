@@ -12,7 +12,7 @@ DEFAULT_SOURCES_PATH = Path(__file__).resolve().parent / "sources.json"
 
 ChannelType = Literal["first_party", "aggregator"]
 RegionEdition = Literal["cn_mainland", "global_intl"]
-FetchMode = Literal["html", "json_api"]
+FetchMode = Literal["html", "markdown", "json_api"]
 
 
 class PricingSource(BaseModel):

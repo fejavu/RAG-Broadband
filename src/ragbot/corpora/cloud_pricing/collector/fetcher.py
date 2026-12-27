@@ -17,7 +17,9 @@ from ragbot.core.config import REPO_ROOT
 from ragbot.corpora.cloud_pricing.collector.sources import PricingSource
 
 DEFAULT_SNAPSHOT_DIR = REPO_ROOT / "data" / "public" / "cloud_pricing" / "collector_snapshots"
-_USER_AGENT = "FrontierBrief-PricingCollector/1.0 (+https://pricing.frontierbrief.app)"
+_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+_FRONTMATTER_RE = re.compile(r"\A---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)")
+_MULTI_BLANK_RE = re.compile(r"\n{3,}")
 _SKIP_TAGS = {"script", "style", "noscript", "svg", "head"}
 _BLOCK_TAGS = {"p", "div", "tr", "li", "h1", "h2", "h3", "h4", "h5", "h6", "br", "section", "article"}
 _WS_RE = re.compile(r"[ \t\r\f\v]+")
@@ -65,6 +67,14 @@ def normalize_html_to_text(raw_html: str) -> str:
     extractor.feed(raw_html)
     extractor.close()
     return extractor.get_text()
+
+
+def normalize_markdown_to_text(raw_md: str) -> str:
+    """规范化官方 Markdown 定价文档：剥离 YAML frontmatter，压缩多余空行，完整保留表格。"""
+    text = _FRONTMATTER_RE.sub("", raw_md.replace("\r\n", "\n").replace("\r", "\n"))
+    lines = [_WS_RE.sub(" ", ln).rstrip() for ln in text.splitlines()]
+    compact = "\n".join(lines)
+    return _MULTI_BLANK_RE.sub("\n\n", compact).strip()
 
 
 def normalize_openrouter_json(raw_json: str) -> str:
@@ -170,6 +180,8 @@ def fetch_source(
                     break
                 if source.fetch_mode == "json_api":
                     normalized = normalize_openrouter_json(resp.text)
+                elif source.fetch_mode == "markdown":
+                    normalized = normalize_markdown_to_text(resp.text)
                 else:
                     normalized = normalize_html_to_text(resp.text)
                 return FetchSnapshot(

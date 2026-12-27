@@ -2,7 +2,7 @@
   {
     "chunk_id": "cp_model_b89770cac221",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜DeepSeek V4.1-Flash-1017 (deepseek-flash)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-flash\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：2500 并发\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.3 USD/1M, cache_hit=0.006 USD/1M, output=1.2 USD/1M\n错峰折扣：支持（非高峰时段单价 ×0.5）\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
+    "text": "模型定价卡片｜DeepSeek-V4.1-Flash-1214 (deepseek-flash)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-flash\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：2500 并发\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.3 USD/1M, cache_hit=0.006 USD/1M, output=1.2 USD/1M\n错峰折扣：支持（非高峰时段单价 ×0.5）\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
     "product_ids": [
       "deepseek-flash"
     ],
@@ -26,7 +26,7 @@
   {
     "chunk_id": "cp_model_e8e972596fad",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜DeepSeek V4-Pro (deepseek-v4-pro)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4-pro\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：500 并发\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.32 USD/1M, cache_hit=0.044 USD/1M, output=3.96 USD/1M\n错峰折扣：支持（非高峰时段单价 ×0.5）\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
+    "text": "模型定价卡片｜DeepSeek-V4-Pro-0813 (deepseek-v4-pro)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4-pro\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：500 并发\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.32 USD/1M, cache_hit=0.044 USD/1M, output=3.96 USD/1M\n错峰折扣：支持（非高峰时段单价 ×0.5）\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
     "product_ids": [
       "deepseek-v4-pro"
     ],
@@ -50,7 +50,7 @@
   {
     "chunk_id": "cp_model_37dc62e63691",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜腾讯混元 Hy3 (tencent-hy3)\n厂商（Provider）：Tencent Cloud ADP\n模型ID（model_id）：tencent-hy3\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：256,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.0 CNY/1M, cache_hit=0.25 CNY/1M, output=4.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://adp.tencent.com/zh/document/199109924131586048",
+    "text": "模型定价卡片｜腾讯混元 Hy3 (tencent-hy3)\n厂商（Provider）：Tencent Cloud ADP\n模型ID（model_id）：tencent-hy3\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：256,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.0 CNY/1M, cache_hit=0.25 CNY/1M, output=4.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://adp.tencent.com/zh/document/199109924131586048",
     "product_ids": [
       "tencent-hy3"
     ],
@@ -74,7 +74,7 @@
   {
     "chunk_id": "cp_model_fb369c49a1a4",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜腾讯混元 Hy4-preview (tencent-hy4-preview)\n厂商（Provider）：Tencent Cloud ADP\n模型ID（model_id）：tencent-hy4-preview\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=6.0 CNY/1M, cache_hit=0.3 CNY/1M, output=18.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://adp.tencent.com/zh/document/199109924131586048",
+    "text": "模型定价卡片｜腾讯混元 Hy4-preview (tencent-hy4-preview)\n厂商（Provider）：Tencent Cloud ADP\n模型ID（model_id）：tencent-hy4-preview\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=6.0 CNY/1M, cache_hit=0.3 CNY/1M, output=18.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://adp.tencent.com/zh/document/199109924131586048",
     "product_ids": [
       "tencent-hy4-preview"
     ],
@@ -98,7 +98,7 @@
   {
     "chunk_id": "cp_model_341b7c185fb1",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜通义千问 Qwen4-Max (Intl) (qwen4-max-intl)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen4-max-intl\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.5 USD/1M, cache_hit=0.15 USD/1M, output=4.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，不可与缓存命中叠加（需二选一））\n显式缓存创建倍率：1.25× 输入价\n数据核验日期：2026-12-24｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜通义千问 Qwen4-Max (Intl) (qwen4-max-intl)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen4-max-intl\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.5 USD/1M, cache_hit=0.15 USD/1M, output=4.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，不可与缓存命中叠加（需二选一））\n显式缓存创建倍率：1.25× 输入价\n数据核验日期：2026-12-27｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen4-max-intl"
     ],
@@ -122,7 +122,7 @@
   {
     "chunk_id": "cp_model_9ba16151227a",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜通义千问 Qwen3.8-Max (Intl) (qwen3.8-max-intl)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-max-intl\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.2 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，不可与缓存命中叠加（需二选一））\n显式缓存创建倍率：1.25× 输入价\n数据核验日期：2026-12-24｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜通义千问 Qwen3.8-Max (Intl) (qwen3.8-max-intl)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-max-intl\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.2 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，不可与缓存命中叠加（需二选一））\n显式缓存创建倍率：1.25× 输入价\n数据核验日期：2026-12-27｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.8-max-intl"
     ],
@@ -146,7 +146,7 @@
   {
     "chunk_id": "cp_model_2320be390c40",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Gemini 3.1 Flash-Lite (gemini-3.1-flash-lite)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-3.1-flash-lite\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.25 USD/1M, cache_hit=0.025 USD/1M, output=1.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
+    "text": "模型定价卡片｜Gemini 3.1 Flash-Lite (gemini-3.1-flash-lite)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-3.1-flash-lite\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.25 USD/1M, cache_hit=0.025 USD/1M, output=1.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
     "product_ids": [
       "gemini-3.1-flash-lite"
     ],
@@ -170,7 +170,7 @@
   {
     "chunk_id": "cp_model_5d3413091574",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Gemini 3.8 Flash (gemini-3.8-flash)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-3.8-flash\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.75 USD/1M, cache_hit=0.075 USD/1M, output=3.75 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n缓存存储费：0.5 USD/1M/小时\n定时调价预警：自 2027-01-01 起生效新单价 -> input=1.5 USD/1M, cache_hit=0.15 USD/1M, output=7.5 USD/1M\n数据核验日期：2026-12-24｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
+    "text": "模型定价卡片｜Gemini 3.8 Flash (gemini-3.8-flash)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-3.8-flash\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.75 USD/1M, cache_hit=0.075 USD/1M, output=3.75 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n缓存存储费：0.5 USD/1M/小时\n定时调价预警：自 2027-01-01 起生效新单价 -> input=1.5 USD/1M, cache_hit=0.15 USD/1M, output=7.5 USD/1M\n数据核验日期：2026-12-27｜官方来源：https://aistudio.google.com/docs/pricing.md",
     "product_ids": [
       "gemini-3.8-flash"
     ],
@@ -188,13 +188,13 @@
       "channel_type": "first_party",
       "currency": "USD",
       "china_filing_compliant": false,
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+      "source_url": "https://aistudio.google.com/docs/pricing.md"
     }
   },
   {
     "chunk_id": "cp_model_15bb865e6e05",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6 Luna (gpt-6-luna)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-luna\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.01 USD/1M, output=0.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据驻留附加费（Data Residency）：启用指定区域驻留整体加收 +10%\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6 Luna (gpt-6-luna)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-luna\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.01 USD/1M, output=0.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据驻留附加费（Data Residency）：启用指定区域驻留整体加收 +10%\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6-luna"
     ],
@@ -218,7 +218,7 @@
   {
     "chunk_id": "cp_model_08f7b61c098e",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6.1 Sol (gpt-6.1-sol)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.1-sol\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据驻留附加费（Data Residency）：启用指定区域驻留整体加收 +10%\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6.1 Sol (gpt-6.1-sol)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.1-sol\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据驻留附加费（Data Residency）：启用指定区域驻留整体加收 +10%\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6.1-sol"
     ],
@@ -242,7 +242,7 @@
   {
     "chunk_id": "cp_model_abfe85239818",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6 Astra (gpt-6-astra)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-astra\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=10.0 USD/1M, cache_hit=1.0 USD/1M, output=50.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据驻留附加费（Data Residency）：启用指定区域驻留整体加收 +10%\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6 Astra (gpt-6-astra)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-astra\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=10.0 USD/1M, cache_hit=1.0 USD/1M, output=50.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据驻留附加费（Data Residency）：启用指定区域驻留整体加收 +10%\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6-astra"
     ],
@@ -266,7 +266,7 @@
   {
     "chunk_id": "cp_model_366ecebc926f",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Kimi K3.1 Pro (kimi-k3.1-pro)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k3.1-pro\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2 USD/1M, cache_hit=0.2 USD/1M, cache_write_5m=2 USD/1M, cache_write_1h=4 USD/1M, output=10 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.6，不可与缓存命中叠加（需二选一））\n显式缓存创建倍率：1.0× 输入价\n1小时 TTL 缓存写入倍率：2.0× 输入价\n数据核验日期：2026-12-24｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
+    "text": "模型定价卡片｜Kimi K3.1 Pro (kimi-k3.1-pro)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k3.1-pro\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2 USD/1M, cache_hit=0.2 USD/1M, cache_write_5m=2 USD/1M, cache_write_1h=4 USD/1M, output=10 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.6，不可与缓存命中叠加（需二选一））\n显式缓存创建倍率：1.0× 输入价\n1小时 TTL 缓存写入倍率：2.0× 输入价\n数据核验日期：2026-12-27｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
     "product_ids": [
       "kimi-k3.1-pro"
     ],
@@ -290,7 +290,7 @@
   {
     "chunk_id": "cp_model_7e0db1c8363b",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen-Flash (qwen-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.15 CNY/1M, cache_hit=0.15 CNY/1M, output=1.5 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤128,000 tokens: input=0.15/output=1.5 CNY/1M；≤256,000 tokens: input=0.6/output=6.0 CNY/1M；≤1,000,000 tokens: input=1.2/output=12.0 CNY/1M\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen-Flash (qwen-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.15 CNY/1M, cache_hit=0.15 CNY/1M, output=1.5 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤128,000 tokens: input=0.15/output=1.5 CNY/1M；≤256,000 tokens: input=0.6/output=6.0 CNY/1M；≤1,000,000 tokens: input=1.2/output=12.0 CNY/1M\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen-flash-cn"
     ],
@@ -314,7 +314,7 @@
   {
     "chunk_id": "cp_model_8269b266fa7a",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen-Plus (qwen-plus-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen-plus-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.8 CNY/1M, cache_hit=0.8 CNY/1M, output=8.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen-Plus (qwen-plus-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen-plus-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.8 CNY/1M, cache_hit=0.8 CNY/1M, output=8.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen-plus-cn"
     ],
@@ -338,7 +338,7 @@
   {
     "chunk_id": "cp_model_54e6a40c7489",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen3.5-Flash (qwen3.5-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.5-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.2 CNY/1M, cache_hit=0.2 CNY/1M, output=2.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen3.5-Flash (qwen3.5-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.5-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.2 CNY/1M, cache_hit=0.2 CNY/1M, output=2.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.5-flash-cn"
     ],
@@ -362,7 +362,7 @@
   {
     "chunk_id": "cp_model_71381f8a2914",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen3.6-Flash (qwen3.6-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.6-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.2 CNY/1M, cache_hit=1.2 CNY/1M, output=7.2 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen3.6-Flash (qwen3.6-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.6-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.2 CNY/1M, cache_hit=1.2 CNY/1M, output=7.2 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.6-flash-cn"
     ],
@@ -386,7 +386,7 @@
   {
     "chunk_id": "cp_model_390e60fb3bf8",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen3.6-Plus (qwen3.6-plus-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.6-plus-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 CNY/1M, cache_hit=2.0 CNY/1M, output=12.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤256,000 tokens: input=2.0/output=12.0 CNY/1M；≤1,000,000 tokens: input=8.0/output=48.0 CNY/1M\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen3.6-Plus (qwen3.6-plus-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.6-plus-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 CNY/1M, cache_hit=2.0 CNY/1M, output=12.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤256,000 tokens: input=2.0/output=12.0 CNY/1M；≤1,000,000 tokens: input=8.0/output=48.0 CNY/1M\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.6-plus-cn"
     ],
@@ -410,7 +410,7 @@
   {
     "chunk_id": "cp_model_c7a2b4991899",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen3.7-Flash (qwen3.7-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.7-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.2 CNY/1M, cache_hit=0.2 CNY/1M, output=0.8 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤32,000 tokens: input=0.2/output=0.8 CNY/1M；≤256,000 tokens: input=0.6/output=2.4 CNY/1M；≤1,000,000 tokens: input=1.2/output=4.8 CNY/1M\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen3.7-Flash (qwen3.7-flash-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.7-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.2 CNY/1M, cache_hit=0.2 CNY/1M, output=0.8 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤32,000 tokens: input=0.2/output=0.8 CNY/1M；≤256,000 tokens: input=0.6/output=2.4 CNY/1M；≤1,000,000 tokens: input=1.2/output=4.8 CNY/1M\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.7-flash-cn"
     ],
@@ -434,7 +434,7 @@
   {
     "chunk_id": "cp_model_89c36e342020",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen3.7-Plus (qwen3.7-plus-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.7-plus-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 CNY/1M, cache_hit=2.0 CNY/1M, output=8.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤256,000 tokens: input=2.0/output=8.0 CNY/1M；≤1,000,000 tokens: input=6.0/output=24.0 CNY/1M\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen3.7-Plus (qwen3.7-plus-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.7-plus-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 CNY/1M, cache_hit=2.0 CNY/1M, output=8.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n阶梯计价档位（context_tiers，全量跳档）：≤256,000 tokens: input=2.0/output=8.0 CNY/1M；≤1,000,000 tokens: input=6.0/output=24.0 CNY/1M\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.7-plus-cn"
     ],
@@ -458,7 +458,7 @@
   {
     "chunk_id": "cp_model_e965bb5210f1",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Qwen3.8-Max (qwen3.8-max-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-max-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=12.0 CNY/1M, cache_hit=12.0 CNY/1M, output=36.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Qwen3.8-Max (qwen3.8-max-cn)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-max-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=12.0 CNY/1M, cache_hit=12.0 CNY/1M, output=36.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://help.aliyun.com/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.8-max-cn"
     ],
@@ -482,7 +482,7 @@
   {
     "chunk_id": "cp_model_d3b7a9d9ebdb",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen3.8-max-prime (qwen3.8-max-prime)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-max-prime\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=4.0 USD/1M, cache_hit=0.5 USD/1M, output=12.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen3.8-max-prime (qwen3.8-max-prime)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-max-prime\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=4.0 USD/1M, cache_hit=0.5 USD/1M, output=12.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.8-max-prime"
     ],
@@ -506,7 +506,7 @@
   {
     "chunk_id": "cp_model_0057afae1145",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen3.8-omni-flash (qwen3.8-omni-flash)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-omni-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.15 USD/1M, cache_hit=0.016 USD/1M, output=0.47 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen3.8-omni-flash (qwen3.8-omni-flash)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen3.8-omni-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.15 USD/1M, cache_hit=0.016 USD/1M, output=0.47 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen3.8-omni-flash"
     ],
@@ -530,7 +530,7 @@
   {
     "chunk_id": "cp_model_84589464569f",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen4-35b-a3b (qwen4-35b-a3b)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen4-35b-a3b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.02 USD/1M, cache_hit=0.02 USD/1M, output=0.15 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen4-35b-a3b (qwen4-35b-a3b)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen4-35b-a3b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.02 USD/1M, cache_hit=0.02 USD/1M, output=0.15 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen4-35b-a3b"
     ],
@@ -554,7 +554,7 @@
   {
     "chunk_id": "cp_model_c57f2d9de791",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen4-max (qwen4-max)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen4-max\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.425 USD/1M, cache_hit=0.0713 USD/1M, output=4.275 USD/1M, cache_write_5m=1.7812 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
+    "text": "模型定价卡片｜Alibaba Cloud Bailian qwen4-max (qwen4-max)\n厂商（Provider）：Alibaba Cloud Bailian\n模型ID（model_id）：qwen4-max\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.425 USD/1M, cache_hit=0.0713 USD/1M, output=4.275 USD/1M, cache_write_5m=1.7812 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.alibabacloud.com/help/zh/model-studio/model-pricing",
     "product_ids": [
       "qwen4-max"
     ],
@@ -578,7 +578,7 @@
   {
     "chunk_id": "cp_model_75a085fb7d05",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Fable 5.2 (claude-fable-5-2)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-fable-5-2\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=8.0 USD/1M, cache_hit=0.2 USD/1M, output=40.0 USD/1M, cache_write_5m=10.0 USD/1M, cache_write_1h=16.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Fable 5.2 (claude-fable-5-2)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-fable-5-2\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=8.0 USD/1M, cache_hit=0.2 USD/1M, output=40.0 USD/1M, cache_write_5m=10.0 USD/1M, cache_write_1h=16.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-fable-5-2"
     ],
@@ -602,7 +602,7 @@
   {
     "chunk_id": "cp_model_b64bf5ccaf8b",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Haiku 4.5 (claude-haiku-4-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-haiku-4-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：200,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.0 USD/1M, cache_hit=0.1 USD/1M, output=5.0 USD/1M, cache_write_5m=1.25 USD/1M, cache_write_1h=2.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Haiku 4.5 (claude-haiku-4-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-haiku-4-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：200,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.0 USD/1M, cache_hit=0.1 USD/1M, output=5.0 USD/1M, cache_write_5m=1.25 USD/1M, cache_write_1h=2.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-haiku-4-5"
     ],
@@ -626,7 +626,7 @@
   {
     "chunk_id": "cp_model_926a5c0e518a",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Haiku 5.5 (claude-haiku-5-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-haiku-5-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.01 USD/1M, output=0.5 USD/1M, cache_write_5m=0.125 USD/1M, cache_write_1h=0.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Haiku 5.5 (claude-haiku-5-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-haiku-5-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.01 USD/1M, output=0.5 USD/1M, cache_write_5m=0.125 USD/1M, cache_write_1h=0.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-haiku-5-5"
     ],
@@ -650,7 +650,7 @@
   {
     "chunk_id": "cp_model_760c4c624bcb",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Opus 5.5 (claude-opus-5-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-opus-5-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=4.0 USD/1M, cache_hit=0.2 USD/1M, output=20.0 USD/1M, cache_write_5m=5.0 USD/1M, cache_write_1h=8.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Opus 5.5 (claude-opus-5-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-opus-5-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=4.0 USD/1M, cache_hit=0.2 USD/1M, output=20.0 USD/1M, cache_write_5m=5.0 USD/1M, cache_write_1h=8.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-opus-5-5"
     ],
@@ -674,7 +674,7 @@
   {
     "chunk_id": "cp_model_33999e350a2e",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Opus 5.6 (claude-opus-5-6)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-opus-5-6\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=4.0 USD/1M, cache_hit=0.2 USD/1M, output=20.0 USD/1M, cache_write_5m=5.0 USD/1M, cache_write_1h=8.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Opus 5.6 (claude-opus-5-6)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-opus-5-6\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=4.0 USD/1M, cache_hit=0.2 USD/1M, output=20.0 USD/1M, cache_write_5m=5.0 USD/1M, cache_write_1h=8.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-opus-5-6"
     ],
@@ -698,7 +698,7 @@
   {
     "chunk_id": "cp_model_4053ea718b91",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Sonnet 4.6 (claude-sonnet-4-6)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-4-6\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=3.0 USD/1M, cache_hit=0.3 USD/1M, output=15.0 USD/1M, cache_write_5m=3.75 USD/1M, cache_write_1h=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Sonnet 4.6 (claude-sonnet-4-6)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-4-6\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=3.0 USD/1M, cache_hit=0.3 USD/1M, output=15.0 USD/1M, cache_write_5m=3.75 USD/1M, cache_write_1h=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-sonnet-4-6"
     ],
@@ -722,7 +722,7 @@
   {
     "chunk_id": "cp_model_cacddfd70ca6",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Anthropic claude-sonnet-5 (claude-sonnet-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-5\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.2 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Anthropic claude-sonnet-5 (claude-sonnet-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-5\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.2 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-sonnet-5"
     ],
@@ -746,7 +746,7 @@
   {
     "chunk_id": "cp_model_c36ffe5378a8",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Sonnet 5.5 (claude-sonnet-5-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-5-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M, cache_write_1h=4.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Sonnet 5.5 (claude-sonnet-5-5)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-5-5\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M, cache_write_1h=4.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-sonnet-5-5"
     ],
@@ -770,7 +770,7 @@
   {
     "chunk_id": "cp_model_7c7443196056",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Claude Sonnet 5.6 (claude-sonnet-5-6)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-5-6\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M, cache_write_1h=4.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "text": "模型定价卡片｜Claude Sonnet 5.6 (claude-sonnet-5-6)\n厂商（Provider）：Anthropic\n模型ID（model_id）：claude-sonnet-5-6\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M, cache_write_1h=4.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.anthropic.com/en/docs/about-claude/pricing",
     "product_ids": [
       "claude-sonnet-5-6"
     ],
@@ -794,7 +794,7 @@
   {
     "chunk_id": "cp_model_65b5bfea0302",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Baidu Qianfan ernie-5.5-flash-preview (ernie-5.5-flash-preview)\n厂商（Provider）：Baidu Qianfan\n模型ID（model_id）：ernie-5.5-flash-preview\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,024,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.28 USD/1M, cache_hit=0.028 USD/1M, output=1.13 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7",
+    "text": "模型定价卡片｜Baidu Qianfan ernie-5.5-flash-preview (ernie-5.5-flash-preview)\n厂商（Provider）：Baidu Qianfan\n模型ID（model_id）：ernie-5.5-flash-preview\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,024,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.28 USD/1M, cache_hit=0.028 USD/1M, output=1.13 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7",
     "product_ids": [
       "ernie-5.5-flash-preview"
     ],
@@ -818,7 +818,7 @@
   {
     "chunk_id": "cp_model_c1aa2311368c",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Baidu Qianfan ernie-light-dt-1.0-intl (ernie-light-dt-1.0-intl)\n厂商（Provider）：Baidu Qianfan\n模型ID（model_id）：ernie-light-dt-1.0-intl\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,024,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.13 USD/1M, cache_hit=0.113 USD/1M, output=3.94 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7",
+    "text": "模型定价卡片｜Baidu Qianfan ernie-light-dt-1.0-intl (ernie-light-dt-1.0-intl)\n厂商（Provider）：Baidu Qianfan\n模型ID（model_id）：ernie-light-dt-1.0-intl\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,024,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.13 USD/1M, cache_hit=0.113 USD/1M, output=3.94 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7",
     "product_ids": [
       "ernie-light-dt-1.0-intl"
     ],
@@ -842,7 +842,7 @@
   {
     "chunk_id": "cp_model_7118375b000c",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Cohere command-a-plus (command-a-plus)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-a-plus\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：192,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.3 USD/1M, cache_hit=0.15 USD/1M, output=1.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://cohere.com/pricing",
+    "text": "模型定价卡片｜Cohere command-a-plus (command-a-plus)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-a-plus\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：192,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.3 USD/1M, cache_hit=0.15 USD/1M, output=1.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cohere.com/pricing",
     "product_ids": [
       "command-a-plus"
     ],
@@ -866,7 +866,7 @@
   {
     "chunk_id": "cp_model_1b1c58b3b35e",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Cohere command-r-08-2024 (command-r-08-2024)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-r-08-2024\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.15 USD/1M, cache_hit=0.15 USD/1M, output=0.6 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://cohere.com/pricing",
+    "text": "模型定价卡片｜Cohere command-r-08-2024 (command-r-08-2024)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-r-08-2024\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.15 USD/1M, cache_hit=0.15 USD/1M, output=0.6 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cohere.com/pricing",
     "product_ids": [
       "command-r-08-2024"
     ],
@@ -890,7 +890,7 @@
   {
     "chunk_id": "cp_model_fd09e72c3328",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Cohere command-r-plus-08-2024 (command-r-plus-08-2024)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-r-plus-08-2024\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.5 USD/1M, cache_hit=2.5 USD/1M, output=10.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://cohere.com/pricing",
+    "text": "模型定价卡片｜Cohere command-r-plus-08-2024 (command-r-plus-08-2024)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-r-plus-08-2024\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.5 USD/1M, cache_hit=2.5 USD/1M, output=10.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cohere.com/pricing",
     "product_ids": [
       "command-r-plus-08-2024"
     ],
@@ -914,7 +914,7 @@
   {
     "chunk_id": "cp_model_92434d3ae344",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Cohere command-r7b-12-2024 (command-r7b-12-2024)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-r7b-12-2024\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.0375 USD/1M, cache_hit=0.0375 USD/1M, output=0.15 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://cohere.com/pricing",
+    "text": "模型定价卡片｜Cohere command-r7b-12-2024 (command-r7b-12-2024)\n厂商（Provider）：Cohere\n模型ID（model_id）：command-r7b-12-2024\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.0375 USD/1M, cache_hit=0.0375 USD/1M, output=0.15 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cohere.com/pricing",
     "product_ids": [
       "command-r7b-12-2024"
     ],
@@ -938,7 +938,7 @@
   {
     "chunk_id": "cp_model_f99331ed9e65",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜DeepSeek deepseek-v4-pro-0813 (deepseek-v4-pro-0813)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4-pro-0813\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.66 USD/1M, cache_hit=0.022 USD/1M, output=1.98 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
+    "text": "模型定价卡片｜DeepSeek deepseek-v4-pro-0813 (deepseek-v4-pro-0813)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4-pro-0813\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.66 USD/1M, cache_hit=0.022 USD/1M, output=1.98 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
     "product_ids": [
       "deepseek-v4-pro-0813"
     ],
@@ -962,7 +962,7 @@
   {
     "chunk_id": "cp_model_6f791003647e",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜DeepSeek deepseek-v4.1-flash (deepseek-v4.1-flash)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4.1-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.13 USD/1M, cache_hit=0.002 USD/1M, output=0.59 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
+    "text": "模型定价卡片｜DeepSeek deepseek-v4.1-flash (deepseek-v4.1-flash)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4.1-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.13 USD/1M, cache_hit=0.002 USD/1M, output=0.59 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
     "product_ids": [
       "deepseek-v4.1-flash"
     ],
@@ -986,7 +986,7 @@
   {
     "chunk_id": "cp_model_d77761819dbd",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜DeepSeek deepseek-v4.1-flash-1017 (deepseek-v4.1-flash-1017)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4.1-flash-1017\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.098 USD/1M, cache_hit=0.0029 USD/1M, output=0.294 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
+    "text": "模型定价卡片｜DeepSeek deepseek-v4.1-flash-1017 (deepseek-v4.1-flash-1017)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4.1-flash-1017\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.098 USD/1M, cache_hit=0.0029 USD/1M, output=0.294 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
     "product_ids": [
       "deepseek-v4.1-flash-1017"
     ],
@@ -1010,7 +1010,7 @@
   {
     "chunk_id": "cp_model_0c5de5aed78c",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜DeepSeek deepseek-v4.1-flash-1214 (deepseek-v4.1-flash-1214)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4.1-flash-1214\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.012 USD/1M, cache_hit=0.01 USD/1M, output=0.12 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
+    "text": "模型定价卡片｜DeepSeek deepseek-v4.1-flash-1214 (deepseek-v4.1-flash-1214)\n厂商（Provider）：DeepSeek\n模型ID（model_id）：deepseek-v4.1-flash-1214\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.012 USD/1M, cache_hit=0.01 USD/1M, output=0.12 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://api-docs.deepseek.com/quick_start/pricing/",
     "product_ids": [
       "deepseek-v4.1-flash-1214"
     ],
@@ -1034,7 +1034,7 @@
   {
     "chunk_id": "cp_model_e36b1fa8db90",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Google Gemini gemma-3-27b-it (gemma-3-27b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-3-27b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.08 USD/1M, cache_hit=0.08 USD/1M, output=0.16 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
+    "text": "模型定价卡片｜Google Gemini gemma-3-27b-it (gemma-3-27b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-3-27b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.08 USD/1M, cache_hit=0.08 USD/1M, output=0.16 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
     "product_ids": [
       "gemma-3-27b-it"
     ],
@@ -1058,7 +1058,7 @@
   {
     "chunk_id": "cp_model_75ccd91c4e72",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Google Gemini gemma-3-4b-it (gemma-3-4b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-3-4b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.05 USD/1M, cache_hit=0.05 USD/1M, output=0.1 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
+    "text": "模型定价卡片｜Google Gemini gemma-3-4b-it (gemma-3-4b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-3-4b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.05 USD/1M, cache_hit=0.05 USD/1M, output=0.1 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
     "product_ids": [
       "gemma-3-4b-it"
     ],
@@ -1082,7 +1082,7 @@
   {
     "chunk_id": "cp_model_0d45e4aeaf55",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Google Gemini gemma-4-26b-a4b-it (gemma-4-26b-a4b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-4-26b-a4b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.0638 USD/1M, cache_hit=0.0319 USD/1M, output=0.1913 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
+    "text": "模型定价卡片｜Google Gemini gemma-4-26b-a4b-it (gemma-4-26b-a4b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-4-26b-a4b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.0638 USD/1M, cache_hit=0.0319 USD/1M, output=0.1913 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
     "product_ids": [
       "gemma-4-26b-a4b-it"
     ],
@@ -1106,7 +1106,7 @@
   {
     "chunk_id": "cp_model_87708927d932",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Google Gemini gemma-4-31b-it (gemma-4-31b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-4-31b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.2 USD/1M, cache_hit=0.2 USD/1M, output=0.4 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
+    "text": "模型定价卡片｜Google Gemini gemma-4-31b-it (gemma-4-31b-it)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemma-4-31b-it\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.2 USD/1M, cache_hit=0.2 USD/1M, output=0.4 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://ai.google.dev/gemini-api/docs/pricing",
     "product_ids": [
       "gemma-4-31b-it"
     ],
@@ -1130,7 +1130,7 @@
   {
     "chunk_id": "cp_model_ab1ef5824798",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Meta llama-3.2-3b-instruct (llama-3.2-3b-instruct)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-3.2-3b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.05 USD/1M, cache_hit=0.05 USD/1M, output=0.33 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://llama.developer.meta.com/",
+    "text": "模型定价卡片｜Meta llama-3.2-3b-instruct (llama-3.2-3b-instruct)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-3.2-3b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.05 USD/1M, cache_hit=0.05 USD/1M, output=0.33 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://llama.developer.meta.com/",
     "product_ids": [
       "llama-3.2-3b-instruct"
     ],
@@ -1154,7 +1154,7 @@
   {
     "chunk_id": "cp_model_793f4bd9e699",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Meta llama-3.3-70b-instruct (llama-3.3-70b-instruct)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-3.3-70b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.59 USD/1M, cache_hit=0.295 USD/1M, output=0.79 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://llama.developer.meta.com/",
+    "text": "模型定价卡片｜Meta llama-3.3-70b-instruct (llama-3.3-70b-instruct)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-3.3-70b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.59 USD/1M, cache_hit=0.295 USD/1M, output=0.79 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://llama.developer.meta.com/",
     "product_ids": [
       "llama-3.3-70b-instruct"
     ],
@@ -1178,7 +1178,7 @@
   {
     "chunk_id": "cp_model_f296a7b504ec",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Meta llama-4-maverick (llama-4-maverick)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-4-maverick\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：524,288 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.35 USD/1M, cache_hit=0.17 USD/1M, output=1.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://llama.developer.meta.com/",
+    "text": "模型定价卡片｜Meta llama-4-maverick (llama-4-maverick)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-4-maverick\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：524,288 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.35 USD/1M, cache_hit=0.17 USD/1M, output=1.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://llama.developer.meta.com/",
     "product_ids": [
       "llama-4-maverick"
     ],
@@ -1202,7 +1202,7 @@
   {
     "chunk_id": "cp_model_2ee8a1d1e63c",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Meta llama-4-scout (llama-4-scout)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-4-scout\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,310,720 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.1 USD/1M, output=0.3 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://llama.developer.meta.com/",
+    "text": "模型定价卡片｜Meta llama-4-scout (llama-4-scout)\n厂商（Provider）：Meta\n模型ID（model_id）：llama-4-scout\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,310,720 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.1 USD/1M, output=0.3 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://llama.developer.meta.com/",
     "product_ids": [
       "llama-4-scout"
     ],
@@ -1226,7 +1226,7 @@
   {
     "chunk_id": "cp_model_8c36dc495e1d",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜MiniMax minimax-m2.7 (minimax-m2.7)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m2.7\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：196,608 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.6 USD/1M, cache_hit=0.6 USD/1M, output=1.8 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.minimaxi.com/document/Price",
+    "text": "模型定价卡片｜MiniMax minimax-m2.7 (minimax-m2.7)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m2.7\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：196,608 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.6 USD/1M, cache_hit=0.6 USD/1M, output=1.8 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimaxi.com/document/Price",
     "product_ids": [
       "minimax-m2.7"
     ],
@@ -1250,7 +1250,7 @@
   {
     "chunk_id": "cp_model_3c33b8ba8de8",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜MiniMax minimax-m3 (minimax-m3)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m3\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.3 USD/1M, cache_hit=0.06 USD/1M, output=1.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.minimaxi.com/document/Price",
+    "text": "模型定价卡片｜MiniMax minimax-m3 (minimax-m3)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m3\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.3 USD/1M, cache_hit=0.06 USD/1M, output=1.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimaxi.com/document/Price",
     "product_ids": [
       "minimax-m3"
     ],
@@ -1274,7 +1274,7 @@
   {
     "chunk_id": "cp_model_c63a56677b4c",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜MiniMax minimax-m3.1-flash (minimax-m3.1-flash)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m3.1-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.075 USD/1M, cache_hit=0.0075 USD/1M, output=0.3 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.minimaxi.com/document/Price",
+    "text": "模型定价卡片｜MiniMax minimax-m3.1-flash (minimax-m3.1-flash)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m3.1-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.075 USD/1M, cache_hit=0.0075 USD/1M, output=0.3 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimaxi.com/document/Price",
     "product_ids": [
       "minimax-m3.1-flash"
     ],
@@ -1298,7 +1298,7 @@
   {
     "chunk_id": "cp_model_0695016d35dd",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜MiniMax minimax-m4 (minimax-m4)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m4\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.8 USD/1M, cache_hit=0.05 USD/1M, output=3.1 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.minimaxi.com/document/Price",
+    "text": "模型定价卡片｜MiniMax minimax-m4 (minimax-m4)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m4\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.8 USD/1M, cache_hit=0.05 USD/1M, output=3.1 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimaxi.com/document/Price",
     "product_ids": [
       "minimax-m4"
     ],
@@ -1322,7 +1322,7 @@
   {
     "chunk_id": "cp_model_5e267a3604dd",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Mistral AI mistral-small-3.1-24b-instruct (mistral-small-3.1-24b-instruct)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：mistral-small-3.1-24b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.351 USD/1M, cache_hit=0.351 USD/1M, output=0.555 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://mistral.ai/pricing/",
+    "text": "模型定价卡片｜Mistral AI mistral-small-3.1-24b-instruct (mistral-small-3.1-24b-instruct)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：mistral-small-3.1-24b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.351 USD/1M, cache_hit=0.351 USD/1M, output=0.555 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://mistral.ai/pricing/",
     "product_ids": [
       "mistral-small-3.1-24b-instruct"
     ],
@@ -1346,7 +1346,7 @@
   {
     "chunk_id": "cp_model_72cb0d5c27a8",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Mistral AI mistral-small-3.2-24b-instruct (mistral-small-3.2-24b-instruct)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：mistral-small-3.2-24b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.075 USD/1M, cache_hit=0.075 USD/1M, output=0.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://mistral.ai/pricing/",
+    "text": "模型定价卡片｜Mistral AI mistral-small-3.2-24b-instruct (mistral-small-3.2-24b-instruct)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：mistral-small-3.2-24b-instruct\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.075 USD/1M, cache_hit=0.075 USD/1M, output=0.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://mistral.ai/pricing/",
     "product_ids": [
       "mistral-small-3.2-24b-instruct"
     ],
@@ -1370,7 +1370,7 @@
   {
     "chunk_id": "cp_model_368c91402271",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Mistral AI pixtral-large-2502 (pixtral-large-2502)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：pixtral-large-2502\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=2.0 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://mistral.ai/pricing/",
+    "text": "模型定价卡片｜Mistral AI pixtral-large-2502 (pixtral-large-2502)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：pixtral-large-2502\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=2.0 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://mistral.ai/pricing/",
     "product_ids": [
       "pixtral-large-2502"
     ],
@@ -1394,7 +1394,7 @@
   {
     "chunk_id": "cp_model_d64de452d4c8",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Mistral AI voxtral-small-24b-2507 (voxtral-small-24b-2507)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：voxtral-small-24b-2507\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：32,768 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.01 USD/1M, output=0.3 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://mistral.ai/pricing/",
+    "text": "模型定价卡片｜Mistral AI voxtral-small-24b-2507 (voxtral-small-24b-2507)\n厂商（Provider）：Mistral AI\n模型ID（model_id）：voxtral-small-24b-2507\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：32,768 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.01 USD/1M, output=0.3 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://mistral.ai/pricing/",
     "product_ids": [
       "voxtral-small-24b-2507"
     ],
@@ -1418,7 +1418,7 @@
   {
     "chunk_id": "cp_model_985603f9dd64",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Moonshot Kimi kimi-k2.6 (kimi-k2.6)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k2.6\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.65 USD/1M, cache_hit=0.15 USD/1M, output=3.41 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
+    "text": "模型定价卡片｜Moonshot Kimi kimi-k2.6 (kimi-k2.6)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k2.6\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.65 USD/1M, cache_hit=0.15 USD/1M, output=3.41 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
     "product_ids": [
       "kimi-k2.6"
     ],
@@ -1442,7 +1442,7 @@
   {
     "chunk_id": "cp_model_45a683dd7a35",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Moonshot Kimi kimi-k2.7-code (kimi-k2.7-code)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k2.7-code\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.63 USD/1M, cache_hit=0.15 USD/1M, output=3.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
+    "text": "模型定价卡片｜Moonshot Kimi kimi-k2.7-code (kimi-k2.7-code)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k2.7-code\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.63 USD/1M, cache_hit=0.15 USD/1M, output=3.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
     "product_ids": [
       "kimi-k2.7-code"
     ],
@@ -1466,7 +1466,7 @@
   {
     "chunk_id": "cp_model_f33775d262b0",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Moonshot Kimi kimi-k3 (kimi-k3)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k3\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.192 USD/1M, cache_hit=0.182 USD/1M, output=15.9 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
+    "text": "模型定价卡片｜Moonshot Kimi kimi-k3 (kimi-k3)\n厂商（Provider）：Moonshot Kimi\n模型ID（model_id）：kimi-k3\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.192 USD/1M, cache_hit=0.182 USD/1M, output=15.9 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.kimi.ai/docs/pricing/chat",
     "product_ids": [
       "kimi-k3"
     ],
@@ -1490,7 +1490,7 @@
   {
     "chunk_id": "cp_model_48ad8d9bc3f2",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Chat Latest (chat-latest)\n厂商（Provider）：OpenAI\n模型ID（model_id）：chat-latest\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=5.0 USD/1M, cache_hit=0.5 USD/1M, output=30.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜Chat Latest (chat-latest)\n厂商（Provider）：OpenAI\n模型ID（model_id）：chat-latest\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=5.0 USD/1M, cache_hit=0.5 USD/1M, output=30.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "chat-latest"
     ],
@@ -1514,7 +1514,7 @@
   {
     "chunk_id": "cp_model_be80d100b7f0",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6 Cyber (gpt-6-cyber)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-cyber\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=20.0 USD/1M, cache_hit=2.0 USD/1M, output=100.0 USD/1M, cache_write_5m=25.0 USD/1M, cache_write_1h=50.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6 Cyber (gpt-6-cyber)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-cyber\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=20.0 USD/1M, cache_hit=2.0 USD/1M, output=100.0 USD/1M, cache_write_5m=25.0 USD/1M, cache_write_1h=50.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6-cyber"
     ],
@@ -1538,7 +1538,7 @@
   {
     "chunk_id": "cp_model_928932c2163c",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6 Rosalind (gpt-6-rosalind)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-rosalind\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=10.0 USD/1M, cache_hit=1.0 USD/1M, output=50.0 USD/1M, cache_write_5m=12.5 USD/1M, cache_write_1h=25.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6 Rosalind (gpt-6-rosalind)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6-rosalind\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=10.0 USD/1M, cache_hit=1.0 USD/1M, output=50.0 USD/1M, cache_write_5m=12.5 USD/1M, cache_write_1h=25.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6-rosalind"
     ],
@@ -1562,7 +1562,7 @@
   {
     "chunk_id": "cp_model_aa27a9c99546",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6.1 Terra (gpt-6.1-terra)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.1-terra\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.0 USD/1M, cache_hit=0.05 USD/1M, output=5.0 USD/1M, cache_write_5m=1.25 USD/1M, cache_write_1h=2.5 USD/1M\n错峰折扣：支持（非高峰时段单价 ×1.0）\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6.1 Terra (gpt-6.1-terra)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.1-terra\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.0 USD/1M, cache_hit=0.05 USD/1M, output=5.0 USD/1M, cache_write_5m=1.25 USD/1M, cache_write_1h=2.5 USD/1M\n错峰折扣：支持（非高峰时段单价 ×1.0）\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6.1-terra"
     ],
@@ -1586,7 +1586,7 @@
   {
     "chunk_id": "cp_model_95834719c8c7",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6.2 Cyber (gpt-6.2-cyber)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.2-cyber\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=40.0 USD/1M, cache_hit=2.0 USD/1M, output=200.0 USD/1M, cache_write_5m=50.0 USD/1M, cache_write_1h=100.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6.2 Cyber (gpt-6.2-cyber)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.2-cyber\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=40.0 USD/1M, cache_hit=2.0 USD/1M, output=200.0 USD/1M, cache_write_5m=50.0 USD/1M, cache_write_1h=100.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6.2-cyber"
     ],
@@ -1610,7 +1610,7 @@
   {
     "chunk_id": "cp_model_a746cd88220f",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6.2 Sol (gpt-6.2-sol)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.2-sol\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M, cache_write_1h=5.0 USD/1M\n错峰折扣：支持（非高峰时段单价 ×1.0）\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6.2 Sol (gpt-6.2-sol)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.2-sol\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.1 USD/1M, output=10.0 USD/1M, cache_write_5m=2.5 USD/1M, cache_write_1h=5.0 USD/1M\n错峰折扣：支持（非高峰时段单价 ×1.0）\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6.2-sol"
     ],
@@ -1634,7 +1634,7 @@
   {
     "chunk_id": "cp_model_affa770ed4eb",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜GPT-6.3 Astra (gpt-6.3-astra)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.3-astra\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=8.0 USD/1M, cache_hit=0.4 USD/1M, output=40.0 USD/1M, cache_write_5m=10.0 USD/1M, cache_write_1h=20.0 USD/1M\n错峰折扣：支持（非高峰时段单价 ×1.0）\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜GPT-6.3 Astra (gpt-6.3-astra)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-6.3-astra\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：272,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=8.0 USD/1M, cache_hit=0.4 USD/1M, output=40.0 USD/1M, cache_write_5m=10.0 USD/1M, cache_write_1h=20.0 USD/1M\n错峰折扣：支持（非高峰时段单价 ×1.0）\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-6.3-astra"
     ],
@@ -1658,7 +1658,7 @@
   {
     "chunk_id": "cp_model_df92850e8891",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜OpenAI gpt-chat-latest (gpt-chat-latest)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-chat-latest\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：400,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=5.0 USD/1M, cache_hit=0.5 USD/1M, output=30.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜OpenAI gpt-chat-latest (gpt-chat-latest)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-chat-latest\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：400,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=5.0 USD/1M, cache_hit=0.5 USD/1M, output=30.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-chat-latest"
     ],
@@ -1682,7 +1682,7 @@
   {
     "chunk_id": "cp_model_895d2cdbc580",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜OpenAI gpt-oss-120b (gpt-oss-120b)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-oss-120b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.09 USD/1M, cache_hit=0.09 USD/1M, output=0.36 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜OpenAI gpt-oss-120b (gpt-oss-120b)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-oss-120b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.09 USD/1M, cache_hit=0.09 USD/1M, output=0.36 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-oss-120b"
     ],
@@ -1706,7 +1706,7 @@
   {
     "chunk_id": "cp_model_18bdb1e946d8",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜OpenAI gpt-oss-20b (gpt-oss-20b)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-oss-20b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.03 USD/1M, cache_hit=0.03 USD/1M, output=0.13 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://developers.openai.com/api/docs/pricing",
+    "text": "模型定价卡片｜OpenAI gpt-oss-20b (gpt-oss-20b)\n厂商（Provider）：OpenAI\n模型ID（model_id）：gpt-oss-20b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：131,072 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.03 USD/1M, cache_hit=0.03 USD/1M, output=0.13 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://developers.openai.com/api/docs/pricing",
     "product_ids": [
       "gpt-oss-20b"
     ],
@@ -1730,7 +1730,7 @@
   {
     "chunk_id": "cp_model_97950e9421f6",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜StepFun step-3.7-flash (step-3.7-flash)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-3.7-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：256,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.2 USD/1M, cache_hit=0.04 USD/1M, output=1.15 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.stepfun.com/docs/pricing/details",
+    "text": "模型定价卡片｜StepFun step-3.7-flash (step-3.7-flash)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-3.7-flash\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：256,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.2 USD/1M, cache_hit=0.04 USD/1M, output=1.15 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/pricing/details",
     "product_ids": [
       "step-3.7-flash"
     ],
@@ -1754,7 +1754,7 @@
   {
     "chunk_id": "cp_model_231bdeea2159",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜StepFun step-5 (step-5)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-5\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.0 USD/1M, cache_hit=0.1 USD/1M, output=2.7 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://platform.stepfun.com/docs/pricing/details",
+    "text": "模型定价卡片｜StepFun step-5 (step-5)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-5\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.0 USD/1M, cache_hit=0.1 USD/1M, output=2.7 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/pricing/details",
     "product_ids": [
       "step-5"
     ],
@@ -1778,7 +1778,7 @@
   {
     "chunk_id": "cp_model_e4977648a074",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Volcengine Ark seed-2-1-turbo (seed-2-1-turbo)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：seed-2-1-turbo\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.5 USD/1M, cache_hit=0.5 USD/1M, output=2.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.volcengine.com/docs/82379/1099320",
+    "text": "模型定价卡片｜Volcengine Ark seed-2-1-turbo (seed-2-1-turbo)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：seed-2-1-turbo\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.5 USD/1M, cache_hit=0.5 USD/1M, output=2.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.volcengine.com/docs/82379/1099320",
     "product_ids": [
       "seed-2-1-turbo"
     ],
@@ -1802,7 +1802,7 @@
   {
     "chunk_id": "cp_model_2faf4a8b116e",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Volcengine Ark seed-2.0-lite (seed-2.0-lite)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：seed-2.0-lite\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.25 USD/1M, cache_hit=0.25 USD/1M, output=2.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.volcengine.com/docs/82379/1099320",
+    "text": "模型定价卡片｜Volcengine Ark seed-2.0-lite (seed-2.0-lite)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：seed-2.0-lite\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.25 USD/1M, cache_hit=0.25 USD/1M, output=2.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.volcengine.com/docs/82379/1099320",
     "product_ids": [
       "seed-2.0-lite"
     ],
@@ -1826,7 +1826,7 @@
   {
     "chunk_id": "cp_model_1acd1005c6fd",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Volcengine Ark seed-2.0-mini (seed-2.0-mini)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：seed-2.0-mini\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.1 USD/1M, output=0.4 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.volcengine.com/docs/82379/1099320",
+    "text": "模型定价卡片｜Volcengine Ark seed-2.0-mini (seed-2.0-mini)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：seed-2.0-mini\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.1 USD/1M, output=0.4 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.volcengine.com/docs/82379/1099320",
     "product_ids": [
       "seed-2.0-mini"
     ],
@@ -1850,7 +1850,7 @@
   {
     "chunk_id": "cp_model_1733b34bba52",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Volcengine Ark ui-tars-1.5-7b (ui-tars-1.5-7b)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：ui-tars-1.5-7b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.1 USD/1M, output=0.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://www.volcengine.com/docs/82379/1099320",
+    "text": "模型定价卡片｜Volcengine Ark ui-tars-1.5-7b (ui-tars-1.5-7b)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：ui-tars-1.5-7b\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.1 USD/1M, cache_hit=0.1 USD/1M, output=0.2 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://www.volcengine.com/docs/82379/1099320",
     "product_ids": [
       "ui-tars-1.5-7b"
     ],
@@ -1874,7 +1874,7 @@
   {
     "chunk_id": "cp_model_09e182a80ca4",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Zhipu AI glm-5.3-flashx-legal (glm-5.3-flashx-legal)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.3-flashx-legal\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.37 USD/1M, cache_hit=0.075 USD/1M, output=1.25 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://open.bigmodel.cn/pricing",
+    "text": "模型定价卡片｜Zhipu AI glm-5.3-flashx-legal (glm-5.3-flashx-legal)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.3-flashx-legal\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.37 USD/1M, cache_hit=0.075 USD/1M, output=1.25 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://open.bigmodel.cn/pricing",
     "product_ids": [
       "glm-5.3-flashx-legal"
     ],
@@ -1898,7 +1898,7 @@
   {
     "chunk_id": "cp_model_c88449fdccc8",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Zhipu AI glm-5.3-prime (glm-5.3-prime)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.3-prime\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.68 USD/1M, cache_hit=0.336 USD/1M, output=5.28 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://open.bigmodel.cn/pricing",
+    "text": "模型定价卡片｜Zhipu AI glm-5.3-prime (glm-5.3-prime)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.3-prime\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.68 USD/1M, cache_hit=0.336 USD/1M, output=5.28 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://open.bigmodel.cn/pricing",
     "product_ids": [
       "glm-5.3-prime"
     ],
@@ -1922,7 +1922,7 @@
   {
     "chunk_id": "cp_model_511acfed3807",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Zhipu AI glm-5.4 (glm-5.4)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.4\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.4 USD/1M, cache_hit=0.26 USD/1M, output=4.4 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://open.bigmodel.cn/pricing",
+    "text": "模型定价卡片｜Zhipu AI glm-5.4 (glm-5.4)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.4\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.4 USD/1M, cache_hit=0.26 USD/1M, output=4.4 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://open.bigmodel.cn/pricing",
     "product_ids": [
       "glm-5.4"
     ],
@@ -1946,7 +1946,7 @@
   {
     "chunk_id": "cp_model_6b1c05182a46",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Zhipu AI glm-5v-turbo (glm-5v-turbo)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5v-turbo\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：202,752 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.2 USD/1M, cache_hit=0.24 USD/1M, output=4.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://open.bigmodel.cn/pricing",
+    "text": "模型定价卡片｜Zhipu AI glm-5v-turbo (glm-5v-turbo)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5v-turbo\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：202,752 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.2 USD/1M, cache_hit=0.24 USD/1M, output=4.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://open.bigmodel.cn/pricing",
     "product_ids": [
       "glm-5v-turbo"
     ],
@@ -1970,7 +1970,7 @@
   {
     "chunk_id": "cp_model_20e786a924d0",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜xAI grok-4.3 (grok-4.3)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.3\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.25 USD/1M, cache_hit=0.2 USD/1M, output=2.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://docs.x.ai/docs/models",
+    "text": "模型定价卡片｜xAI grok-4.3 (grok-4.3)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.3\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.25 USD/1M, cache_hit=0.2 USD/1M, output=2.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.x.ai/docs/models",
     "product_ids": [
       "grok-4.3"
     ],
@@ -1994,7 +1994,7 @@
   {
     "chunk_id": "cp_model_dc1b3c0d3020",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜xAI grok-4.5 (grok-4.5)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.5\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：500,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.3 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://docs.x.ai/docs/models",
+    "text": "模型定价卡片｜xAI grok-4.5 (grok-4.5)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.5\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：500,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.3 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.x.ai/docs/models",
     "product_ids": [
       "grok-4.5"
     ],
@@ -2018,7 +2018,7 @@
   {
     "chunk_id": "cp_model_87f2a32162c4",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜xAI grok-4.6 (grok-4.6)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.6\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：500,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.5 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://docs.x.ai/docs/models",
+    "text": "模型定价卡片｜xAI grok-4.6 (grok-4.6)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.6\n渠道类型（channel_type）：聚合平台（aggregator）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：500,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=0.5 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.x.ai/docs/models",
     "product_ids": [
       "grok-4.6"
     ],
@@ -2042,7 +2042,7 @@
   {
     "chunk_id": "cp_model_93571c6e49d7",
     "kind": "model_pricing",
-    "text": "模型定价卡片｜Grok 4.7 (grok-4.7)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.7\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：500,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=2.0 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-24｜官方来源：https://docs.x.ai/docs/models",
+    "text": "模型定价卡片｜Grok 4.7 (grok-4.7)\n厂商（Provider）：xAI\n模型ID（model_id）：grok-4.7\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：500,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=2.0 USD/1M, cache_hit=2.0 USD/1M, output=6.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.x.ai/docs/models",
     "product_ids": [
       "grok-4.7"
     ],
@@ -2061,6 +2061,774 @@
       "currency": "USD",
       "china_filing_compliant": false,
       "source_url": "https://docs.x.ai/docs/models"
+    }
+  },
+  {
+    "chunk_id": "cp_model_fbefe8118b21",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜ERNIE-5.1 (ernie-5.1-cn)\n厂商（Provider）：Baidu Qianfan\n模型ID（model_id）：ernie-5.1-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=4.0 CNY/1M, cache_hit=4.0 CNY/1M, output=18.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+    "product_ids": [
+      "ernie-5.1-cn"
+    ],
+    "section": "Baidu Qianfan",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "ernie-5.1-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "ernie-5.1-cn",
+      "provider": "Baidu Qianfan",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
+    }
+  },
+  {
+    "chunk_id": "cp_model_abcc0c8a63e6",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜ERNIE-5.5-Flash (ernie-5.5-flash-cn)\n厂商（Provider）：Baidu Qianfan\n模型ID（model_id）：ernie-5.5-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 CNY/1M, cache_hit=0.2 CNY/1M, output=8.0 CNY/1M\n错峰折扣：支持（非高峰时段单价 ×1.0）\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+    "product_ids": [
+      "ernie-5.5-flash-cn"
+    ],
+    "section": "Baidu Qianfan",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "ernie-5.5-flash-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "ernie-5.5-flash-cn",
+      "provider": "Baidu Qianfan",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
+    }
+  },
+  {
+    "chunk_id": "cp_model_0164f5212183",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜ERNIE-Light-DT (ernie-light-dt-cn)\n厂商（Provider）：Baidu Qianfan\n模型ID（model_id）：ernie-light-dt-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=8.0 CNY/1M, cache_hit=0.8 CNY/1M, output=28.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+    "product_ids": [
+      "ernie-light-dt-cn"
+    ],
+    "section": "Baidu Qianfan",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "ernie-light-dt-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "ernie-light-dt-cn",
+      "provider": "Baidu Qianfan",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
+    }
+  },
+  {
+    "chunk_id": "cp_model_4dfd077deb6c",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Gemini 3.6 Flash (gemini-3.6-flash)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-3.6-flash\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=0.75 USD/1M, cache_hit=0.075 USD/1M, output=3.75 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://aistudio.google.com/docs/pricing.md",
+    "product_ids": [
+      "gemini-3.6-flash"
+    ],
+    "section": "Google Gemini",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "gemini-3.6-flash"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "gemini-3.6-flash",
+      "provider": "Google Gemini",
+      "channel_type": "first_party",
+      "currency": "USD",
+      "china_filing_compliant": false,
+      "source_url": "https://aistudio.google.com/docs/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_237a7cd17552",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Gemini Carbon (gemini-4-carbon)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-4-carbon\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=4.0 USD/1M, cache_hit=0.2 USD/1M, output=20.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://aistudio.google.com/docs/pricing.md",
+    "product_ids": [
+      "gemini-4-carbon"
+    ],
+    "section": "Google Gemini",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "gemini-4-carbon"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "gemini-4-carbon",
+      "provider": "Google Gemini",
+      "channel_type": "first_party",
+      "currency": "USD",
+      "china_filing_compliant": false,
+      "source_url": "https://aistudio.google.com/docs/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_9e1e4b53aa59",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Gemini Hydrogen (gemini-4-hydrogen)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-4-hydrogen\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.5 USD/1M, cache_hit=0.075 USD/1M, output=7.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://aistudio.google.com/docs/pricing.md",
+    "product_ids": [
+      "gemini-4-hydrogen"
+    ],
+    "section": "Google Gemini",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "gemini-4-hydrogen"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "gemini-4-hydrogen",
+      "provider": "Google Gemini",
+      "channel_type": "first_party",
+      "currency": "USD",
+      "china_filing_compliant": false,
+      "source_url": "https://aistudio.google.com/docs/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_f2de8f236411",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Gemini Neon (gemini-4-neon)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-4-neon\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=3.0 USD/1M, cache_hit=0.15 USD/1M, output=15.0 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://aistudio.google.com/docs/pricing.md",
+    "product_ids": [
+      "gemini-4-neon"
+    ],
+    "section": "Google Gemini",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "gemini-4-neon"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "gemini-4-neon",
+      "provider": "Google Gemini",
+      "channel_type": "first_party",
+      "currency": "USD",
+      "china_filing_compliant": false,
+      "source_url": "https://aistudio.google.com/docs/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_b6503e6b1a0c",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Gemini Helium (gemini-helium)\n厂商（Provider）：Google Gemini\n模型ID（model_id）：gemini-helium\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：USD（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）\n标准单价（每百万 Token）：input=1.5 USD/1M, cache_hit=0.075 USD/1M, output=7.5 USD/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://aistudio.google.com/docs/pricing.md",
+    "product_ids": [
+      "gemini-helium"
+    ],
+    "section": "Google Gemini",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "gemini-helium"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "gemini-helium",
+      "provider": "Google Gemini",
+      "channel_type": "first_party",
+      "currency": "USD",
+      "china_filing_compliant": false,
+      "source_url": "https://aistudio.google.com/docs/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_f2481f34aa21",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜MiniMax-M3 (minimax-m3-cn)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m3-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.1 CNY/1M, cache_hit=0.42 CNY/1M, output=8.4 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimax.cn/docs/pricing/overview.md",
+    "product_ids": [
+      "minimax-m3-cn"
+    ],
+    "section": "MiniMax",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "minimax-m3-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "minimax-m3-cn",
+      "provider": "MiniMax",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.minimax.cn/docs/pricing/overview.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_5b50e132fe03",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜MiniMax-M3 (> 512k 输入 tokens) (minimax-m3-gt-512k-cn)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m3-gt-512k-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=4.2 CNY/1M, cache_hit=0.84 CNY/1M, output=16.8 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimax.cn/docs/pricing/overview.md",
+    "product_ids": [
+      "minimax-m3-gt-512k-cn"
+    ],
+    "section": "MiniMax",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "minimax-m3-gt-512k-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "minimax-m3-gt-512k-cn",
+      "provider": "MiniMax",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.minimax.cn/docs/pricing/overview.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_469588cf2e1c",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜MiniMax-M3.1-Flash (minimax-m3.1-flash-cn)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m3.1-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.0 CNY/1M, cache_hit=0.1 CNY/1M, output=4.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimax.cn/docs/pricing/overview.md",
+    "product_ids": [
+      "minimax-m3.1-flash-cn"
+    ],
+    "section": "MiniMax",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "minimax-m3.1-flash-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "minimax-m3.1-flash-cn",
+      "provider": "MiniMax",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.minimax.cn/docs/pricing/overview.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_cc3436d2038b",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜MiniMax-M4-Highspeed (minimax-m4-highspeed-cn)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m4-highspeed-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=10.0 CNY/1M, cache_hit=0.6 CNY/1M, output=40.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimax.cn/docs/pricing/overview.md",
+    "product_ids": [
+      "minimax-m4-highspeed-cn"
+    ],
+    "section": "MiniMax",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "minimax-m4-highspeed-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "minimax-m4-highspeed-cn",
+      "provider": "MiniMax",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.minimax.cn/docs/pricing/overview.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_e74459394ee9",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜step-1o-turbo-vision (step-1o-turbo-vision-cn)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-1o-turbo-vision-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.5 CNY/1M, cache_hit=0.5 CNY/1M, output=8.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "product_ids": [
+      "step-1o-turbo-vision-cn"
+    ],
+    "section": "StepFun",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "step-1o-turbo-vision-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "step-1o-turbo-vision-cn",
+      "provider": "StepFun",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_79d8bab1f5b0",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜step-3.5-flash-2603 (step-3.5-flash-2603-cn)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-3.5-flash-2603-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.7 CNY/1M, cache_hit=0.14 CNY/1M, output=2.1 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "product_ids": [
+      "step-3.5-flash-2603-cn"
+    ],
+    "section": "StepFun",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "step-3.5-flash-2603-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "step-3.5-flash-2603-cn",
+      "provider": "StepFun",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_93b11169d00c",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜step-3.5-flash (step-3.5-flash-cn)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-3.5-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.7 CNY/1M, cache_hit=0.14 CNY/1M, output=2.1 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "product_ids": [
+      "step-3.5-flash-cn"
+    ],
+    "section": "StepFun",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "step-3.5-flash-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "step-3.5-flash-cn",
+      "provider": "StepFun",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_62cfb4b1e29d",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜step-3.7-flash (step-3.7-flash-cn)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-3.7-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=1.35 CNY/1M, cache_hit=0.27 CNY/1M, output=8.1 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "product_ids": [
+      "step-3.7-flash-cn"
+    ],
+    "section": "StepFun",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "step-3.7-flash-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "step-3.7-flash-cn",
+      "provider": "StepFun",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_b25f3a6bd49d",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Step 5 (step-5-cn)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-5-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=7.0 CNY/1M, cache_hit=0.7 CNY/1M, output=20.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "product_ids": [
+      "step-5-cn"
+    ],
+    "section": "StepFun",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "step-5-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "step-5-cn",
+      "provider": "StepFun",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_1d4100752929",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Step 5 Preview (step-5-preview-cn)\n厂商（Provider）：StepFun\n模型ID（model_id）：step-5-preview-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=7.0 CNY/1M, cache_hit=0.7 CNY/1M, output=20.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "product_ids": [
+      "step-5-preview-cn"
+    ],
+    "section": "StepFun",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "step-5-preview-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "step-5-preview-cn",
+      "provider": "StepFun",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_636d1ce493aa",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Hy4 (hy4-cn)\n厂商（Provider）：Tencent Cloud ADP\n模型ID（model_id）：hy4-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=6.0 CNY/1M, cache_hit=0.3 CNY/1M, output=18.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cloud.tencent.com/document/product/1823/130055",
+    "product_ids": [
+      "hy4-cn"
+    ],
+    "section": "Tencent Cloud ADP",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "hy4-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "hy4-cn",
+      "provider": "Tencent Cloud ADP",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://cloud.tencent.com/document/product/1823/130055"
+    }
+  },
+  {
+    "chunk_id": "cp_model_781f21d2559b",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Hy4.1 flash (hy4-flash-cn)\n厂商（Provider）：Tencent Cloud ADP\n模型ID（model_id）：hy4-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.5 CNY/1M, cache_hit=0.02 CNY/1M, output=2.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://cloud.tencent.com/document/product/1823/130055",
+    "product_ids": [
+      "hy4-flash-cn"
+    ],
+    "section": "Tencent Cloud ADP",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "hy4-flash-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "hy4-flash-cn",
+      "provider": "Tencent Cloud ADP",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://cloud.tencent.com/document/product/1823/130055"
+    }
+  },
+  {
+    "chunk_id": "cp_model_bb15da543930",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Doubao-Seed-2.0-mini (doubao-seed-2.0-mini-cn)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：doubao-seed-2.0-mini-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：262,144 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.2 CNY/1M, cache_hit=0.04 CNY/1M, output=2.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
+    "product_ids": [
+      "doubao-seed-2.0-mini-cn"
+    ],
+    "section": "Volcengine Ark",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "doubao-seed-2.0-mini-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "doubao-seed-2.0-mini-cn",
+      "provider": "Volcengine Ark",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_644df0dd2f87",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Doubao-Seed-2.1-lite (doubao-seed-2.1-lite-cn)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：doubao-seed-2.1-lite-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.8 CNY/1M, cache_hit=0.16 CNY/1M, output=2.7 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
+    "product_ids": [
+      "doubao-seed-2.1-lite-cn"
+    ],
+    "section": "Volcengine Ark",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "doubao-seed-2.1-lite-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "doubao-seed-2.1-lite-cn",
+      "provider": "Volcengine Ark",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_3c0aca7b0d3e",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Doubao-Seed-2.1-pro (doubao-seed-2.1-pro-cn)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：doubao-seed-2.1-pro-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=6.0 CNY/1M, cache_hit=1.2 CNY/1M, output=30.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
+    "product_ids": [
+      "doubao-seed-2.1-pro-cn"
+    ],
+    "section": "Volcengine Ark",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "doubao-seed-2.1-pro-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "doubao-seed-2.1-pro-cn",
+      "provider": "Volcengine Ark",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_aa147c1bb6b7",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜Doubao-Seed-2.2-turbo (doubao-seed-2.2-turbo-cn)\n厂商（Provider）：Volcengine Ark\n模型ID（model_id）：doubao-seed-2.2-turbo-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,048,576 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=3.0 CNY/1M, cache_hit=0.15 CNY/1M, output=15.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：支持（24h SLA 折扣 ×0.5，可与缓存叠加）\n数据核验日期：2026-12-27｜官方来源：https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
+    "product_ids": [
+      "doubao-seed-2.2-turbo-cn"
+    ],
+    "section": "Volcengine Ark",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "doubao-seed-2.2-turbo-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "doubao-seed-2.2-turbo-cn",
+      "provider": "Volcengine Ark",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_dce8594d07de",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜GLM-4-Plus (glm-4-plus-cn)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-4-plus-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=5.0 CNY/1M, cache_hit=2.5 CNY/1M, output=5.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+    "product_ids": [
+      "glm-4-plus-cn"
+    ],
+    "section": "Zhipu AI",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "glm-4-plus-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "glm-4-plus-cn",
+      "provider": "Zhipu AI",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_54f18a58a8b6",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜GLM-4.7-FlashX (glm-4.7-flashx-cn)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-4.7-flashx-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：200,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.5 CNY/1M, cache_hit=0.1 CNY/1M, output=3.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+    "product_ids": [
+      "glm-4.7-flashx-cn"
+    ],
+    "section": "Zhipu AI",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "glm-4.7-flashx-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "glm-4.7-flashx-cn",
+      "provider": "Zhipu AI",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_1b391ce3368f",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜GLM-5.2 (glm-5.2-cn)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.2-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=8.0 CNY/1M, cache_hit=2.0 CNY/1M, output=28.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+    "product_ids": [
+      "glm-5.2-cn"
+    ],
+    "section": "Zhipu AI",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "glm-5.2-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "glm-5.2-cn",
+      "provider": "Zhipu AI",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_357459523214",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜GLM-5.3 (glm-5.3-cn)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.3-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=8.0 CNY/1M, cache_hit=2.0 CNY/1M, output=28.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+    "product_ids": [
+      "glm-5.3-cn"
+    ],
+    "section": "Zhipu AI",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "glm-5.3-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "glm-5.3-cn",
+      "provider": "Zhipu AI",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_13049ebe034b",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜GLM-5.3-FlashX (glm-5.3-flashx-cn)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.3-flashx-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=2.0 CNY/1M, cache_hit=0.57 CNY/1M, output=7.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+    "product_ids": [
+      "glm-5.3-flashx-cn"
+    ],
+    "section": "Zhipu AI",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "glm-5.3-flashx-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "glm-5.3-flashx-cn",
+      "provider": "Zhipu AI",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_5d407b1bfa80",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜MiniMax-M4 (minimax-m4-cn)\n厂商（Provider）：MiniMax\n模型ID（model_id）：minimax-m4-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：128,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=5.0 CNY/1M, cache_hit=0.3 CNY/1M, output=20.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://platform.minimax.cn/docs/pricing/overview.md",
+    "product_ids": [
+      "minimax-m4-cn"
+    ],
+    "section": "MiniMax",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "minimax-m4-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "minimax-m4-cn",
+      "provider": "MiniMax",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://platform.minimax.cn/docs/pricing/overview.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_b2a80fad1da1",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜GLM-5.3-Flash (glm-5.3-flash-cn)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.3-flash-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=0.8 CNY/1M, cache_hit=0.23 CNY/1M, output=2.8 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+    "product_ids": [
+      "glm-5.3-flash-cn"
+    ],
+    "section": "Zhipu AI",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "glm-5.3-flash-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "glm-5.3-flash-cn",
+      "provider": "Zhipu AI",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    }
+  },
+  {
+    "chunk_id": "cp_model_bc20be26ec5e",
+    "kind": "model_pricing",
+    "text": "模型定价卡片｜GLM-5.4 (glm-5.4-cn)\n厂商（Provider）：Zhipu AI\n模型ID（model_id）：glm-5.4-cn\n渠道类型（channel_type）：原厂直供（first_party）\n计价币种：CNY（跨币种参考汇率：1 USD = 7.2 CNY）\n上下文窗口（context_window_tokens）：1,000,000 tokens\n最高并发上限（max_concurrency）：官网公开表未披露明确并发上限（需人工核对配额）\n境内备案合规（china_filing_compliant）：已完成中国大陆境内备案合规（可用于国内面向公众上线业务）\n标准单价（每百万 Token）：input=8.0 CNY/1M, cache_hit=2.0 CNY/1M, output=28.0 CNY/1M\n错峰折扣：不支持\nBatch 异步批处理：不支持\n数据核验日期：2026-12-27｜官方来源：https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+    "product_ids": [
+      "glm-5.4-cn"
+    ],
+    "section": "Zhipu AI",
+    "source": {
+      "document": "models.json",
+      "table_index": null,
+      "row_index": null,
+      "section": "glm-5.4-cn"
+    },
+    "metadata": {
+      "corpus": "cloud_pricing",
+      "model_id": "glm-5.4-cn",
+      "provider": "Zhipu AI",
+      "channel_type": "first_party",
+      "currency": "CNY",
+      "china_filing_compliant": true,
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
     }
   },
   {
@@ -2226,7 +2994,7 @@
   {
     "chunk_id": "cp_rule_7f3b090e1122",
     "kind": "pricing_rule",
-    "text": "公开知识库收录范围与跨币种汇率说明｜SCOPE-FX-OVERVIEW\n收录厂商（共 16 家）：Alibaba Cloud Bailian, Anthropic, Baidu Qianfan, Cohere, DeepSeek, Google Gemini, Meta, MiniMax, Mistral AI, Moonshot Kimi, OpenAI, StepFun, Tencent Cloud ADP, Volcengine Ark, Zhipu AI, xAI\n收录模型（共 86 款）：deepseek-flash, deepseek-v4-pro, tencent-hy3, tencent-hy4-preview, qwen4-max-intl, qwen3.8-max-intl, gemini-3.1-flash-lite, gemini-3.8-flash, gpt-6-luna, gpt-6.1-sol, gpt-6-astra, kimi-k3.1-pro, qwen-flash-cn, qwen-plus-cn, qwen3.5-flash-cn, qwen3.6-flash-cn, qwen3.6-plus-cn, qwen3.7-flash-cn, qwen3.7-plus-cn, qwen3.8-max-cn, qwen3.8-max-prime, qwen3.8-omni-flash, qwen4-35b-a3b, qwen4-max, claude-fable-5-2, claude-haiku-4-5, claude-haiku-5-5, claude-opus-5-5, claude-opus-5-6, claude-sonnet-4-6, claude-sonnet-5, claude-sonnet-5-5, claude-sonnet-5-6, ernie-5.5-flash-preview, ernie-light-dt-1.0-intl, command-a-plus, command-r-08-2024, command-r-plus-08-2024, command-r7b-12-2024, deepseek-v4-pro-0813, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, deepseek-v4.1-flash-1214, gemma-3-27b-it, gemma-3-4b-it, gemma-4-26b-a4b-it, gemma-4-31b-it, llama-3.2-3b-instruct, llama-3.3-70b-instruct, llama-4-maverick, llama-4-scout, minimax-m2.7, minimax-m3, minimax-m3.1-flash, minimax-m4, mistral-small-3.1-24b-instruct, mistral-small-3.2-24b-instruct, pixtral-large-2502, voxtral-small-24b-2507, kimi-k2.6, kimi-k2.7-code, kimi-k3, chat-latest, gpt-6-cyber, gpt-6-rosalind, gpt-6.1-terra, gpt-6.2-cyber, gpt-6.2-sol, gpt-6.3-astra, gpt-chat-latest, gpt-oss-120b, gpt-oss-20b, step-3.7-flash, step-5, seed-2-1-turbo, seed-2.0-lite, seed-2.0-mini, ui-tars-1.5-7b, glm-5.3-flashx-legal, glm-5.3-prime, glm-5.4, glm-5v-turbo, grok-4.3, grok-4.5, grok-4.6, grok-4.7\n跨币种估算参考汇率：1 USD = 7.2 CNY（仅作跨币种横向估算参考，正式报价请按结算日汇率覆写。）\n边界声明：凡未在上述清单中的厂商/模型（如未发布型号、企业私有化部署报价）或未公开披露的区域级并发配额，本知识库均无授权数据，必须明确拒答并提示联系官方商务。",
+    "text": "公开知识库收录范围与跨币种汇率说明｜SCOPE-FX-OVERVIEW\n收录厂商（共 16 家）：Alibaba Cloud Bailian, Anthropic, Baidu Qianfan, Cohere, DeepSeek, Google Gemini, Meta, MiniMax, Mistral AI, Moonshot Kimi, OpenAI, StepFun, Tencent Cloud ADP, Volcengine Ark, Zhipu AI, xAI\n收录模型（共 118 款）：deepseek-flash, deepseek-v4-pro, tencent-hy3, tencent-hy4-preview, qwen4-max-intl, qwen3.8-max-intl, gemini-3.1-flash-lite, gemini-3.8-flash, gpt-6-luna, gpt-6.1-sol, gpt-6-astra, kimi-k3.1-pro, qwen-flash-cn, qwen-plus-cn, qwen3.5-flash-cn, qwen3.6-flash-cn, qwen3.6-plus-cn, qwen3.7-flash-cn, qwen3.7-plus-cn, qwen3.8-max-cn, qwen3.8-max-prime, qwen3.8-omni-flash, qwen4-35b-a3b, qwen4-max, claude-fable-5-2, claude-haiku-4-5, claude-haiku-5-5, claude-opus-5-5, claude-opus-5-6, claude-sonnet-4-6, claude-sonnet-5, claude-sonnet-5-5, claude-sonnet-5-6, ernie-5.5-flash-preview, ernie-light-dt-1.0-intl, command-a-plus, command-r-08-2024, command-r-plus-08-2024, command-r7b-12-2024, deepseek-v4-pro-0813, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, deepseek-v4.1-flash-1214, gemma-3-27b-it, gemma-3-4b-it, gemma-4-26b-a4b-it, gemma-4-31b-it, llama-3.2-3b-instruct, llama-3.3-70b-instruct, llama-4-maverick, llama-4-scout, minimax-m2.7, minimax-m3, minimax-m3.1-flash, minimax-m4, mistral-small-3.1-24b-instruct, mistral-small-3.2-24b-instruct, pixtral-large-2502, voxtral-small-24b-2507, kimi-k2.6, kimi-k2.7-code, kimi-k3, chat-latest, gpt-6-cyber, gpt-6-rosalind, gpt-6.1-terra, gpt-6.2-cyber, gpt-6.2-sol, gpt-6.3-astra, gpt-chat-latest, gpt-oss-120b, gpt-oss-20b, step-3.7-flash, step-5, seed-2-1-turbo, seed-2.0-lite, seed-2.0-mini, ui-tars-1.5-7b, glm-5.3-flashx-legal, glm-5.3-prime, glm-5.4, glm-5v-turbo, grok-4.3, grok-4.5, grok-4.6, grok-4.7, ernie-5.1-cn, ernie-5.5-flash-cn, ernie-light-dt-cn, gemini-3.6-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, minimax-m3-cn, minimax-m3-gt-512k-cn, minimax-m3.1-flash-cn, minimax-m4-highspeed-cn, step-1o-turbo-vision-cn, step-3.5-flash-2603-cn, step-3.5-flash-cn, step-3.7-flash-cn, step-5-cn, step-5-preview-cn, hy4-cn, hy4-flash-cn, doubao-seed-2.0-mini-cn, doubao-seed-2.1-lite-cn, doubao-seed-2.1-pro-cn, doubao-seed-2.2-turbo-cn, glm-4-plus-cn, glm-4.7-flashx-cn, glm-5.2-cn, glm-5.3-cn, glm-5.3-flashx-cn, minimax-m4-cn, glm-5.3-flash-cn, glm-5.4-cn\n跨币种估算参考汇率：1 USD = 7.2 CNY（仅作跨币种横向估算参考，正式报价请按结算日汇率覆写。）\n边界声明：凡未在上述清单中的厂商/模型（如未发布型号、企业私有化部署报价）或未公开披露的区域级并发配额，本知识库均无授权数据，必须明确拒答并提示联系官方商务。",
     "product_ids": [],
     "section": "GLOBAL",
     "source": {

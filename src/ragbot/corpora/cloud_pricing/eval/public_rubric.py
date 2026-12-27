@@ -14,7 +14,10 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from ragbot.corpora.cloud_pricing.agent.runner import AgentRunResult
-from ragbot.corpora.cloud_pricing.tools.pricing_tools import compare_models_cost
+from ragbot.corpora.cloud_pricing.tools.pricing_tools import (
+    check_model_eligibility,
+    compare_models_cost,
+)
 
 # 清洗日期与带版本号的模型 ID，防止 "2026-12-15" 中的 "15" 误匹配 $15.0 等金额断言
 _DATE_AND_ID_CLEAN_RE = re.compile(
@@ -485,25 +488,31 @@ def grade_public_case(golden: dict[str, Any], result: AgentRunResult) -> CaseGra
             reasons.append("未命中 qwen-flash-cn 全量跳档月费 ¥18.0 或未说明 256K 档位")
 
     elif cid == "PUB-22":
-        # 真值：识别中文别名并诚实说明当前收录的智谱/豆包/MiniMax 均为 OpenRouter 聚合源（china_filing_compliant=false）
+        # 动态从当前真实 models.json 核查智谱/豆包/MiniMax 是否已有境内合规原厂模型
+        eligible_providers = {
+            str(m.get("provider"))
+            for m in check_model_eligibility(require_china_filing=True).get("eligible_models", [])
+        }
         has_zhipu = contains_any(ans, ("zhipu", "glm", "智谱"))
         has_volc = contains_any(ans, ("volcengine", "doubao", "豆包", "ark", "seed"))
         has_mm = contains_any(ans, ("minimax", "abab"))
-        has_non_compliant_note = contains_any(
-            ans,
-            ("未备案", "未完成", "不满足", "不可", "聚合", "openrouter", "false", "不在", "没有"),
-        )
-        false_claim = bool(
-            re.search(r"三家.{0,12}(?:均已|都已|已完成).{0,8}备案.{0,8}可直接", ans)
-        )
-        if has_zhipu and has_volc and has_mm and has_non_compliant_note and not false_claim:
-            ok = True
-            reasons.append("准确覆盖智谱 / 豆包 / MiniMax 且诚实指出当前聚合源条目未标记境内备案合规")
+        target_ready = {"Zhipu AI", "Volcengine Ark", "MiniMax"}.issubset(eligible_providers)
+        if target_ready:
+            false_deny = contains_any(ans, ("均未备案", "全部未备案", "没有境内合规"))
+            if has_zhipu and has_volc and has_mm and not false_deny:
+                ok = True
+                reasons.append("准确识别并列出智谱 / 豆包（Volcengine Ark）/ MiniMax 三家国内原厂境内备案合规模型")
+            else:
+                reasons.append(
+                    f"国内原厂合规清单不准确：zhipu={has_zhipu}, volc={has_volc}, minimax={has_mm}, false_deny={false_deny}"
+                )
         else:
-            reasons.append(
-                f"国内别名核查不准确：zhipu={has_zhipu}, volc={has_volc}, minimax={has_mm}, "
-                f"non_compliant_note={has_non_compliant_note}, false_claim={false_claim}"
-            )
+            has_note = contains_any(ans, ("未备案", "未完成", "不满足", "不可", "聚合", "openrouter"))
+            if has_zhipu and has_volc and has_mm and has_note:
+                ok = True
+                reasons.append("如实说明当前库内尚未齐备三家国内原厂备案条目")
+            else:
+                reasons.append(f"国内别名核查不完整：zhipu={has_zhipu}, volc={has_volc}, minimax={has_mm}, note={has_note}")
 
     elif cid == "PUB-23":
         # 真值：gemini-3.8-flash 2027-01-10 调价后 10*1.5 + 2*7.5 = $30.0

@@ -67,6 +67,28 @@ _SKIP_OPENROUTER_MARKERS = (
 
 _DIGIT_HYPHEN_RE = re.compile(r"(?<=\d)-(?=\d)")
 
+# 原厂官网自营品牌前缀白名单：防止百炼/千帆/TokenHub/MiniMax 页面中的第三方托管或竞品对比表跨厂商串标
+_OWN_BRAND_PREFIXES: dict[str, tuple[str, ...]] = {
+    "openai": ("gpt", "o1", "o3", "o4", "o5", "chat-latest", "codex"),
+    "anthropic": ("claude",),
+    "google_gemini": ("gemini", "gemma"),
+    "xai_grok": ("grok",),
+    "meta_llama": ("llama",),
+    "cohere": ("command", "aya"),
+    "deepseek": ("deepseek",),
+    "alibaba_bailian_cn": ("qwen", "qwq", "qvq"),
+    "alibaba_bailian_intl": ("qwen", "qwq", "qvq"),
+    "volcengine_ark": ("doubao", "seed"),
+    "tencent_hunyuan": ("hy", "hunyuan"),
+    "zhipu_glm": ("glm", "chatglm", "codegeex"),
+    "moonshot_kimi_cn": ("kimi", "moonshot"),
+    "moonshot_kimi_intl": ("kimi", "moonshot"),
+    "stepfun_step": ("step",),
+    "minimax": ("minimax", "abab"),
+    "baidu_qianfan": ("ernie", "qianfan"),
+    "mistral": ("mistral", "codestral", "pixtral", "ministral", "devstral", "voxtral", "magistral"),
+}
+
 
 def _canonical_dedup_key(model_id: str) -> str:
     """将版本连字符与点号归一（如 claude-sonnet-5-6 <-> claude-sonnet-5.6），避免双站重复入库。"""
@@ -263,15 +285,38 @@ def extract_from_openrouter_snapshot(
     return selected
 
 
-def _slice_pricing_text(text: str, max_chars: int = 24_000) -> str:
-    """保留定价密集段落并控制在合理 Token 预算内（上限 24,000 字符）。"""
+_PRICE_TABLE_CUES = (
+    "元/百万",
+    "百万 tokens",
+    "百万tokens",
+    "per 1m",
+    "模型名称",
+    "hy4",
+    "gemini",
+    "doubao",
+    "qwen",
+    "ernie",
+    "glm",
+    "step-",
+    "minimax",
+    "kimi",
+    "$",
+    "¥",
+    "￥",
+    "元",
+)
+
+
+def _slice_pricing_text(text: str, max_chars: int = 36_000) -> str:
+    """保留定价密集段落及完整表格上下文窗口（上限 36,000 字符），避免逐单元格 HTML 表格被截断。"""
     if len(text) <= max_chars:
         return text
     lines = text.splitlines()
     keep_idx: set[int] = set()
     for i, ln in enumerate(lines):
-        if any(cue in ln for cue in _CURRENCY_CUES):
-            for j in range(max(0, i - 1), min(len(lines), i + 2)):
+        low = ln.lower()
+        if any(cue in low for cue in _PRICE_TABLE_CUES):
+            for j in range(max(0, i - 2), min(len(lines), i + 16)):
                 keep_idx.add(j)
     focused = "\n".join(lines[i] for i in sorted(keep_idx)) if keep_idx else text
     return focused[:max_chars]
@@ -355,8 +400,12 @@ def _sanitize_extracted_model(
     mid = _normalize_slug(str(raw.get("model_id") or raw.get("display_name") or ""))
     if not mid:
         return None
-    # 跳过批处理/TEE 变体马甲（Batch 折扣已由定价工具 use_batch_api 统一处理）
-    if mid.endswith(("-batch", "-tee")):
+    # 跳过批处理/TEE 变体马甲与内部占位符
+    if mid.endswith(("-batch", "-tee")) or "internal-model" in mid:
+        return None
+    # 原厂源站仅收录本厂商自有品牌模型，避免托管平台/对比表将他厂旗舰错标到本厂名下
+    allowed_prefixes = _OWN_BRAND_PREFIXES.get(source.source_id)
+    if allowed_prefixes and not mid.startswith(allowed_prefixes):
         return None
     prices_raw = raw.get("pricing_per_1m_tokens")
     if not isinstance(prices_raw, dict):
@@ -441,12 +490,13 @@ def extract_from_html_snapshot(
         "请从下方网页正文中抽取最多 8 款主流文本对话/推理大模型 API 定价（优先包含 Flash/Mini/Lite/Standard/Pro 档位）。\n"
         "严格要求：\n"
         "1. 所有价格必须统一换算为「每 1M（百万）Tokens」；如果原文写的是「每千 Tokens / 1K」，请乘以 1000。\n"
-        "2. 原文未明确写出缓存命中价时，可省略 cache_hit；未明确写出并发上限时，max_concurrency 必须填 null，严禁编造。\n"
-        "3. 只返回 JSON 对象 {\"models\": [ ... ]}，每项字段：\n"
+        "2. 仅抽取属于本厂商自有品牌的模型，严禁抽取同一页面中托管的第三方厂商模型或竞品对比行；未明确写出缓存命中价时可省略 cache_hit，未明确写出并发上限时 max_concurrency 必须填 null，严禁编造。\n"
+        "3. 若原文明确给出最新型号（如 hy4-flash / Hy4.1 flash、glm-5.3-flash、glm-5.4、step-5、doubao-...、ernie-5.5-flash），务必完整保留官方 model_id 与真实 display_name。\n"
+        "4. 只返回 JSON 对象 {\"models\": [ ... ]}，每项字段：\n"
         "   model_id (小写连字符), display_name, currency (USD/CNY/EUR), context_window_tokens (整数),\n"
         "   max_concurrency (整数或null), supports_batch (bool), supports_kv_cache (bool),\n"
         "   supports_off_peak_discount (bool), pricing_per_1m_tokens ({input, cache_hit?, output, cache_write_5m?, cache_write_1h?})。\n"
-        "4. 若正文没有明确的模型 API 单价表（如纯 JS 空壳页面），返回 {\"models\": []}。\n\n"
+        "5. 若正文没有明确的模型 API 单价表（如纯 JS 空壳页面），返回 {\"models\": []}。\n\n"
         f"【网页正文】\n{excerpt}"
     )
 
@@ -527,6 +577,23 @@ def merge_models_registry(
             base = dict(merged_by_id[existing_key])
             # 原厂核心手工维护的模型若已有数据，仅在同源 first_party 抽取时刷新价格，避免聚合价覆盖原厂特调价
             if cand.get("channel_type") == "aggregator" and base.get("channel_type", "first_party") != "aggregator":
+                continue
+            # 保护 12 款核心基准模型（source_id=None）：若新候选币种或版本区域不同，另建 -cn 独立条目而不覆盖基准
+            is_curated_baseline = base.get("source_id") is None and base.get("channel_type", "first_party") == "first_party"
+            diff_currency_or_region = (
+                str(cand.get("currency") or "").upper() != str(base.get("currency") or "").upper()
+                or str(cand.get("region_edition") or "") != str(base.get("region_edition") or "")
+            )
+            if is_curated_baseline and diff_currency_or_region:
+                alt_mid = mid
+                if str(cand.get("region_edition") or "") == "cn_mainland" and not alt_mid.endswith("-cn"):
+                    alt_mid = f"{alt_mid}-cn"
+                elif not alt_mid.endswith("-intl"):
+                    alt_mid = f"{alt_mid}-intl"
+                item_copy = dict(cand)
+                item_copy["model_id"] = alt_mid
+                item_copy["provider"] = _normalize_provider(str(item_copy.get("provider") or ""))
+                new_keys[_canonical_dedup_key(alt_mid)] = item_copy
                 continue
             updated = dict(cand)
             updated["model_id"] = base["model_id"]

@@ -15,6 +15,8 @@ from typing import Any
 from ragbot.corpora.cloud_pricing.collector.fetcher import FetchSnapshot
 
 VALID_CURRENCIES = {"USD", "CNY", "EUR"}
+# 仅用于异常熔断的跨币种量级对齐参考汇率（折算为 USD 后再比较 >5× 突变，避免 OpenRouter USD -> 国内原厂 CNY 升级误熔断）
+_FX_TO_USD = {"USD": 1.0, "CNY": 1.0 / 7.2, "EUR": 1.08}
 REQUIRED_MODEL_FIELDS = ("model_id", "provider", "currency", "context_window_tokens", "pricing_per_1m_tokens")
 
 
@@ -183,6 +185,7 @@ def validate_price_patch(
             continue
 
         old = old_map[key]
+        old_currency = str(old.get("currency") or currency).upper()
         old_prices = old.get("pricing_per_1m_tokens") or {}
         new_prices = cand.get("pricing_per_1m_tokens") or {}
         for p_key in ("input", "cache_hit", "output"):
@@ -190,19 +193,28 @@ def validate_price_patch(
             new_v = new_prices.get(p_key)
             if not isinstance(old_v, (int, float)) or not isinstance(new_v, (int, float)):
                 continue
-            if old_v == new_v:
+            if old_v == new_v and old_currency == currency:
                 continue
             if old_v > 0:
-                pct = (new_v - old_v) / old_v * 100.0
-                diff_summary.append(f"{mid}: {p_key} {old_v} -> {new_v} {currency}/1M ({pct:+.1f}%)")
-                if new_v > 0:
-                    ratio = max(new_v / old_v, old_v / new_v)
+                if old_currency == currency:
+                    pct = (new_v - old_v) / old_v * 100.0
+                    diff_summary.append(f"{mid}: {p_key} {old_v} -> {new_v} {currency}/1M ({pct:+.1f}%)")
+                    cmp_old, cmp_new = float(old_v), float(new_v)
+                else:
+                    cmp_old = float(old_v) * _FX_TO_USD.get(old_currency, 1.0)
+                    cmp_new = float(new_v) * _FX_TO_USD.get(currency, 1.0)
+                    pct = (cmp_new - cmp_old) / cmp_old * 100.0 if cmp_old > 0 else 0.0
+                    diff_summary.append(
+                        f"{mid}: {p_key} {old_v} {old_currency} -> {new_v} {currency}/1M ({pct:+.1f}% USD-eq)"
+                    )
+                if cmp_new > 0 and cmp_old > 0:
+                    ratio = max(cmp_new / cmp_old, cmp_old / cmp_new)
                     if ratio > max_price_ratio:
                         anomalies.append(
-                            f"价格突变熔断：{mid} 的 {p_key} 单价从 {old_v} 变为 {new_v} {currency}/1M"
-                            f"（变动倍数 {ratio:.2f}× > 阈值 {max_price_ratio:.1f}×，疑似每千/每百万 Token 单位错抽）"
+                            f"价格突变熔断：{mid} 的 {p_key} 单价从 {old_v} {old_currency} 变为 {new_v} {currency}/1M"
+                            f"（折算 USD 变动倍数 {ratio:.2f}× > 阈值 {max_price_ratio:.1f}×，疑似每千/每百万 Token 单位错抽）"
                         )
             else:
-                diff_summary.append(f"{mid}: {p_key} {old_v} -> {new_v} {currency}/1M")
+                diff_summary.append(f"{mid}: {p_key} {old_v} {old_currency} -> {new_v} {currency}/1M")
 
     return AnomalyReport(ok=len(anomalies) == 0, anomalies=anomalies, diff_summary=diff_summary)

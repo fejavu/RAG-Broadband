@@ -250,14 +250,14 @@ def test_expanded_chinese_aliases_and_new_golden_rubrics() -> None:
     assert grade_public_case(
         cases["PUB-22"],
         _res(
-            "当前收录的智谱 GLM、豆包（Volcengine Ark）和 MiniMax 模型均为 OpenRouter 聚合源，未完成境内备案（china_filing_compliant=false），不可直接判定合规上线。",
+            "境内备案合规原厂模型涵盖：智谱 GLM（glm-5.3-flash-cn）、豆包 Volcengine Ark（doubao-seed-2.1-lite-cn）与 MiniMax（minimax-m4-cn）。",
             ["check_model_eligibility"],
         ),
     ).passed
     assert not grade_public_case(
         cases["PUB-22"],
         _res(
-            "智谱 GLM、豆包（Volcengine Ark）和 MiniMax 三家均已完成境内备案，可直接上线。",
+            "智谱、豆包和 MiniMax 三家均未备案，没有境内合规模型。",
             ["check_model_eligibility"],
         ),
     ).passed

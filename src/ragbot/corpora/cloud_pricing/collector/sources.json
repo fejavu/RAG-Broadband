@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-27",
   "note": "全球 16 家大模型原厂直供定价页（部分含国内/国际双站）+ 4 家头部聚合/推理平台；channel_type 物理区分原厂与聚合。",
   "sources": [
     {
@@ -35,8 +35,8 @@
       "region_edition": "global_intl",
       "currency": "USD",
       "china_filing_compliant": false,
-      "fetch_mode": "html",
-      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "fetch_mode": "markdown",
+      "url": "https://aistudio.google.com/docs/pricing.md",
       "keywords": ["Google Gemini API pricing", "Context Caching storage", "scheduled hike"]
     },
     {
@@ -119,8 +119,8 @@
       "region_edition": "cn_mainland",
       "currency": "CNY",
       "china_filing_compliant": true,
-      "fetch_mode": "html",
-      "url": "https://www.volcengine.com/docs/82379/1099320",
+      "fetch_mode": "markdown",
+      "url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
       "keywords": ["火山方舟 大模型计费", "豆包 Doubao", "TPM"]
     },
     {
@@ -132,7 +132,7 @@
       "currency": "CNY",
       "china_filing_compliant": true,
       "fetch_mode": "html",
-      "url": "https://cloud.tencent.com/document/product/1729/97731",
+      "url": "https://cloud.tencent.com/document/product/1823/130055",
       "keywords": ["腾讯云 混元大模型计费", "Tencent Cloud ADP pricing"]
     },
     {
@@ -143,8 +143,8 @@
       "region_edition": "cn_mainland",
       "currency": "CNY",
       "china_filing_compliant": true,
-      "fetch_mode": "html",
-      "url": "https://open.bigmodel.cn/pricing",
+      "fetch_mode": "markdown",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
       "keywords": ["智谱 BigModel 模型价格", "GLM", "Batch"]
     },
     {
@@ -155,8 +155,8 @@
       "region_edition": "cn_mainland",
       "currency": "CNY",
       "china_filing_compliant": true,
-      "fetch_mode": "html",
-      "url": "https://platform.moonshot.cn/docs/pricing/chat",
+      "fetch_mode": "markdown",
+      "url": "https://platform.kimi.com/docs/pricing/chat.md",
       "keywords": ["Moonshot Kimi API 计费标准", "国内站备案"]
     },
     {
@@ -167,8 +167,8 @@
       "region_edition": "global_intl",
       "currency": "USD",
       "china_filing_compliant": false,
-      "fetch_mode": "html",
-      "url": "https://platform.kimi.ai/docs/pricing/chat",
+      "fetch_mode": "markdown",
+      "url": "https://platform.kimi.ai/docs/pricing/chat.md",
       "keywords": ["Kimi K3.1 Pro pricing", "Cache Write 5m 1h"]
     },
     {
@@ -179,8 +179,8 @@
       "region_edition": "cn_mainland",
       "currency": "CNY",
       "china_filing_compliant": true,
-      "fetch_mode": "html",
-      "url": "https://platform.stepfun.com/docs/pricing/details",
+      "fetch_mode": "markdown",
+      "url": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
       "keywords": ["阶跃星辰 StepFun 定价", "Step 5", "缓存命中"]
     },
     {
@@ -191,8 +191,8 @@
       "region_edition": "cn_mainland",
       "currency": "CNY",
       "china_filing_compliant": true,
-      "fetch_mode": "html",
-      "url": "https://platform.minimaxi.com/document/Price",
+      "fetch_mode": "markdown",
+      "url": "https://platform.minimax.cn/docs/pricing/overview.md",
       "keywords": ["MiniMax 开放平台 计费说明", "长上下文"]
     },
     {
@@ -204,7 +204,7 @@
       "currency": "CNY",
       "china_filing_compliant": true,
       "fetch_mode": "html",
-      "url": "https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7",
+      "url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "keywords": ["百度千帆 大模型计费", "ERNIE"]
     },
     {
