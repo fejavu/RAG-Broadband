@@ -185,16 +185,16 @@ def test_index_and_meta_endpoints_expose_only_public_cloud_pricing(tmp_path: Pat
     assert health["corpus"] == "cloud_pricing"
     assert health["models_count"] >= 12
     assert health["rules_count"] == 8
-    assert health["golden_cases_count"] == 23
+    assert health["golden_cases_count"] == 28
     assert "llm_provider" in health
     assert "daily_budget_cny" in health
 
     meta = client.get("/api/meta").json()
     assert len(meta["models"]) >= 12
     assert any(m["model_id"] == "kimi-k3.1-pro" for m in meta["models"])
-    assert len(meta["cases"]) == 23
-    assert meta["ablation_summaries"]["agentic_rag"]["total_cases"] == 19
-    assert meta["ablation_summaries"]["agentic_rag"]["passed_count"] == 19
+    assert len(meta["cases"]) == 28
+    assert meta["ablation_summaries"]["agentic_rag"]["total_cases"] == 28
+    assert meta["ablation_summaries"]["agentic_rag"]["passed_count"] == 28
     assert meta["turnstile_enabled"] is False
 
 

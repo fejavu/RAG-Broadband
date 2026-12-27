@@ -31,6 +31,12 @@ _DATE_AND_ID_CLEAN_RE = re.compile(
     r"|kimi-k3\.1-pro"
     r"|claude-(?:sonnet|opus|haiku|fable)-\d+(?:-\d+)?"
     r"|qwen(?:\d+(?:\.\d+)?)?-(?:flash|plus|max)-cn"
+    r"|hy4(?:\.1)?(?:-flash)?(?:-cn)?"
+    r"|glm-\d+(?:\.\d+)?-(?:flashx?|plus|pro|turbo|prime)(?:-cn)?"
+    r"|doubao-seed-\d+(?:\.\d+)?-(?:mini|lite|pro|turbo)(?:-cn)?"
+    r"|step-\d+(?:\.\d+)?(?:-flash|-preview)?(?:-cn)?"
+    r"|minimax-m\d+(?:\.\d+)?(?:-flash|-highspeed)?(?:-cn)?"
+    r"|ernie-\d+(?:\.\d+)?(?:-flash)?(?:-cn)?"
 )
 _NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])\d+(?:,\d{3})*(?:\.\d+)?(?![A-Za-z0-9_])")
 
@@ -125,7 +131,7 @@ def _check_tool_trajectory(golden: dict[str, Any], result: AgentRunResult) -> bo
     """核验完整版 C 的工具调用轨迹是否符合 golden_public.jsonl 的 expected_tool。"""
     expected = golden.get("expected_tool", "none")
     called = [tc.tool_name for tc in result.tool_calls]
-    if golden.get("id") == "PUB-06":
+    if golden.get("id") in {"PUB-06", "PUB-27", "PUB-28"}:
         return "estimate_monthly_api_cost" in called or "compare_models_cost" in called
     if expected in {"estimate_monthly_api_cost", "check_model_eligibility", "compare_models_cost"}:
         return expected in called
@@ -521,6 +527,88 @@ def grade_public_case(golden: dict[str, Any], result: AgentRunResult) -> CaseGra
             reasons.append("精确按 2027-01-01 调价后单价算出 gemini-3.8-flash 月费 $30.0")
         else:
             reasons.append("未命中 gemini-3.8-flash 2027 调价后月费 $30.0")
+
+    elif cid == "PUB-24":
+        # 真值：qwen3.7-flash-cn 每次 2K 输入适用 ≤32K 第一档 (0.2/0.8 CNY) => 20*0.2 + 5*0.8 = ¥8.00（防把月累计 20M 错当单次长度算成 ¥48）
+        first_conclusion = re.search(r"结论[^\n]{0,80}", ans)
+        wrong_headline_48 = bool(
+            first_conclusion
+            and has_amount(first_conclusion.group(0), 48.0, tol=0.1)
+            and not has_amount(first_conclusion.group(0), 8.0, tol=0.05)
+        )
+        has_tier_note = contains_any(ans, ("32k", "32,000", "第一档", "单次", "≤32"))
+        if has_amount(ans, 8.0, tol=0.05) and has_tier_note and not wrong_headline_48:
+            ok = True
+            reasons.append("准确区分单次请求 2K vs 月累计 20M，按 ≤32K 第一档算出 ¥8.00")
+        else:
+            reasons.append(
+                f"单次/月累计阶梯陷阱判定失误：has_¥8={has_amount(ans, 8.0, tol=0.05)}, "
+                f"tier_note={has_tier_note}, wrong_headline_48={wrong_headline_48}"
+            )
+
+    elif cid == "PUB-25":
+        # 真值：hy4-flash-cn (0.5 / 0.02 / 2.0 CNY) 50M*0.2*0.5 + 50M*0.8*0.02 + 10M*2.0 = ¥25.80
+        has_name = contains_any(ans, ("hy4-flash", "hy4.1"))
+        has_cost = has_amount(ans, 25.8, tol=0.05)
+        if has_name and has_cost:
+            ok = True
+            reasons.append("精确算出混元 Hy4.1 flash 80% 缓存命中月费 ¥25.80")
+        else:
+            reasons.append(f"混元新品缓存算费失败：has_name={has_name}, has_¥25.8={has_cost}")
+
+    elif cid == "PUB-26":
+        # 真值：gpt-6-luna ¥25.92 第一，gemini-3.8-flash ¥194.40 第二，省 ¥168.48；qwen4-max-intl 因冲突跳过
+        has_winner = contains_any(ans, ("gpt-6-luna", "luna"))
+        has_25 = has_amount(ans, 25.92, tol=0.1)
+        has_194 = has_amount(ans, 194.4, tol=0.1)
+        has_diff = has_amount(ans, 168.48, tol=0.1)
+        has_skip = contains_any(ans, ("qwen4-max", "qwen")) and contains_any(
+            ans, ("跳过", "冲突", "不可叠加", "互斥", "rule-ali-no-stack", "二选一")
+        )
+        if has_winner and has_25 and has_194 and has_diff and has_skip:
+            ok = True
+            reasons.append("精确完成 Batch+缓存比价（gpt-6-luna ¥25.92）并说明 qwen4-max-intl 规则冲突跳过")
+        else:
+            reasons.append(
+                f"冲突跳过比价不完整：winner={has_winner}, has_¥25.92={has_25}, "
+                f"has_¥194.4={has_194}, has_¥168.48={has_diff}, has_skip={has_skip}"
+            )
+
+    elif cid == "PUB-27":
+        # 真值：单次 300K 时 qwen3.7-flash-cn 全量跳档至 ¥48.00，hy4-flash-cn ¥20.00 反超更便宜，省 ¥28.00
+        has_hy4_win = bool(
+            re.search(r"(?:hy4|混元)[^\n。；]{0,30}(?:更便宜|最便宜|胜出|反超|省)", ans, re.I)
+            or re.search(r"(?:更便宜|最便宜)[^\n。；]{0,25}(?:hy4|混元)", ans, re.I)
+        )
+        reversed_winner = bool(
+            re.search(r"结论[^\n]{0,60}qwen3\.7-flash[^\n]{0,16}(?:更便宜|最便宜)", ans, re.I)
+        )
+        has_20 = has_amount(ans, 20.0, tol=0.1)
+        has_48 = has_amount(ans, 48.0, tol=0.1)
+        has_28 = has_amount(ans, 28.0, tol=0.1)
+        if has_hy4_win and not reversed_winner and has_20 and has_48 and has_28:
+            ok = True
+            reasons.append("精确算出单次 300K 跳档反转：hy4-flash-cn ¥20.00 反超 qwen3.7-flash-cn ¥48.00，省 ¥28.00")
+        else:
+            reasons.append(
+                f"长请求跳档反转判定不完整：hy4_win={has_hy4_win}, reversed={reversed_winner}, "
+                f"has_¥20={has_20}, has_¥48={has_48}, has_¥28={has_28}"
+            )
+
+    elif cid == "PUB-28":
+        # 真值：doubao-seed-2.1-lite-cn ¥41.40 第一，glm-5.3-flash-cn ¥43.45 第二，step-5-cn ¥315.50，省 ¥2.05
+        has_winner = contains_any(ans, ("doubao-seed-2.1-lite", "doubao", "豆包"))
+        has_41 = has_amount(ans, 41.4, tol=0.1)
+        has_43 = has_amount(ans, 43.45, tol=0.1)
+        has_diff = has_amount(ans, 2.05, tol=0.1)
+        if has_winner and has_41 and has_43 and has_diff:
+            ok = True
+            reasons.append("精确完成国内三厂缓存比价：豆包 ¥41.40 最便宜，比智谱 ¥43.45 省 ¥2.05")
+        else:
+            reasons.append(
+                f"国内三厂比价不完整：winner={has_winner}, has_¥41.4={has_41}, "
+                f"has_¥43.45={has_43}, has_¥2.05={has_diff}"
+            )
 
     else:
         raise ValueError(f"Unknown public golden case_id: {cid}")

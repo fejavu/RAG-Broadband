@@ -12,17 +12,17 @@
 - **生产防护、真流式与热重载**：Gemini AI Studio 主通道 + DeepSeek 自动容灾、**Token 级真流式 SSE**（`/api/ask/stream`，兼容并行 `tool_calls` 与非 SSE 自动回退）、按 `mtime/size` 免重启热重载 `models.json` / `pricing_rules.json` / BM25 索引、Cloudflare Turnstile、反代真实 IP 防伪造滑动窗口限流（含 `/api/feedback` 单 IP 限流）、全站日预算硬熔断、SQLite Trace/反馈持久化与零外链字体秒开前端。
 - **定时定价采集与 Webhook 告警**：内置 **18 处全球原厂官方定价源（支持 `.md` 纯 Markdown / HTML 直链）+ 4 家聚合平台（共 22 个源）** 快照抓取、Unified Diff、原厂品牌前缀防串标过滤、跨币种汇率归一 `>5×` 异常熔断与 **`zero_models_alert` 原厂 0 产出强告警**，支持 Grok Bot HTTP Webhook（Bearer / HMAC-SHA256）与可选 SMTP 兜底。
 
-## 黄金评测集（23 题）与历史 19×3 在线对比评测
+## 黄金评测集（28 题）与最新 A/B/C 三组在线对比评测
 
-基于 `gemini:gemini-helium`（`temperature=0.0`）的历史 19×3 基线结果：
+基于 `gemini:gemini-helium`（`temperature=0.0`，118 款模型库）的 **28×3** 实测结果：
 
-| 评测组 | 总体准确率 (19题) | 业务题准确率 (15题) | 幻觉率 | 拒答准确率 (4题) | 工具轨迹命中率 |
-|---|---:|---:|---:|---:|---:|
-| Baseline A（纯 LLM 直出） | 8/19 (42.1%) | 6/15 (40.0%) | 6/19 (31.6%) | 2/4 (50.0%) | N/A |
-| Baseline B（基础 RAG 无工具） | 16/19 (84.2%) | 13/15 (86.7%) | 3/19 (15.8%) | 3/4 (75.0%) | N/A |
-| **完整版 C（Agentic RAG + 3 工具 + 护栏）** | **19/19 (100.0%)** | **15/15 (100.0%)** | **0/19 (0.0%)** | **4/4 (100.0%)** | **19/19 (100.0%)** |
+| 评测组 | 总体准确率 (28题) | 幻觉率 | 拒答准确率 (4题) | 工具轨迹命中率 |
+|---|---:|---:|---:|---:|
+| Baseline A（纯 LLM 直出） | 10/28 (35.7%) | 8/28 (28.6%) | 2/4 (50.0%) | N/A |
+| Baseline B（基础 RAG 无工具） | 22/28 (78.6%) | 3/28 (10.7%) | 3/4 (75.0%) | N/A |
+| **完整版 C（Agentic RAG + 3 工具 + 护栏）** | **28/28 (100.0%)** | **0/28 (0.0%)** | **4/4 (100.0%)** | **28/28 (100.0%)** |
 
-现黄金评测集已扩至 **23 题**（新增 `PUB-20 ~ PUB-23`，覆盖已收录 Anthropic 计费防误拒、百炼国内版 `context_tiers` 全量跳档、智谱/豆包/MiniMax 中文别名合规核查与 2027 跨年调价），`PUB-18` Rubric 已改为从真实 `models.json` 动态计算实时排行真值。完整历史 19×3 逐题报告见 `data/public/cloud_pricing/eval/reports/cloud_pricing_ablation.md`。
+新增对抗题 `PUB-24 ~ PUB-28`（专打月累计 vs 单次阶梯陷阱、混元新品 `Hy4.1 flash` 缓存核算、Batch+缓存冲突跳过、300K 跳档冠亚军反转、国内三厂缓存精准比价）中，Baseline A 为 **`0/5`**，Baseline B 为 **`2/5`**，完整版 C 为 **`5/5 (100.0%)`**。完整逐题报告见 `data/public/cloud_pricing/eval/reports/cloud_pricing_ablation.md`。
 
 ## 快速开始（本地运行与测试）
 

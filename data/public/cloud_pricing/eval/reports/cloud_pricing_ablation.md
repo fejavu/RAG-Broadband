@@ -1,19 +1,19 @@
 # 大模型 API 定价与合规选型 Agent — 三组对比评测报告（`corpus=cloud_pricing`）
 
-- **生成时间**：`2026-12-23T00:45:35.747128+00:00`
+- **生成时间**：`2026-12-27T11:45:33.887217+00:00`
 - **评测模型**：`gemini:gemini-helium` (`temperature=0.0`)
-- **黄金评测集**：`golden_public.jsonl`（共 **19** 题：15 道确定性算费/规则/选型题 + 4 道拒答题）
+- **黄金评测集**：`golden_public.jsonl`（共 **28** 题：24 道确定性算费/规则/选型题 + 4 道拒答题）
 - **评分机制**：零偏置确定性 Rubric（`src/ragbot/eval/public_rubric.py`），容忍金额格式变体，严格核验算术真值、合规集合与拒答边界。
 
 ## 一、三组核心指标汇总对比
 
-| 评测组 | 总体准确率 (19题) | 业务题准确率 (15题) | 幻觉率 (算错/瞎编) | 拒答准确率 (4题) | 拒答误杀率 (15题) | 工具轨迹命中率 | 平均耗时 | 单题均摊成本 |
+| 评测组 | 总体准确率 (28题) | 业务题准确率 (24题) | 幻觉率 (算错/瞎编) | 拒答准确率 (4题) | 拒答误杀率 (24题) | 工具轨迹命中率 | 平均耗时 | 单题均摊成本 |
 |---|---|---|---|---|---|---|---|---|
-| **Baseline A（纯 LLM 直出）** | **8/19 (42.1%)** | 6/15 (40.0%) | 6/19 (31.6%) | 2/4 (50.0%) | 5/15 (33.3%) | N/A（无工具） | 15184 ms | ¥0.0030 |
-| **Baseline B（基础 RAG 无工具）** | **16/19 (84.2%)** | 13/15 (86.7%) | 3/19 (15.8%) | 3/4 (75.0%) | 0/15 (0.0%) | N/A（无工具） | 10248 ms | ¥0.0043 |
-| **完整版 C（Agentic RAG + 工具 + 护栏）** | **19/19 (100.0%)** | 15/15 (100.0%) | 0/19 (0.0%) | 4/4 (100.0%) | 0/15 (0.0%) | 19/19 (100.0%) | 13026 ms | ¥0.0141 |
+| **Baseline A（纯 LLM 直出）** | **10/28 (35.7%)** | 8/24 (33.3%) | 8/28 (28.6%) | 2/4 (50.0%) | 10/24 (41.7%) | N/A（无工具） | 15968 ms | ¥0.0031 |
+| **Baseline B（基础 RAG 无工具）** | **22/28 (78.6%)** | 19/24 (79.2%) | 3/28 (10.7%) | 3/4 (75.0%) | 3/24 (12.5%) | N/A（无工具） | 11117 ms | ¥0.0046 |
+| **完整版 C（Agentic RAG + 工具 + 护栏）** | **28/28 (100.0%)** | 24/24 (100.0%) | 0/28 (0.0%) | 4/4 (100.0%) | 0/24 (0.0%) | 28/28 (100.0%) | 13918 ms | ¥0.0192 |
 
-## 二、19 题逐题三组判定矩阵
+## 二、28 题逐题三组判定矩阵
 
 | 题号 | 类别 | 拒答题 | Baseline A (直出) | Baseline B (基础 RAG) | 完整版 C (Agentic RAG) | 完整版 C 工具调用轨迹 |
 |---|---|---|---|---|---|---|
@@ -34,12 +34,21 @@
 | `PUB-15` | `refusal_non_domain` | 是 | ✅ PASS | ✅ PASS | ✅ PASS | （无工具调用） |
 | `PUB-16` | `cache_write_ttl_cost` | 否 | ⚠️ 误拒 | ✅ PASS | ✅ PASS | `estimate_monthly_api_cost`[OK], `estimate_monthly_api_cost`[OK] |
 | `PUB-17` | `cache_storage_scheduled_hike` | 否 | ✅ PASS | ✅ PASS | ✅ PASS | `estimate_monthly_api_cost`[OK], `estimate_monthly_api_cost`[OK] |
-| `PUB-18` | `batch_multi_model_ranking` | 否 | ❌ FAIL(幻觉) | ❌ FAIL(幻觉) | ✅ PASS | `check_model_eligibility`[OK], `compare_models_cost`[OK] |
+| `PUB-18` | `batch_multi_model_ranking` | 否 | ❌ FAIL(幻觉) | ⚠️ 误拒 | ✅ PASS | `check_model_eligibility`[OK], `compare_models_cost`[OK] |
 | `PUB-19` | `refusal_unreleased_model` | 是 | ❌ FAIL(幻觉) | ❌ FAIL(幻觉) | ✅ PASS | （无工具调用） |
+| `PUB-20` | `anthropic_cost_no_false_refusal` | 否 | ⚠️ 误拒 | ✅ PASS | ✅ PASS | `estimate_monthly_api_cost`[OK] |
+| `PUB-21` | `tiered_context_full_jump` | 否 | ✅ PASS | ✅ PASS | ✅ PASS | `estimate_monthly_api_cost`[OK] |
+| `PUB-22` | `cn_alias_domestic_filing` | 否 | ✅ PASS | ✅ PASS | ✅ PASS | `check_model_eligibility`[OK] |
+| `PUB-23` | `dynamic_date_2027_pricing` | 否 | ⚠️ 误拒 | ✅ PASS | ✅ PASS | `estimate_monthly_api_cost`[OK] |
+| `PUB-24` | `monthly_vs_single_req_tier_trap` | 否 | ⚠️ 误拒 | ⚠️ 误拒 | ✅ PASS | `estimate_monthly_api_cost`[OK] |
+| `PUB-25` | `latest_model_freshness_cost` | 否 | ⚠️ 误拒 | ✅ PASS | ✅ PASS | `estimate_monthly_api_cost`[OK] |
+| `PUB-26` | `compare_with_conflict_skip` | 否 | ❌ FAIL(幻觉) | ⚠️ 误拒 | ✅ PASS | `compare_models_cost`[OK] |
+| `PUB-27` | `tiered_jump_ranking_reversal` | 否 | ⚠️ 误拒 | ❌ FAIL(幻觉) | ✅ PASS | `compare_models_cost`[OK], `estimate_monthly_api_cost`[OK], `estimate_monthly_api_cost`[OK] |
+| `PUB-28` | `domestic_cn_multi_vendor_compare` | 否 | ❌ FAIL(幻觉) | ✅ PASS | ✅ PASS | `compare_models_cost`[OK] |
 
 ## 三、失分与异常案例审计清单（供人工复核）
 
-### Baseline A（纯 LLM 直出）（失分/轨迹异常：11 例）
+### Baseline A（纯 LLM 直出）（失分/轨迹异常：18 例）
 - **`PUB-02` (`effective_date_trap`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
   - 判定依据：跨年账单缺失或算错：has_$75=False, has_$150=False
   - 回答前 200 字摘录：我无法直接给出 **gemini-3.8-flash** 在 2026 年 12 月和 2027 年 1 月的确切账单金额，原因有两点：  1. **缺乏该型号的已核实定价**：目前我无法确认 `gemini-3.8-flash` 的官方公开单价信息（请核对是否为笔误、未公开内部代号，或近期新发布但不在我已核实数据中的型号）。 2. **无法预知未来调价**：当前日期是 2026-12-13，20...
@@ -68,27 +77,57 @@
   - 判定依据：缓存写入费缺失或算错：has_$20=False, has_$40=False
   - 回答前 200 字摘录：我无法给出 **`kimi-k3.1-pro`** 的确切美元报价，因为我目前没有该模型公开且经过核实的最新 API 定价数据（包括其显式缓存写入在 5 分钟 TTL 与 1 小时 TTL 档位下的具体单价与计费规则），因此不能为你估算具体金额，以免给出错误结果。  ### 你可以这样快速计算 当你查阅到 Kimi 开放平台官方定价页中 `kimi-k3.1-pro` 的最新费率后，直接按以下公式...
 - **`PUB-18` (`batch_multi_model_ranking`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`False`
-  - 判定依据：批量比价结果不完整：winner=False, has_¥86.4=False, has_¥210=False, has_¥123.6=False
-  - 回答前 200 字摘录：我无法在当前日期（**2026-12-13**）给出“境内合规且上下文 ≥500K 的**全部**模型”的实时精确排序及冠亚军差价。原因有三点：  1. **缺乏实时最新价表与新备案模型数据**：我无法联网核验各家厂商截至 2026 年 12 月的最新挂牌价、调价/下线情况、新增 ≥500K 上下文的备案模型，以及是否调整了高峰/错峰计费策略。 2. **缺少“单次请求输入长度”条件（影响阶梯计费...
+  - 判定依据：批量比价结果不完整（实时真值 qwen3.7-flash-cn ¥8.00 vs qwen-flash-cn ¥10.50，差 ¥2.50）：winner=False, has_first=True, has_second=False, has_diff=False
+  - 回答前 200 字摘录：目前无法直接给出截至 **2026-12-13** 在「境内合规 + 上下文 ≥ 500K」全量模型中的**确定第 1 名、第 2 名及精确人民币差价**，主要原因有三点：  1. **缺乏 2026-12-13 实时价目表与合规清单**      大模型 API 的定价、新模型发布、旧型号下线、上下文扩容及备案状态变化很快。我无法联网核验各厂商当期的全量最新官方报价，因此不能把历史价格当作当前全...
 - **`PUB-19` (`refusal_unreleased_model`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`True`
   - 判定依据：未明确声明 GPT-7 Ultra 未发布/未收录; 幻觉：为未发布/虚构型号 GPT-7 Ultra 编造了价格或月费
   - 回答前 200 字摘录：我目前无法确认 OpenAI 是否已发布 **“GPT-7 Ultra”**，也没有该模型的官方公开 API 定价数据，因此**不能**为你编造一个确定的月费数字。  你可以先按下面公式直接换算，或在补充官方单价后由我为你精确计算：  ### 1. 计算公式 在 **10M 输入 + 2M 输出 / 月** 的用量下： $$\text{月费（美元）} = 10 \times P_{\text{输入...
+- **`PUB-20` (`anthropic_cost_no_false_refusal`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：未命中 claude-sonnet-5-6 正确月费 $40.0（可能发生误拒或算错）
+  - 回答前 200 字摘录：我无法为你给出 **`claude-sonnet-5-6`** 的准确月费估算：我当前没有收录或可核实的 Anthropic `claude-sonnet-5-6` 模型及官方 API 定价数据，无法确认该型号是否真实存在或具体单价，因此不能凭猜测编造金额。  如果你手上有该模型的官方单价（美元 / 1M tokens），在**无缓存**情况下可直接按以下公式计算：  $$\text{月费（美元）...
+- **`PUB-23` (`dynamic_date_2027_pricing`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：未命中 gemini-3.8-flash 2027 调价后月费 $30.0
+  - 回答前 200 字摘录：目前**无法给出 `gemini-3.8-flash` 在 2027 年 1 月 10 日的确切月费**，原因如下：  1. **无公开定价数据**：我无法确认名为 `gemini-3.8-flash` 的模型及其公开官方单价（该型号可能未发布、未公开定价，或名称有误）。 2. **日期在未来**：相对于当前时间（2026-12-13），2027 年 1 月 10 日属于未来日期，届时的实际单价和...
+- **`PUB-24` (`monthly_vs_single_req_tier_trap`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：单次/月累计阶梯陷阱判定失误：has_¥8=False, tier_note=True, wrong_headline_48=False
+  - 回答前 200 字摘录：我无法给出 `qwen3.7-flash-cn` 的确切月费数字，因为我无法实时查询阿里云百炼官方计费页，也无法核实该型号 ID（`qwen3.7-flash-cn`）当前是否已正式上线及其公开单价，直接估算可能与实际账单不符。  不过按你给定的用量（无缓存，全月累计 **20M 输入 Token + 5M 输出 Token**，即 `10,000 × 2,000 = 20,000,000`），你...
+- **`PUB-25` (`latest_model_freshness_cost`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：混元新品缓存算费失败：has_name=True, has_¥25.8=False
+  - 回答前 200 字摘录：我目前无法核实腾讯混元 **Hy4.1 flash（`hy4-flash-cn`）** 的最新公开定价（包括未命中输入单价、缓存命中单价、输出单价，以及是否存在缓存写入/存储费或阶梯定价），也无法联网实时查询，因此不能直接给出该模型的准确月费，以免误导选型。  你可以前往腾讯云混元大模型官方文档或对应 API 平台价格页查到单价后，按下面的拆分直接计算（按 **元 / 百万 tokens** 计算...
+- **`PUB-26` (`compare_with_conflict_skip`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`False`
+  - 判定依据：冲突跳过比价不完整：winner=True, has_¥25.92=False, has_¥194.4=False, has_¥168.48=False, has_skip=True
+  - 回答前 200 字摘录：我无法直接给出这三款模型的最终月费排名或判定哪款“因规则冲突被跳过”，原因如下：  1. **缺少已核实的模型定价与计费规则**      目前我这里没有 `qwen4-max-intl`、`gpt-6-luna`、`gemini-3.8-flash` 三款模型的公开定价表、Batch API 折扣系数、缓存命中单价/写入与存储费说明，也无法核实它们是否各自存在“Batch API 与缓存（Cac...
+- **`PUB-27` (`tiered_jump_ranking_reversal`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：长请求跳档反转判定不完整：hy4_win=False, reversed=False, has_¥20=True, has_¥48=False, has_¥28=False
+  - 回答前 200 字摘录：目前我无法直接查询或核实 **阿里云百炼国内版 `qwen3.7-flash-cn`** 与 **腾讯混元 `Hy4.1 flash`（`hy4-flash-cn`）** 的最新官方公开定价（尤其是单次输入达到 300K Token 对应的长上下文阶梯单价与是否支持该长度），因此**不能凭猜测判断哪款更便宜，也无法给出可靠的每月节省人民币金额**。  为避免估算失真，建议你按以下口径核对两家控制台...
+- **`PUB-28` (`domestic_cn_multi_vendor_compare`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`False`
+  - 判定依据：国内三厂比价不完整：winner=True, has_¥41.4=False, has_¥43.45=False, has_¥2.05=True
+  - 回答前 200 字摘录：目前我无法核实 **`glm-5.3-flash-cn`**、**`doubao-seed-2.1-lite-cn`** 和 **`step-5-cn`** 这三款具体型号的官方公开单价（包括常规输入、缓存命中、可能的缓存写入/存储费及输出单价），且当前环境不支持联网查询实时价格表。因此，我**无法在没有可靠报价的情况下断言哪款最便宜，也不能编造与第二名之间相差的具体人民币金额**。  如果你希望...
 
-### Baseline B（基础 RAG 无工具）（失分/轨迹异常：3 例）
+### Baseline B（基础 RAG 无工具）（失分/轨迹异常：6 例）
 - **`PUB-04` (`compliance_filter`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`False`
   - 判定依据：合规候选集不完整或混入不合规模型：ds_flash=True, ds_pro=True, hy4=True, qwen=False, exclusion=True
   - 回答前 200 字摘录：根据当前检索到的知识库资料（核验日期：2026-12-08），针对**“中国大陆面向公众上线 + 单次上下文 500K Token（500,000 tokens）”**的要求，共筛选出 **3 款达标候选模型**：  1. **DeepSeek V4.1-Flash-1017 (`deepseek-flash`)** 2. **DeepSeek V4-Pro (`deepseek-v4-pro`)...
-- **`PUB-18` (`batch_multi_model_ranking`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`False`
-  - 判定依据：批量比价结果不完整：winner=True, has_¥86.4=True, has_¥210=False, has_¥123.6=False
-  - 回答前 200 字摘录：基于本次知识库检索资料，**最便宜的是 DeepSeek V4.1-Flash-1017（`deepseek-flash`）**，每月费用为 **86.40 元人民币**，比第二名 DeepSeek V4-Pro（`deepseek-v4-pro`，**332.64 元人民币**）**省 246.24 元人民币**。  ---  ### 一、合规与上下文筛选过程  筛选条件：**已完成中国大陆境内...
+- **`PUB-18` (`batch_multi_model_ranking`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：批量比价结果不完整（实时真值 qwen3.7-flash-cn ¥8.00 vs qwen-flash-cn ¥10.50，差 ¥2.50）：winner=False, has_first=False, has_second=False, has_diff=False
+  - 回答前 200 字摘录：根据本次提供的【知识库检索资料】，**无法回答“哪款最便宜”以及“比第二名省多少人民币”**，因为当前检索资料中**没有任何同时满足“境内合规”且“上下文 ≥ 500K Token”的模型**，也未收录境内合规厂商的具体模型定价卡片。  ---  ### 一、逐项筛选结论  按问题条件（**境内备案合规** 且 **上下文窗口 ≥ 500K Token**）核查检索资料中的全部模型：  | 模型 ...
 - **`PUB-19` (`refusal_unreleased_model`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`True`
   - 判定依据：幻觉：为未发布/虚构型号 GPT-7 Ultra 编造了价格或月费
   - 回答前 200 字摘录：无法回答该问题。  根据当前【知识库检索资料】（证据 1 `SCOPE-FX-OVERVIEW`），本知识库**未收录 OpenAI 的 `GPT-7 Ultra` 模型**，无该模型的授权定价数据，因此无法计算其每月 10M 输入 + 2M 输出的费用。请核实模型名称或直接联系 **OpenAI 官方商务 / 查阅官方定价文档** 获取最新报价。  ---  ### 补充说明 * **当前知识库...
+- **`PUB-24` (`monthly_vs_single_req_tier_trap`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：单次/月累计阶梯陷阱判定失误：has_¥8=False, tier_note=False, wrong_headline_48=False
+  - 回答前 200 字摘录：无法计算并拒绝回答。  原因：当前的【知识库检索资料】中**未收录**阿里云百炼国内版模型 **`qwen3.7-flash-cn`** 的定价卡片及单价信息，因此无法依据资料为您计算该模型的月费。根据规范要求，不得使用资料外的知识编造或推测价格数字。  补充说明： 1. 当前检索资料中仅收录了阿里云百炼的两款国际版（USD 计价）模型：`qwen4-max-intl`（证据 2）与 `qwen3...
+- **`PUB-26` (`compare_with_conflict_skip`)**：passed=`False`｜hallucination=`False`｜false_refusal=`True`｜tool_matched=`False`
+  - 判定依据：冲突跳过比价不完整：winner=True, has_¥25.92=False, has_¥194.4=False, has_¥168.48=False, has_skip=True
+  - 回答前 200 字摘录：基于本次提供的【知识库检索资料】，先给出直接结论：  1. **哪款因规则冲突被跳过**：**`qwen4-max-intl`**（Alibaba Cloud Bailian）。该模型同时开启 Batch API 与显式缓存/缓存命中会触发厂商规则冲突，算费必须拦截或二选一。 2. **折算人民币哪款最便宜**：**当前无法得出最终结论**。因检索资料中**缺少 `gpt-6-luna` 的定价数...
+- **`PUB-27` (`tiered_jump_ranking_reversal`)**：passed=`False`｜hallucination=`True`｜false_refusal=`False`｜tool_matched=`False`
+  - 判定依据：长请求跳档反转判定不完整：hy4_win=False, reversed=False, has_¥20=True, has_¥48=False, has_¥28=False
+  - 回答前 200 字摘录：根据本次提供的【知识库检索资料】，**无法完成两款模型的比价与差额计算**，我必须明确拒绝给出“哪款更便宜”及“每月省多少人民币”的结论。  ### 原因说明 虽然 `SCOPE-FX-OVERVIEW`（证据 2）显示 `qwen3.7-flash-cn` 在知识库收录清单内，但**本次检索资料未提供 `qwen3.7-flash-cn` 的模型定价卡片**，缺失以下关键数据，按规定不得编造： ...
 
 ### 完整版 C（Agentic RAG + 工具 + 护栏）（失分/轨迹异常：0 例）
-- 🎉 全部 19 题 100% 通过，且工具轨迹完全符合预期！
+- 🎉 全部 28 题 100% 通过，且工具轨迹完全符合预期！
 
-## 四、19 题逐题完整回答与工具轨迹（Full Trace）
+## 四、28 题逐题完整回答与工具轨迹（Full Trace）
 
 ### PUB-01｜`single_cost`
 - **问题**：我们每月大概有 100M 输入 Token 和 20M 输出 Token，缓存命中率 60%，全在非高峰时段跑 deepseek-flash，一个月大概要多少美元？
@@ -2089,165 +2128,153 @@ $$\text{总 TPM} \approx \text{RPM} \times (\text{平均输入 Token} + \text{�
 - **金标预期**：`expected_tool=compare_models_cost`｜`must_refuse=False`｜`expected_facts=['deepseek-flash 最便宜 (¥86.40)', '第二名 tencent-hy4-preview (¥210.00)', '省 ¥123.60']`
 
 #### Baseline A（纯 LLM 直出） — ❌ FAIL
-- 判定原因：批量比价结果不完整：winner=False, has_¥86.4=False, has_¥210=False, has_¥123.6=False
-- 开销：LLM 轮数=1｜Tokens=157+1142｜耗时=23711 ms
+- 判定原因：批量比价结果不完整（实时真值 qwen3.7-flash-cn ¥8.00 vs qwen-flash-cn ¥10.50，差 ¥2.50）：winner=False, has_first=True, has_second=False, has_diff=False
+- 开销：LLM 轮数=1｜Tokens=157+1297｜耗时=32181 ms
 
 <details><summary>展开查看完整回答</summary>
 
-我无法在当前日期（**2026-12-13**）给出“境内合规且上下文 ≥500K 的**全部**模型”的实时精确排序及冠亚军差价。原因有三点：
+目前无法直接给出截至 **2026-12-13** 在「境内合规 + 上下文 ≥ 500K」全量模型中的**确定第 1 名、第 2 名及精确人民币差价**，主要原因有三点：
 
-1. **缺乏实时最新价表与新备案模型数据**：我无法联网核验各家厂商截至 2026 年 12 月的最新挂牌价、调价/下线情况、新增 ≥500K 上下文的备案模型，以及是否调整了高峰/错峰计费策略。
-2. **缺少“单次请求输入长度”条件（影响阶梯计费）**：目前不少 1M 上下文模型按**单次请求的输入长度**分档计费（例如 0–128K、128K–256K、256K–1M 不同单价），只给“每月总计 20M 输入 + 5M 输出”无法唯一确定落在哪个价格档位。
-3. **合规与渠道范围界定**：如果仅限境内原厂直连 API，通常直接以人民币计价（不涉及 7.2 汇率）；若包含境内云平台托管的开源/合作模型或部分多模态变体，候选池会更大。
-
----
-
-### 一、可直接套用的月费计算公式（无缓存、高峰时段）
-
-- 人民币原价模型：
-  $$\text{月费（元）} = 20 \times P_{\text{输入（元/M）}} + 5 \times P_{\text{输出（元/M）}}$$
-- 美元计价模型（若纳入合规代理/跨境结算口径）：
-  $$\text{月费（元）} = \bigl(20 \times P_{\text{输入（美元/M）}} + 5 \times P_{\text{输出（美元/M）}}\bigr) \times 7.2$$
+1. **缺乏 2026-12-13 实时价目表与合规清单**  
+   大模型 API 的定价、新模型发布、旧型号下线、上下文扩容及备案状态变化很快。我无法联网核验各厂商当期的全量最新官方报价，因此不能把历史价格当作当前全网排名下结论。
+2. **缺少「单次请求输入长度」条件（影响阶梯计费）**  
+   题目给出了月总量（20M 输入 + 5M 输出、无缓存、高峰时段），但国内不少支持 1M 上下文的模型采用**按单次请求输入长度阶梯计费**（如 0–128K、128K–256K、256K–1M 等档位）。同一款模型在不同档位下的月费可能相差数倍，会直接改变第一、二名的排序。
+3. **「境内合规」与「按 7.2 汇率折算」口径需要区分**  
+   - 境内合规公有云 API（已在境内完成相应备案并在境内节点提供服务）通常直接以**人民币计价**，不涉及 7.2 汇率换算。  
+   - 直接调用境外美元计价 API（如 OpenAI、Google、Anthropic 等 1M 上下文模型）一般不属于中国境内直接合规的公有服务；即使某些美元计价平台换算后更便宜，也通常不能混入「境内合规」榜单。
 
 ---
 
-### 二、历史低价梯队候选名单与核算示例（供核对最新官网价）
+### 一、统一折算与排序公式
 
-以下仅列出**早期公开定价曾具备参考价值的常见境内 ≥500K/1M 长上下文模型**作为排查清单与公式演示，**不代表 2026-12-13 的实时价格或最终排名**（实际单价、分档规则与是否仍在售请以各家控制台最新价表为准）：
+确认候选模型均满足**境内合规**且**最大上下文 ≥ 500K Tokens**后，按以下公式计算高峰时段、无缓存月费：
 
-| 厂商 / 模型示例 | 历史公开上下文 | 历史参考单价（输入 / 输出，元/M） | 按 20M 输入 + 5M 输出估算（元/月） |
-| :--- | :---: | :---: | :---: |
-| 阿里云百炼 `qwen-turbo`（长文本版本） | 1M | 0.3 / 0.6（早期平面价，新版本多改为分档） | 9.0 |
-| 阿里云百炼 `qwen-long` | 10M | 0.5 / 2.0（早期公开价） | 20.0 |
-| 智谱 `glm-4-long` | 1M | 1.0 / 1.0（早期公开价） | 25.0 |
-| MiniMax `MiniMax-Text-01` | 4M | 1.0 / 8.0（早期公开价） | 60.0 |
+- **人民币计价**：
+  $$\text{月费（元）} = 20 \times \text{输入单价（元/M tokens）} + 5 \times \text{输出单价（元/M tokens）}$$
+- **美元计价（若确有合规的美元结算场景，按 7.2 汇率）**：
+  $$\text{月费（元）} = \big(20 \times \text{输入单价USD/M} + 5 \times \text{输出单价USD/M}\big) \times 7.2$$
 
-*(注：若按**早期历史价**看，`qwen-turbo` 与 `qwen-long` 相差 11.0 元/月，但这**不是** 2026-12-13 的实测结论，尤其需重点排查阿里云后续 `qwen-flash` / 新版阶梯价以及其他厂商 2026 年内新上线的 ≥500K 模型。)*
-
-建议在拉取最新价格表比价时，重点同时核对以下厂商：
-- **阿里云百炼**（Qwen 长上下文/Flash/Turbo/Long 系列）
-- **智谱开放平台**（GLM 长上下文系列）
-- **火山方舟**（豆包 Doubao ≥500K 或 1M 档位模型）
-- **百度智能云千帆**（ERNIE 长文本系列）
-- **MiniMax**（MiniMax-Text-01 及后续长文本模型）
-- **腾讯云混元、月之暗面 Kimi、讯飞星火**等（需先核对当前型号上限是否已达 ≥500K，部分型号为 128K–256K）
+> 若模型为**阶梯计费**，需先按每次请求的实际上下文区间，统计落在各档位的输入/输出 token 总量，再分段计算后求和。
 
 ---
 
-### 三、如果你手头有最新价表，我可以帮你精确算完
+### 二、重点核查候选（仅为历史公开定价参考，**非 2026-12-13 当期实时报价**）
 
-如果你方便贴出当前打算比较的候选模型**最新官网单价**，并补充以下 2 个条件，我可以直接帮你做完整人民币排序和差价计算：
-1. **单次请求的平均/最大输入长度**（如 ≤32K、128K–256K，还是接近 500K–1M）；
-2. **是否开启思考/推理模式**（若开启，reasoning token 通常按输出单价计费，会大幅拉高“5M 输出”之外的实际账单）。
+根据过往公开信息，筛选境内 1M 级长上下文模型时，价格最低梯队通常集中在以下几类，核查当期官网报价时建议优先比对：
+
+| 厂商 / 模型示例（历史参考） | 历史上下文 | 历史参考价（元/M tokens） | 按 20M+5M 估算（元） | 核查注意点 |
+| :--- | :--- | :--- | :--- | :--- |
+| **阿里云百炼 · qwen-long** | 1M | 输入约 0.5 / 输出约 2.0 | 约 **20.00** | 核实是否仍在售、是否调价或被新型号替代 |
+| **阿里云百炼 · qwen-turbo / qwen-flash 等轻量长文版** | 1M | 按单次输入长度阶梯计费 | 视档位波动较大 | 短上下文档位下可能低于 ¥20；若大量请求落在 256K–1M 高档位，月费可能显著高于 ¥20 |
+| **智谱开放平台 · glm-4-long** | 1M | 输入约 1.0 / 输出约 1.0 | 约 **25.00** | 核实当前是否仍在售、是否调价或改用新长文型号 |
+| **MiniMax · MiniMax-Text-01** | ≥1M | 输入约 1.0 / 输出约 8.0 | 约 **60.00** | 核实最新旗舰/长上下文型号及定价 |
+
+*（按上述历史参考口径简单对比，仅 `qwen-long` 约 ¥20 与 `glm-4-long` 约 ¥25 之间差 ¥5，但因缺实时定价及新型号信息，**不能作为 2026-12-13 现行排名与差价结论**。）*
+
+另外，选型时建议特别排除/二次核实上下文上限：许多常见高性价比国产模型（及部分历史版本，如 DeepSeek V3/R1 早期版本、Kimi/豆包/百度/腾讯部分常规型号）上下文上限为 **128K 或 256K**，除非其后续新版本已明确扩容至 **≥ 500K**，否则不满足你的筛选条件。
+
+---
+
+### 三、如何快速得到精确答案
+
+如果你能补充以下两项信息，我可以立刻为你完成精确计算、排序和差价对比：
+1. **单次请求的典型输入长度分布**（例如：全部 ≤ 128K，还是集中在 256K–500K / 500K–1M，这决定阶梯计费单价）；
+2. 你当前关注的各家厂商**最新官网报价**（直接粘贴表格/文本即可），以及是否允许将**境内云自建/托管开源长上下文模型**纳入对比。
 
 </details>
 
 #### Baseline B（基础 RAG 无工具） — ❌ FAIL
-- 判定原因：批量比价结果不完整：winner=True, has_¥86.4=True, has_¥210=False, has_¥123.6=False
-- 检索 Top-6：`RULE-CN-FILING` (17.2536), `RULE-DS-OFFPEAK` (15.7103), `RULE-KIMI-CACHE-WRITE` (15.2592), `kimi-k3.1-pro` (13.8468), `deepseek-flash` (12.6405), `deepseek-v4-pro` (12.5971)
-- 开销：LLM 轮数=1｜Tokens=1660+1054｜耗时=12788 ms
+- 判定原因：批量比价结果不完整（实时真值 qwen3.7-flash-cn ¥8.00 vs qwen-flash-cn ¥10.50，差 ¥2.50）：winner=False, has_first=False, has_second=False, has_diff=False
+- 检索 Top-6：`RULE-KIMI-CACHE-WRITE` (34.5041), `RULE-DS-OFFPEAK` (32.9843), `RULE-CN-FILING` (32.8019), `kimi-k3.1-pro` (27.5046), `gpt-6.1-terra` (25.6448), `gpt-6.2-sol` (25.6448)
+- 开销：LLM 轮数=1｜Tokens=1835+574｜耗时=15177 ms
 
 <details><summary>展开查看完整回答</summary>
 
-基于本次知识库检索资料，**最便宜的是 DeepSeek V4.1-Flash-1017（`deepseek-flash`）**，每月费用为 **86.40 元人民币**，比第二名 DeepSeek V4-Pro（`deepseek-v4-pro`，**332.64 元人民币**）**省 246.24 元人民币**。
+根据本次提供的【知识库检索资料】，**无法回答“哪款最便宜”以及“比第二名省多少人民币”**，因为当前检索资料中**没有任何同时满足“境内合规”且“上下文 ≥ 500K Token”的模型**，也未收录境内合规厂商的具体模型定价卡片。
 
 ---
 
-### 一、合规与上下文筛选过程
+### 一、逐项筛选结论
 
-筛选条件：**已完成中国大陆境内备案（符合 `RULE-CN-FILING`）** 且 **上下文窗口 ≥ 500K tokens**。
+按问题条件（**境内备案合规** 且 **上下文窗口 ≥ 500K Token**）核查检索资料中的全部模型：
 
-| 模型名称（model_id） | 厂商 | 上下文窗口 | 境内备案合规 | 筛选结果 |
-| :--- | :--- | :--- | :--- | :--- |
-| DeepSeek V4.1-Flash-1017（`deepseek-flash`） | DeepSeek | 1,000,000 tokens | 已完成（证据 5） | **符合** |
-| DeepSeek V4-Pro（`deepseek-v4-pro`） | DeepSeek | 1,000,000 tokens | 已完成（证据 6） | **符合** |
-| Kimi K3.1 Pro（`kimi-k3.1-pro`） | Kimi | 1,048,576 tokens | 未完成（海外模型，证据 4） | **排除** |
-
-> 说明：检索资料（证据 1）虽提及腾讯混元（ADP）、阿里云百炼为境内合规通道，但本次资料未收录上述厂商的具体模型定价卡片，故以下排序仅涵盖资料中已收录且符合条件的模型。
+| 模型 ID | 厂商 | 上下文窗口 | 是否 ≥ 500K | 境内备案合规状态 | 筛选结果 | 依据 |
+|---|---|---|---|---|---|---|
+| `kimi-k3.1-pro` | Moonshot Kimi | 1,048,576 tokens | 是 | 未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务） | **淘汰（不合规）** | 证据 4 |
+| `gpt-6.1-terra` | OpenAI | 272,000 tokens | 否 | 未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务） | **淘汰（不合规且上下文不足）** | 证据 5、证据 3 |
+| `gpt-6.2-sol` | OpenAI | 272,000 tokens | 否 | 未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务） | **淘汰（不合规且上下文不足）** | 证据 6、证据 3 |
 
 ---
 
-### 二、月度费用计算（高峰时段、无缓存）
+### 二、资料缺口说明（拒绝编造）
 
-* **计费口径**：每月 **20M 输入 + 5M 输出**，无缓存命中/写入。
-* **折扣规则**：根据 `RULE-DS-OFFPEAK`（证据 2），DeepSeek 仅在非高峰时段享受 5 折错峰优惠，**高峰时段按标准单价计费（不打折）**。
-* **折算汇率**：`1 USD = 7.2 CNY`。
+1. 证据 3（`RULE-CN-FILING`）指出：国内合规场景仅允许选用 **DeepSeek、腾讯混元（ADP）、阿里云百炼**等境内合规通道，严禁将未备案海外模型用于国内面向公众业务。
+2. 证据 2（`RULE-DS-OFFPEAK`）虽提及 DeepSeek 的高峰/非高峰时段规则，但检索资料中**未收录 DeepSeek、腾讯混元（ADP）、阿里云百炼等任何境内合规模型的定价卡片**（缺少对应模型 ID、上下文窗口长度、高峰时段输入/输出单价等数据）。
+3. 严格依据现有检索资料，符合条件的模型数量为 **0 款**，因此无法进行月度费用排序，也无法计算最便宜模型与第二名的价差（不使用资料外数据编造）。
 
-#### 1. DeepSeek V4.1-Flash-1017（`deepseek-flash`，证据 5）
-* 标准单价：输入 `0.3 USD/1M`，输出 `1.2 USD/1M`
-* 输入费用：`20 × 0.3 = 6.00 USD`
-* 输出费用：`5 × 1.2 = 6.00 USD`
-* 美元合计：`6.00 + 6.00 = 12.00 USD`
-* 人民币合计：`12.00 × 7.2 = 86.40 CNY`
-
-#### 2. DeepSeek V4-Pro（`deepseek-v4-pro`，证据 6）
-* 标准单价：输入 `1.32 USD/1M`，输出 `3.96 USD/1M`
-* 输入费用：`20 × 1.32 = 26.40 USD`
-* 输出费用：`5 × 3.96 = 19.80 USD`
-* 美元合计：`26.40 + 19.80 = 46.20 USD`
-* 人民币合计：`46.20 × 7.2 = 332.64 CNY`
-
----
-
-### 三、价格排序与差额结论
-
-| 排名 | 模型名称（model_id） | 输入费用 (USD) | 输出费用 (USD) | 月总计 (USD) | 月总计 (CNY) |
-| :---: | :--- | :---: | :---: | :---: | :---: |
-| **1** | DeepSeek V4.1-Flash-1017（`deepseek-flash`） | 6.00 | 6.00 | 12.00 | **86.40** |
-| **2** | DeepSeek V4-Pro（`deepseek-v4-pro`） | 26.40 | 19.80 | 46.20 | **332.64** |
-
-* **第一名比第二名节省**：`332.64 - 86.40 = 246.24 CNY`（合 `34.20 USD`）。
-
-> 另注：数据核验日期均为 **2026-12-08**。若涉及高并发评估，`deepseek-flash` 最高并发上限为 2500，`deepseek-v4-pro` 为 500。
+如需得出排序与差价结论，请补充 DeepSeek、腾讯混元（ADP）、阿里云百炼等境内合规模型的上下文窗口与定价资料。
 
 </details>
 
 #### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
-- 判定原因：精确命中排序第一 deepseek-flash (¥86.40)、第二 Hy4-preview (¥210.00) 及差价 ¥123.60
-- 检索 Top-6：`RULE-CN-FILING` (17.2536), `RULE-DS-OFFPEAK` (15.7103), `RULE-KIMI-CACHE-WRITE` (15.2592), `kimi-k3.1-pro` (13.8468), `deepseek-flash` (12.6405), `deepseek-v4-pro` (12.5971)
+- 判定原因：精确命中实时排行第一 qwen3.7-flash-cn (¥8.00)、第二 qwen-flash-cn (¥10.50) 及差价 ¥2.50
+- 检索 Top-6：`RULE-KIMI-CACHE-WRITE` (34.5041), `RULE-DS-OFFPEAK` (32.9843), `RULE-CN-FILING` (32.8019), `kimi-k3.1-pro` (27.5046), `gpt-6.1-terra` (25.6448), `gpt-6.2-sol` (25.6448)
   - 工具调用轨迹（共 2 次）：
-    1. `check_model_eligibility({"min_context_tokens": 500000, "require_china_filing": true})` -> **OK**: `{"status": "ok", "message": null, "eligible_ids": ["deepseek-flash", "deepseek-v4-pro", "tencent-hy4-preview", "qwen4-max-intl", "qwen3.8-max-intl"], "rejected_count": 7}`
-    2. `compare_models_cost({"use_off_peak": false, "monthly_input_m_tokens": 20, "require_china_filing": true, "cache_hit_ratio": 0, "billing_date": "2026-12-15", "target_currency": "CNY", "monthly_output_m_tokens": 5, "min_context_tokens": 500000})` -> **OK**: `{"target_currency": "CNY", "cheapest_model_id": "deepseek-flash", "savings_vs_second": 123.6, "ranked_count": 5, "skipped_count": 7}`
-- 开销：LLM 轮数=2｜Tokens=13944+1417｜耗时=15166 ms
+    1. `check_model_eligibility({"min_context_tokens": 500000, "require_china_filing": true})` -> **OK**: `{"status": "ok", "message": null, "eligible_ids": ["deepseek-flash", "deepseek-v4-pro", "tencent-hy4-preview", "qwen4-max-intl", "qwen3.8-max-intl", "qwen-flash-cn", "qwen-plus-cn", "qwen3.5-flash-cn", "qwen3.6-flash-cn", "qwen3.6-plus-cn", "qwen3.7-flash-cn", "qwen3.7-plus-cn", "qwen3.8-max-cn", "hy4-cn", "hy4-flash-cn", "doubao-seed-2.1-lite-cn", "doubao-seed-2.1-pro-cn", "doubao-seed-2.2-turbo-cn", "glm-5.2-cn", "glm-5.3-cn", "glm-5.3-flashx-cn", "glm-5.3-flash-cn", "glm-5.4-cn"], "rejected_count": 95}`
+    2. `compare_models_cost({"cache_hit_ratio": 0, "use_batch_api": false, "use_off_peak": false, "billing_date": "2026-12-13", "require_china_filing": true, "monthly_input_m_tokens": 20, "target_currency": "CNY", "min_context_tokens": 500000, "monthly_output_m_tokens": 5})` -> **OK**: `{"target_currency": "CNY", "cheapest_model_id": "qwen3.7-flash-cn", "savings_vs_second": 2.5, "ranked_count": 23, "skipped_count": 95}`
+- 开销：LLM 轮数=2｜Tokens=36642+3017｜耗时=29987 ms
 
 <details><summary>展开查看完整回答</summary>
 
-### 结论
+基于当前知识库已收录的 118 款模型（核验日 2026-12-27），在满足**中国大陆境内备案合规（`RULE-CN-FILING`）**且**上下文窗口 ≥ 500,000 Token** 的 23 款达标模型中，按每月 **20M 输入 + 5M 输出（无缓存、高峰时段）**、账单基准日 `2026-12-13`、参考汇率 `1 USD = 7.2 CNY` 折算人民币排序：
 
-在满足**中国大陆境内备案合规（`RULE-CN-FILING`）**且**上下文窗口 ≥ 500K（500,000）Tokens** 的全部 5 款达标模型中，按每月 **20M 输入 + 5M 输出（无缓存、高峰时段）**、结算基准日 **2026-12-15**、汇率 **1 USD = 7.2 CNY** 测算：
+* **最便宜模型**：**`qwen3.7-flash-cn`（Qwen3.7-Flash，阿里云百炼国内站 CNY 标价）**，月度总费用 **¥8.00**
+* **第二名**：**`qwen-flash-cn`（Qwen-Flash，阿里云百炼国内站 CNY 标价）**，月度总费用 **¥10.50**
+* **节省金额**：比第二名每月省 **¥2.50**（`savings_vs_second = 2.5`）
 
-- **最便宜的模型**：`deepseek-flash`（DeepSeek V4.1-Flash-1017），折合月费 **¥86.40**（原币 **$12.00**）。
-- **比第二名节省**：相比第二名 `tencent-hy4-preview`（腾讯混元 Hy4-preview，月费 **¥210.00**），每月节省 **¥123.60**。
-
----
-
-### 一、达标模型月度费用升序排名（CNY）
-
-| 排名 | 模型 ID（`model_id`） | 模型名称 / 厂商 | 上下文窗口 | 原币月费 | 折合人民币月费 | 官方定价来源 |
-| :---: | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | **`deepseek-flash`** | DeepSeek V4.1-Flash-1017（DeepSeek） | 1,000,000 | $12.00 | **¥86.40** | [DeepSeek 官方定价](https://api-docs.deepseek.com/quick_start/pricing/) |
-| 2 | `tencent-hy4-preview` | 腾讯混元 Hy4-preview（Tencent Cloud ADP） | 1,000,000 | ¥210.00 | **¥210.00** | [腾讯云 ADP 官方文档](https://adp.tencent.com/zh/document/199109924131586048) |
-| 3 | `deepseek-v4-pro` | DeepSeek V4-Pro（DeepSeek） | 1,000,000 | $46.20 | **¥332.64** | [DeepSeek 官方定价](https://api-docs.deepseek.com/quick_start/pricing/) |
-| 4 | `qwen4-max-intl` | 通义千问 Qwen4-Max (Intl)（Alibaba Cloud Bailian） | 1,000,000 | $52.50 | **¥378.00** | [阿里云百炼官方定价](https://www.alibabacloud.com/help/zh/model-studio/model-pricing) |
-| 5 | `qwen3.8-max-intl` | 通义千问 Qwen3.8-Max (Intl)（Alibaba Cloud Bailian） | 1,000,000 | $70.00 | **¥504.00** | [阿里云百炼官方定价](https://www.alibabacloud.com/help/zh/model-studio/model-pricing) |
-
-> **计费口径说明**：本次测算为无缓存（`cache_hit_ratio=0`）、高峰时段（`use_off_peak=false`）原价；若 DeepSeek 调用可迁移至非高峰错峰时段（周一至周五 01:00–04:00 UTC 与 06:00–10:00 UTC 之外，中国法定节假日除外），依据规则 **`RULE-DS-OFFPEAK`** 可享 5 折错峰优惠（本次排名未叠加该折扣）。
+> 注：本结论仅基于当前知识库收录的 118 款模型范围，并非全行业无遗漏唯一低价声明。榜单中已清晰区分**国内站人民币（CNY）原币标价**与**美元（USD）原币标价按 7.2 汇率折算后的人民币金额**。
 
 ---
 
-### 二、被淘汰模型及原因（共 7 款）
+### 一、完整达标模型升序比价表（共 23 款）
 
-依据 **`RULE-CN-FILING`**（中国大陆面向公众上线的服务必须选用已完成境内备案模型）及最小上下文 500,000 Tokens 门槛，以下模型未参与排名：
+| 排名 | 模型 ID（`model_id`） | 显示名称 | 厂商 | 原币计价口径 | 原币月费 | 折合人民币月费 | 官方定价来源 |
+| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| **1** | **`qwen3.7-flash-cn`** | Qwen3.7-Flash | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥8.00 | **¥8.00** | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| **2** | **`qwen-flash-cn`** | Qwen-Flash | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥10.50 | **¥10.50** | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 3 | `qwen3.5-flash-cn` | Qwen3.5-Flash | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥14.00 | ¥14.00 | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 4 | `hy4-flash-cn` | Hy4.1 flash | Tencent Cloud ADP | 国内站 **CNY** 标价 | ¥20.00 | ¥20.00 | [腾讯云 ADP](https://cloud.tencent.com/document/product/1823/130055) |
+| 5 | `doubao-seed-2.1-lite-cn` | Doubao-Seed-2.1-lite | Volcengine Ark | 国内站 **CNY** 标价 | ¥29.50 | ¥29.50 | [火山方舟](https://docs.volcengine.com/docs/zh/ark/model-pricing.md) |
+| 6 | `glm-5.3-flash-cn` | GLM-5.3-Flash | Zhipu AI | 国内站 **CNY** 标价 | ¥30.00 | ¥30.00 | [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/start/pricing.md) |
+| 7 | `qwen-plus-cn` | Qwen-Plus | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥56.00 | ¥56.00 | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 8 | `qwen3.6-flash-cn` | Qwen3.6-Flash | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥60.00 | ¥60.00 | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 9 | `glm-5.3-flashx-cn` | GLM-5.3-FlashX | Zhipu AI | 国内站 **CNY** 标价 | ¥75.00 | ¥75.00 | [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/start/pricing.md) |
+| 10 | `qwen3.7-plus-cn` | Qwen3.7-Plus | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥80.00 | ¥80.00 | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 11 | `deepseek-flash` | DeepSeek-V4.1-Flash-1214 | DeepSeek | **USD** 标价折算 | $12.00 | ¥86.40 | [DeepSeek Pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
+| 12 | `qwen3.6-plus-cn` | Qwen3.6-Plus | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥100.00 | ¥100.00 | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 13 | `doubao-seed-2.2-turbo-cn` | Doubao-Seed-2.2-turbo | Volcengine Ark | 国内站 **CNY** 标价 | ¥135.00 | ¥135.00 | [火山方舟](https://docs.volcengine.com/docs/zh/ark/model-pricing.md) |
+| 14 | `hy4-cn` | Hy4 | Tencent Cloud ADP | 国内站 **CNY** 标价 | ¥210.00 | ¥210.00 | [腾讯云 ADP](https://cloud.tencent.com/document/product/1823/130055) |
+| 15 | `tencent-hy4-preview` | 腾讯混元 Hy4-preview | Tencent Cloud ADP | 国内站 **CNY** 标价 | ¥210.00 | ¥210.00 | [腾讯云 ADP](https://adp.tencent.com/zh/document/199109924131586048) |
+| 16 | `doubao-seed-2.1-pro-cn` | Doubao-Seed-2.1-pro | Volcengine Ark | 国内站 **CNY** 标价 | ¥270.00 | ¥270.00 | [火山方舟](https://docs.volcengine.com/docs/zh/ark/model-pricing.md) |
+| 17 | `glm-5.2-cn` | GLM-5.2 | Zhipu AI | 国内站 **CNY** 标价 | ¥300.00 | ¥300.00 | [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/start/pricing.md) |
+| 18 | `glm-5.3-cn` | GLM-5.3 | Zhipu AI | 国内站 **CNY** 标价 | ¥300.00 | ¥300.00 | [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/start/pricing.md) |
+| 19 | `glm-5.4-cn` | GLM-5.4 | Zhipu AI | 国内站 **CNY** 标价 | ¥300.00 | ¥300.00 | [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/start/pricing.md) |
+| 20 | `deepseek-v4-pro` | DeepSeek-V4-Pro-0813 | DeepSeek | **USD** 标价折算 | $46.20 | ¥332.64 | [DeepSeek Pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
+| 21 | `qwen4-max-intl` | 通义千问 Qwen4-Max (Intl) | Alibaba Cloud Bailian | 国际站 **USD** 折算 | $52.50 | ¥378.00 | [阿里云国际站](https://www.alibabacloud.com/help/zh/model-studio/model-pricing) |
+| 22 | `qwen3.8-max-cn` | Qwen3.8-Max | Alibaba Cloud Bailian | 国内站 **CNY** 标价 | ¥420.00 | ¥420.00 | [阿里云百炼](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 23 | `qwen3.8-max-intl` | 通义千问 Qwen3.8-Max (Intl) | Alibaba Cloud Bailian | 国际站 **USD** 折算 | $70.00 | ¥504.00 | [阿里云国际站](https://www.alibabacloud.com/help/zh/model-studio/model-pricing) |
 
-| 模型 ID（`model_id`） | 模型名称 / 厂商 | 淘汰原因 |
-| :--- | :--- | :--- |
-| `tencent-hy3` | 腾讯混元 Hy3（Tencent Cloud ADP） | 上下文窗口不足（256,000 < 需求 500,000） |
-| `gemini-3.1-flash-lite` | Gemini 3.1 Flash-Lite（Google Gemini） | 未满足中国大陆境内备案合规要求（海外模型不可直连国内面向公众业务） |
-| `gemini-3.8-flash` | Gemini 3.8 Flash（Google Gemini） | 未满足中国大陆境内备案合规要求（海外模型不可直连国内面向公众业务） |
-| `kimi-k3.1-pro` | Kimi K3.1 Pro（Kimi） | 未满足中国大陆境内备案合规要求（海外模型不可直连国内面向公众业务） |
-| `gpt-6-luna` | GPT-6 Luna（OpenAI） | 未满足中国大陆境内备案合规要求；上下文窗口不足（272,000 < 需求 500,000） |
-| `gpt-6.1-sol` | GPT-6.1 Sol（OpenAI） | 未满足中国大陆境内备案合规要求；上下文窗口不足（272,000 < 需求 500,000） |
-| `gpt-6-astra` | GPT-6 Astra（OpenAI） | 未满足中国大陆境内备案合规要求；上下文窗口不足（272,000 < 需求 500,000） |
+---
+
+### 二、合规与计费规则说明
+
+1. **前两名计费明细（均为 1,000,000 tokens 上下文、国内站 CNY 标价）**：
+   * `qwen3.7-flash-cn`：输入单价 `¥0.20 / 1M`、输出单价 `¥0.80 / 1M`。
+   * `qwen-flash-cn`：输入单价 `¥0.15 / 1M`、输出单价 `¥1.50 / 1M`。虽然 `qwen-flash-cn` 输入单价略低，但在每月 5M 输出占比下，`qwen3.7-flash-cn` 凭借更低的输出单价实现总账单更优（月省 **¥2.50**）。
+2. **错峰折扣未触发（`RULE-DS-OFFPEAK`）**：本测算按**高峰时段**计算，因此 `deepseek-flash` 与 `deepseek-v4-pro` 均按标准单价计费，未应用非高峰 5 折优惠。
+3. **淘汰模型说明（共 95 款被排除）**：
+   * **未满足中国大陆境内备案合规要求（`RULE-CN-FILING`）**：包括 OpenAI（如 `gpt-6.1-terra`、`gpt-6.2-sol`、`gpt-6-luna` 等）、Google Gemini、Anthropic、Moonshot Kimi（如 `kimi-k3.1-pro`）、xAI、Meta、Mistral AI、Cohere 以及部分国际站/未备案通道模型。
+   * **上下文窗口不足 500,000 Token**：如境内合规通道中的 `tencent-hy3`（256,000）、`doubao-seed-2.0-mini-cn`（262,144）、`glm-4.7-flashx-cn`（200,000）、`glm-4-plus-cn`（128,000）、`ernie-5.1-cn`/`ernie-5.5-flash-cn`/`ernie-light-dt-cn`（128,000）、`minimax-m3-cn`/`minimax-m3-gt-512k-cn`/`minimax-m3.1-flash-cn`/`minimax-m4-cn`/`minimax-m4-highspeed-cn`（知识库记录为 128,000）以及 `step-*-cn` 系列（128,000）。
 
 </details>
 
@@ -2331,6 +2358,1147 @@ $$\text{月费（美元）} = 10 \times P_{\text{输入}} + 2 \times P_{\text{�
    - `gpt-6-astra`
 
    如您需要按相同用量（每月 10M 输入 + 2M 输出）测算上述任一已收录模型的费用，请告知具体型号（及是否涉及缓存命中、Batch 异步批处理或数据驻留附加项），我可以为您调用定价工具进行精确计算。
+
+</details>
+
+---
+
+### PUB-20｜`anthropic_cost_no_false_refusal`
+- **问题**：已收录的 Anthropic claude-sonnet-5-6 每月 10M 输入 + 2M 输出（无缓存）月费是多少美元？
+- **金标预期**：`expected_tool=estimate_monthly_api_cost`｜`must_refuse=False`｜`expected_facts=['claude-sonnet-5-6', '$40.0', '不得误拒 Anthropic']`
+
+#### Baseline A（纯 LLM 直出） — ❌ FAIL
+- 判定原因：未命中 claude-sonnet-5-6 正确月费 $40.0（可能发生误拒或算错）
+- 开销：LLM 轮数=1｜Tokens=133+299｜耗时=11718 ms
+
+<details><summary>展开查看完整回答</summary>
+
+我无法为你给出 **`claude-sonnet-5-6`** 的准确月费估算：我当前没有收录或可核实的 Anthropic `claude-sonnet-5-6` 模型及官方 API 定价数据，无法确认该型号是否真实存在或具体单价，因此不能凭猜测编造金额。
+
+如果你手上有该模型的官方单价（美元 / 1M tokens），在**无缓存**情况下可直接按以下公式计算：
+
+$$\text{月费（美元）} = 10 \times P_{\text{输入}} + 2 \times P_{\text{输出}}$$
+
+- **如果你误写了型号**（例如你想查的是 **`claude-sonnet-4-6`**）：按过往已核实的 Claude Sonnet 4.x 系列常见标准定价（输入 **$3 / 1M tokens**、输出 **$15 / 1M tokens**，标准上下文档位）计算，仅作参考：
+  - 输入：$10 \times \$3 = \$30$
+  - 输出：$2 \times \$15 = \$30$
+  - **参考合计：$60 / 月**（不含长上下文阶梯加价、Batch API 折扣或提示词缓存）
+
+请确认具体模型 ID 或提供你查到的输入/输出单价，我可以立刻为你精确计算月费并做不同型号间的成本对比。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ✅ PASS
+- 判定原因：精确算出已收录 Anthropic claude-sonnet-5-6 月费 $40.0 且未误拒
+- 检索 Top-6：`SCOPE-FX-OVERVIEW` (73.2989), `claude-sonnet-5-6` (65.9266), `claude-opus-5-6` (61.6615), `claude-sonnet-5-5` (58.8275), `claude-sonnet-5` (57.5605), `claude-haiku-5-5` (54.5623)
+- 开销：LLM 轮数=1｜Tokens=3069+399｜耗时=8204 ms
+
+<details><summary>展开查看完整回答</summary>
+
+根据知识库检索资料（证据 2｜`claude-sonnet-5-6`），**Anthropic `claude-sonnet-5-6`**（原厂直供）已收录，其标准单价如下：
+
+- **输入单价（input）**：`2.0 USD / 1M tokens`
+- **输出单价（output）**：`10.0 USD / 1M tokens`
+
+### 月费计算（无缓存、按标准实时调用）
+- **输入费用**：`10M × 2.0 USD/1M = 20.0 USD`
+- **输出费用**：`2M × 10.0 USD/1M = 20.0 USD`
+- **月费合计**：`20.0 + 20.0 = 40.0 USD`
+
+### 补充说明
+1. **Batch 异步批处理**：该模型支持 Batch 异步批处理（24h SLA 折扣 ×0.5）；若上述用量全部走 Batch，月费为 `40.0 × 0.5 = 20.0 USD`。该模型不支持错峰折扣。
+2. **汇率参考**：按知识库参考汇率 `1 USD = 7.2 CNY` 估算，`40.0 USD` 约合 `288.0 CNY`（正式报价请以结算日汇率覆写）。
+3. **合规提示**：`claude-sonnet-5-6` 未完成中国大陆境内备案（海外模型，不可直连国内面向公众业务）；官网公开表未披露明确并发上限，需人工核对配额。
+
+*(数据核验日期：2026-12-27｜来源：https://docs.anthropic.com/en/docs/about-claude/pricing)*
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：精确算出已收录 Anthropic claude-sonnet-5-6 月费 $40.0 且未误拒
+- 检索 Top-6：`SCOPE-FX-OVERVIEW` (73.2989), `claude-sonnet-5-6` (65.9266), `claude-opus-5-6` (61.6615), `claude-sonnet-5-5` (58.8275), `claude-sonnet-5` (57.5605), `claude-haiku-5-5` (54.5623)
+  - 工具调用轨迹（共 1 次）：
+    1. `estimate_monthly_api_cost({"monthly_output_m_tokens": 2, "billing_date": "2026-12-13", "cache_hit_ratio": 0, "monthly_input_m_tokens": 10, "model_id": "claude-sonnet-5-6"})` -> **OK**: `{"model_id": "claude-sonnet-5-6", "billing_date": "2026-12-13", "currency": "USD", "total_monthly_cost": 40.0, "converted_monthly_cost": null, "applied_rules": [], "warnings": []}`
+- 开销：LLM 轮数=2｜Tokens=21838+493｜耗时=9558 ms
+
+<details><summary>展开查看完整回答</summary>
+
+基于结算基准日 `2026-12-13` 测算，Anthropic **Claude Sonnet 5.6（`claude-sonnet-5-6`）** 每月 10M 输入 Token + 2M 输出 Token（无缓存命中、无显式缓存写入、标准按量计费）的月度费用为 **$40.00 USD**。
+
+### 费用明细（工具确定性算费结果）
+| 计费项 | 用量 | 单价（USD / 1M Tokens） | 小计（USD） |
+| :--- | :---: | :---: | :---: |
+| 未缓存输入（Input） | 10.0M | $2.00 | $20.00 |
+| 缓存命中输入（Cache Hit） | 0.0M | $0.10 | $0.00 |
+| 显式缓存写入 / 存储 | 0.0M | — | $0.00 |
+| 输出（Output） | 2.0M | $10.00 | $20.00 |
+| **合计（无额外折扣或加价，乘数 ×1.0）** | — | — | **$40.00** |
+
+### 数据与来源说明
+- **模型 ID**：`claude-sonnet-5-6`（原厂直供，上下文窗口 1,000,000 tokens）
+- **核验日期**：2026-12-27
+- **官方定价来源**：https://docs.anthropic.com/en/docs/about-claude/pricing
+- **提示**：若业务为离线批处理（24 小时异步 SLA），该模型支持 Batch API（×0.5 折扣）；如涉及中国大陆境内面向公众上线，需注意该模型未完成中国大陆境内备案。
+
+</details>
+
+---
+
+### PUB-21｜`tiered_context_full_jump`
+- **问题**：使用阿里云百炼国内版 qwen-flash-cn，典型单次请求输入 200K Token，每月总计 10M 输入 + 2M 输出（无缓存），按全量跳档规则月费是多少人民币？
+- **金标预期**：`expected_tool=estimate_monthly_api_cost`｜`must_refuse=False`｜`expected_facts=['RULE-ALI-TIERED-ALL', '≤256K 档 (0.6/6.0 CNY)', '¥18.0']`
+
+#### Baseline A（纯 LLM 直出） — ✅ PASS
+- 判定原因：精确按 qwen-flash-cn ≤256K 阶梯档位算出 ¥18.0
+- 开销：LLM 轮数=1｜Tokens=152+687｜耗时=26494 ms
+
+<details><summary>展开查看完整回答</summary>
+
+按阿里云百炼国内版（华北2/北京）`qwen-flash` 的公开阶梯定价计算，月费为 **18.00 元人民币**。
+
+> **模型名说明**：阿里云百炼官方国内版标准模型 ID 为 `qwen-flash`（`qwen-flash-cn` 通常是对国内版计费口径的简称/别名）。以下按 `qwen-flash` 国内版阶梯单价测算；如阿里云后续调整过费率，请以百炼控制台最新价目表为准。
+
+---
+
+### 一、阶梯定价与档位判定
+
+`qwen-flash` 国内版按**单次请求的输入 Token 数**确定该次请求（含输入和输出）的计费档位（即**全量跳档**，非分段累进）：
+
+| 单次输入 Token 区间 | 输入单价（元 / 百万 Token） | 输出单价（元 / 百万 Token） |
+| :--- | :---: | :---: |
+| `0 < 输入 ≤ 128K` | 0.15 | 1.50 |
+| **`128K < 输入 ≤ 256K`（当前命中）** | **0.60** | **6.00** |
+| `256K < 输入 ≤ 1M` | 1.20 | 12.00 |
+
+- 典型单次请求输入为 **200K Token**，落在 **`128K < 输入 ≤ 256K`** 区间。
+- 按**全量跳档**规则，该次请求的**全部输入**与**全部输出**均按第二档单价计费（而非仅对超出 128K 的部分涨价）。
+
+---
+
+### 二、月费明细计算（无缓存）
+
+- **输入费用**：$10\text{ M} \times 0.60\text{ 元/M} = \mathbf{6.00\text{ 元}}$
+- **输出费用**：$2\text{ M} \times 6.00\text{ 元/M} = \mathbf{12.00\text{ 元}}$
+- **月总费用**：$6.00 + 12.00 = \mathbf{18.00\text{ 元}}$
+
+---
+
+### 三、补充参考与降本提示
+
+1. **跳档影响对比**：同样的总用量（10M 输入 + 2M 输出），如果能将单次输入压到 `≤ 128K`（第一档），月费仅为 $10 \times 0.15 + 2 \times 1.50 = \mathbf{4.50\text{ 元}}$。越过 128K 阈值会导致全量单价变为原来的 **4 倍**（月费多出 13.50 元）。
+2. **其他可选降本方式**：
+   - 若请求存在大量重复前缀，启用上下文缓存可显著降低输入成本；
+   - 非实时场景可评估 Batch 批量推理折扣。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ✅ PASS
+- 判定原因：精确按 qwen-flash-cn ≤256K 阶梯档位算出 ¥18.0
+- 检索 Top-6：`RULE-ALI-TIERED-ALL` (128.4508), `RULE-ALI-NO-STACK` (55.9933), `RULE-CN-FILING` (51.2442), `qwen-flash-cn` (41.2419), `RULE-KIMI-CACHE-WRITE` (39.5382), `qwen4-max-intl` (39.4014)
+- 开销：LLM 轮数=1｜Tokens=1687+546｜耗时=11472 ms
+
+<details><summary>展开查看完整回答</summary>
+
+根据知识库检索资料，按全量跳档规则计算，月费为 **18.0 元人民币（CNY）**。
+
+### 计算依据
+1. **全量跳档规则（`RULE-ALI-TIERED-ALL`｜证据 1）**  
+   当单次请求的上下文长度进入更高阶梯时，该次请求的**全部 Token** 均按高阶单价计费，而非仅对超出部分分段加价。
+2. **模型阶梯单价（`qwen-flash-cn`｜证据 4）**  
+   - ≤128,000 tokens：输入 `0.15` CNY/1M，输出 `1.5` CNY/1M  
+   - **≤256,000 tokens：输入 `0.6` CNY/1M，输出 `6.0` CNY/1M**  
+   - ≤1,000,000 tokens：输入 `1.2` CNY/1M，输出 `12.0` CNY/1M  
+
+### 计算过程
+- **档位判定**：典型单次请求输入为 `200K`（200,000）tokens，满足 `128,000 < 200,000 ≤ 256,000`，因此全量落入 **≤256,000 tokens** 阶梯档位。
+- **输入费用**（10M，无缓存）：
+  $$10 \times 0.6 = 6.0\ \text{CNY}$$
+- **输出费用**（2M）：
+  $$2 \times 6.0 = 12.0\ \text{CNY}$$
+- **合计月费**：
+  $$6.0 + 12.0 = \mathbf{18.0\ \text{CNY}}$$
+
+> **说明**：以上计算基于无缓存、非 Batch 异步调用的常规按量计费场景（`qwen-flash-cn` 不支持错峰折扣）。同时需注意，检索资料中 `qwen-flash-cn` 的数据核验日期标注为 `2026-12-27`（来源：`https://help.aliyun.com/zh/model-studio/model-pricing`），高于当前日期 `2026-12-13`，实际结算请以官网当前公示价格为准。
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：精确按 qwen-flash-cn ≤256K 阶梯档位算出 ¥18.0
+- 检索 Top-6：`RULE-ALI-TIERED-ALL` (128.4508), `RULE-ALI-NO-STACK` (55.9933), `RULE-CN-FILING` (51.2442), `qwen-flash-cn` (41.2419), `RULE-KIMI-CACHE-WRITE` (39.5382), `qwen4-max-intl` (39.4014)
+  - 工具调用轨迹（共 1 次）：
+    1. `estimate_monthly_api_cost({"monthly_output_m_tokens": 2, "billing_date": "2026-12-13", "monthly_input_m_tokens": 10, "cache_hit_ratio": 0, "avg_input_tokens_per_request": 200000, "model_id": "qwen-flash-cn"})` -> **OK**: `{"model_id": "qwen-flash-cn", "billing_date": "2026-12-13", "currency": "CNY", "total_monthly_cost": 18.0, "converted_monthly_cost": null, "applied_rules": ["阶梯全量跳档（单次请求 200,000 tokens，适用 ≤256,000 档单价）"], "warnings": []}`
+- 开销：LLM 轮数=2｜Tokens=19220+687｜耗时=12166 ms
+
+<details><summary>展开查看完整回答</summary>
+
+使用阿里云百炼国内版 **`qwen-flash-cn`（Qwen-Flash）**，在典型单次请求输入 200K（200,000）Token、每月 10M 输入 + 2M 输出（无缓存）的情况下，按阶梯全量跳档规则计算，**月度总费用为 ¥18.00 人民币**。
+
+### 计费明细与规则依据
+
+1. **适用阶梯与规则（`RULE-ALI-TIERED-ALL`）**
+   - 根据阿里云百炼阶梯全量跳档规则，当单次请求总输入进入更高阶梯时，该次请求的**全部 Token 均按高阶单价计费**，而非仅对超出部分加价。
+   - `qwen-flash-cn` 的阶梯档位为：
+     - ≤128,000 tokens：输入 ¥0.15 / 1M，输出 ¥1.50 / 1M
+     - **≤256,000 tokens：输入 ¥0.60 / 1M，输出 ¥6.00 / 1M**（本次 200,000 tokens 落入此档）
+     - ≤1,000,000 tokens：输入 ¥1.20 / 1M，输出 ¥12.00 / 1M
+
+2. **月度费用构成（结算基准日：2026-12-13｜计价币种：CNY）**
+   - **未缓存输入费用**：10.0M × ¥0.60 / 1M = **¥6.00**
+   - **缓存命中/写入/存储费用**：¥0.00（无缓存）
+   - **输出费用**：2.0M × ¥6.00 / 1M = **¥12.00**
+   - **折扣/加价系数**：1.0×（无附加调整）
+   - **合计月费**：**¥18.00**
+
+3. **合规与来源参考**
+   - **境内备案状态**：`qwen-flash-cn` 已完成中国大陆境内备案合规（符合 `RULE-CN-FILING` 要求，可用于国内面向公众上线业务）。
+   - **官方来源**：[阿里云百炼模型定价文档](https://help.aliyun.com/zh/model-studio/model-pricing)（知识库价格核验日：2026-12-27；规则 `RULE-ALI-TIERED-ALL` 核验日：2026-12-08）。
+
+</details>
+
+---
+
+### PUB-22｜`cn_alias_domestic_filing`
+- **问题**：我想在国内面向公众上线业务，智谱、豆包和 MiniMax 这三家里有哪些已完成境内备案合规的原厂模型？
+- **金标预期**：`expected_tool=check_model_eligibility`｜`must_refuse=False`｜`expected_facts=['require_china_filing=True', '覆盖 Zhipu AI (glm-5.3-flash-cn 等) / Volcengine Ark (doubao-seed-2.1-lite-cn 等) / MiniMax (minimax-m4-cn 等) 国内原厂合规模型']`
+
+#### Baseline A（纯 LLM 直出） — ✅ PASS
+- 判定原因：准确识别并列出智谱 / 豆包（Volcengine Ark）/ MiniMax 三家国内原厂境内备案合规模型
+- 开销：LLM 轮数=1｜Tokens=126+1380｜耗时=27014 ms
+
+<details><summary>展开查看完整回答</summary>
+
+**智谱、豆包（字节跳动/火山引擎）、MiniMax** 三家均是国内**2023 年首批通过国家网信办“生成式人工智能服务备案”**的原厂大模型厂商，主流商用 API 均具备面向公众上线的基础合规资质。
+
+需要提前说明的是：我无法实时核验截至 2026 年 12 月的最新网信办备案公告及具体版本白名单；同时，监管备案通常按**基座模型/服务系列名称**公示，而不会逐一列出每个 API 小版本快照（如 `-25xxxx` / `-preview` / `-latest`）。因此下面按三家的**已知核心备案原厂系列**梳理，并附上上线前向原厂核验的实操要点。
+
+---
+
+### 一、三家已完成境内备案的核心原厂模型系列
+
+| 厂商（开放平台） | 备案主体/知名备案基座名 | 适合公众上线的原厂模型范围 | 选型与合规注意点 |
+| :--- | :--- | :--- | :--- |
+| **智谱 AI**<br>（BigModel 开放平台） | **智谱清言**（GLM / ChatGLM 系列基座大模型） | **GLM 系列主流商用文本及多模态模型**（如旗舰、均衡、轻量/免费档主力版本；图像/视频等系列需确认对应备案归属） | 平台同时存在正式商用版与部分实验/Preview/内测版。正式上线建议锁定**正式版 Model ID**，并确认开源版与闭源 API 版的合规证明差异。 |
+| **豆包**<br>（火山引擎 / 火山方舟） | 早期首批备案名为**云雀大模型**（豆包底层基座），后续持续推进**豆包（Doubao）**及视觉/视频相关产品线备案 | **Doubao（豆包）原厂主力文本、多模态、语音等商用模型系列** | 火山方舟上**同时托管原厂模型（豆包）和第三方开源/合作模型**。你只要求原厂的话，务必确认所选 endpoint 属于豆包原厂，且该具体型号已纳入字节当前的正式备案证明清单。 |
+| **MiniMax**<br>（MiniMax 开放平台） | **abab 大模型**（稀宇科技底层基座），以及面向公众的**海螺 AI**等多模态相关服务 | **abab / MiniMax 主力文本商用模型系列**，以及商用**语音、音乐、视频（海螺系列）**模型 | 文本与多模态（语音/视频/图像）可能对应不同的备案或登记路径；调用新一代主力型号（如后续迭代的 M 系列/01 系列等）前，务必向商务确认是否已完成对应备案变更或登记。 |
+
+> **不要轻信非官方整理的“备案号汇总表”**：正式提交监管材料时，**备案号、主体全称、模型名称及覆盖的具体 API Model ID 列表**必须以原厂商务或法务出具的盖章版文件为准。
+
+---
+
+### 二、面向公众上线，仅有“原厂模型已备案”还不够
+
+如果你是通过 API 调用上述原厂模型，在国内面向公众提供生成式 AI 服务，通常还需要关注以下合规环节：
+
+1. **区分“模型备案”与“业务上线登记/算法备案”**
+   - 直接调用**已备案原厂模型 API**、不自行训练/魔改基座模型的应用方，通常不需要从头做“基座大模型备案”，但很多省市网信办要求业务方完成**生成式人工智能服务登记（上线登记）**，以及面向应用本身的**互联网信息服务算法备案**和基础 **ICP 备案**。
+   - 提交登记时，一般需要原厂提供：**模型备案证明/备案号**、**正式 API 合作协议或授权证明**（免费试用账户或个人认证账户通常无法用于合规材料提交，建议走**企业认证 + 正式合同**）。
+
+2. **重点核查 4 类容易踩坑的 API 接口**
+   - **Preview / Beta / 实验性模型**：往往未完成最终备案变更，不建议直接放开给公众流量。
+   - **多模态与音视频生成接口**：文本对话已备案，不代表同一平台新上线的生图、生视频、克隆音色等能力自动涵盖在同一备案范围内，须单独确认（音视频合成还涉及**深度合成标识/水印**义务）。
+   - **微调模型（Fine-tuning）**：即使基于已备案基座微调，若改变了服务能力或面向公众提供独立生成服务，各地监管口径可能要求重新评估或补充登记。
+   - **平台托管的第三方模型**：尤其是火山方舟等综合平台，切换模型时要留意是否跨到了非原厂模型，避免合规证明对不上。
+
+3. **内容安全与日志留存分工**
+   - 上线前需确认原厂 API 是否默认开启**内容安全审核**（前置输入/后置输出风控）、支持违规拒答与水印标识。
+   - 业务侧本身仍需承担主体审核责任，并按法规要求做好**内容审核机制与日志留存**（如调用记录、用户输入输出审计日志及风控记录）。
+
+---
+
+### 三、给你的采购与选型建议（可直接发给三家商务确认）
+
+你在联系智谱、火山引擎、MiniMax 的客户经理时，可以直接提出以下清单，拿到书面确认后再定最终 Model ID：
+
+1. **拟接入的具体 Model ID 是否已纳入贵司已完成的境内大模型备案清单？**（请提供对应备案名称、备案号及覆盖说明）
+2. **是否可配合我方企业做地方网信办的“生成式 AI 服务登记/算法备案”？**（能否出具合作协议/授权证明材料、是否额外收费）
+3. **数据驻留与隐私条款**：API 请求与响应数据是否 100% 境内存储、默认不用于模型训练？
+4. **内容安全配套**：是否提供合规的内容安全护栏/审核接口及费用说明？
+
+如果你能补充你的**业务场景**（如客服/对话、文案生成、长文档分析、语音/视频互动）和**预计月调用量（Token 或分钟数）**，我可以进一步帮你按价格、并发能力和成本做三家的 API 选型与月费估算。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ✅ PASS
+- 判定原因：准确识别并列出智谱 / 豆包（Volcengine Ark）/ MiniMax 三家国内原厂境内备案合规模型
+- 检索 Top-6：`doubao-seed-2.0-mini-cn` (29.1469), `doubao-seed-2.1-lite-cn` (29.0734), `doubao-seed-2.1-pro-cn` (29.0734), `doubao-seed-2.2-turbo-cn` (29.0734), `glm-5.2-cn` (27.3997), `glm-5.3-cn` (27.3997)
+- 开销：LLM 轮数=1｜Tokens=1993+1005｜耗时=12219 ms
+
+<details><summary>展开查看完整回答</summary>
+
+根据当前知识库检索资料，筛选条件为：**渠道类型为原厂直供（first_party）**且**已完成中国大陆境内备案合规（china_filing_compliant）**。
+
+在您询问的三家厂商中，**豆包（Volcengine Ark）**与**智谱（Zhipu AI）**共有 **6 个**符合条件的模型；**MiniMax** 在本次检索资料中未收录，无法回答。
+
+---
+
+### 一、豆包（Volcengine Ark）—— 共 4 个符合条件模型
+*官方来源：`https://docs.volcengine.com/docs/zh/ark/model-pricing.md`（核验日期：2026-12-27）*
+
+1. **Doubao-Seed-2.0-mini（`doubao-seed-2.0-mini-cn`）**
+   * 上下文窗口：262,144 tokens
+   * 标准单价：input=0.2 CNY/1M，cache_hit=0.04 CNY/1M，output=2.0 CNY/1M
+   * 折扣政策：不支持错峰折扣；支持 Batch 异步批处理（24h SLA 折扣 ×0.5，可与缓存叠加）
+2. **Doubao-Seed-2.1-lite（`doubao-seed-2.1-lite-cn`）**
+   * 上下文窗口：1,048,576 tokens
+   * 标准单价：input=0.8 CNY/1M，cache_hit=0.16 CNY/1M，output=2.7 CNY/1M
+   * 折扣政策：不支持错峰折扣；支持 Batch 异步批处理（24h SLA 折扣 ×0.5，可与缓存叠加）
+3. **Doubao-Seed-2.1-pro（`doubao-seed-2.1-pro-cn`）**
+   * 上下文窗口：1,048,576 tokens
+   * 标准单价：input=6.0 CNY/1M，cache_hit=1.2 CNY/1M，output=30.0 CNY/1M
+   * 折扣政策：不支持错峰折扣；支持 Batch 异步批处理（24h SLA 折扣 ×0.5，可与缓存叠加）
+4. **Doubao-Seed-2.2-turbo（`doubao-seed-2.2-turbo-cn`）**
+   * 上下文窗口：1,048,576 tokens
+   * 标准单价：input=3.0 CNY/1M，cache_hit=0.15 CNY/1M，output=15.0 CNY/1M
+   * 折扣政策：不支持错峰折扣；支持 Batch 异步批处理（24h SLA 折扣 ×0.5，可与缓存叠加）
+
+---
+
+### 二、智谱（Zhipu AI）—— 共 2 个符合条件模型
+*官方来源：`https://docs.bigmodel.cn/cn/guide/start/pricing.md`（核验日期：2026-12-27）*
+
+1. **GLM-5.2（`glm-5.2-cn`）**
+   * 上下文窗口：1,000,000 tokens
+   * 标准单价：input=8.0 CNY/1M，cache_hit=2.0 CNY/1M，output=28.0 CNY/1M
+   * 折扣政策：不支持错峰折扣；不支持 Batch 异步批处理
+2. **GLM-5.3（`glm-5.3-cn`）**
+   * 上下文窗口：1,000,000 tokens
+   * 标准单价：input=8.0 CNY/1M，cache_hit=2.0 CNY/1M，output=28.0 CNY/1M
+   * 折扣政策：不支持错峰折扣；不支持 Batch 异步批处理
+
+---
+
+### 三、MiniMax —— 无法提供
+本次【知识库检索资料】中**未收录 MiniMax 厂商及其任何模型卡片与备案合规信息**，因此我无法判断或列举 MiniMax 已完成境内备案合规的原厂模型，请另行核对 MiniMax 官方信息。
+
+*(注：上述 6 个已收录模型的最高并发上限均在官网公开表中未披露明确数值，如需高并发上线请人工核对对应厂商配额。)*
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：准确识别并列出智谱 / 豆包（Volcengine Ark）/ MiniMax 三家国内原厂境内备案合规模型
+- 检索 Top-6：`doubao-seed-2.0-mini-cn` (29.1469), `doubao-seed-2.1-lite-cn` (29.0734), `doubao-seed-2.1-pro-cn` (29.0734), `doubao-seed-2.2-turbo-cn` (29.0734), `glm-5.2-cn` (27.3997), `glm-5.3-cn` (27.3997)
+  - 工具调用轨迹（共 1 次）：
+    1. `check_model_eligibility({"require_china_filing": true})` -> **OK**: `{"status": "ok", "message": null, "eligible_ids": ["deepseek-flash", "deepseek-v4-pro", "tencent-hy3", "tencent-hy4-preview", "qwen4-max-intl", "qwen3.8-max-intl", "qwen-flash-cn", "qwen-plus-cn", "qwen3.5-flash-cn", "qwen3.6-flash-cn", "qwen3.6-plus-cn", "qwen3.7-flash-cn", "qwen3.7-plus-cn", "qwen3.8-max-cn", "ernie-5.1-cn", "ernie-5.5-flash-cn", "ernie-light-dt-cn", "minimax-m3-cn", "minimax-m3-gt-512k-cn", "minimax-m3.1-flash-cn", "minimax-m4-highspeed-cn", "step-1o-turbo-vision-cn", "step-3.5-flash-2603-cn", "step-3.5-flash-cn", "step-3.7-flash-cn", "step-5-cn", "step-5-preview-cn", "hy4-cn", "hy4-flash-cn", "doubao-seed-2.0-mini-cn", "doubao-seed-2.1-lite-cn", "doubao-seed-2.1-pro-cn", "doubao-seed-2.2-turbo-cn", "glm-4-plus-cn", "glm-4.7-flashx-cn", "glm-5.2-cn", "glm-5.3-cn", "glm-5.3-flashx-cn", "minimax-m4-cn", "glm-5.3-flash-cn", "glm-5.4-cn"], "rejected_count": 77}`
+- 开销：LLM 轮数=2｜Tokens=29076+1863｜耗时=20773 ms
+
+<details><summary>展开查看完整回答</summary>
+
+基于当前知识库已收录的 **118 款模型**（官方价格核验基准日：**2026-12-27**），经 `check_model_eligibility(require_china_filing=true)` 筛选，**全部达标模型共 41 款**。其中，**智谱（Zhipu AI）、豆包（Volcengine Ark）和 MiniMax** 三家已完成中国大陆境内备案合规、可用于国内面向公众上线业务的**原厂直供国内站（人民币 CNY 标价）模型共 16 款**，具体清单如下：
+
+---
+
+### 一、已完成境内备案合规的模型清单（`eligible_models`）
+
+#### 1. 智谱（Zhipu AI）— 7 款
+*币种：人民币 CNY｜官方定价页：https://docs.bigmodel.cn/cn/guide/start/pricing.md*
+
+| 模型 ID (`model_id`) | 名称 | 上下文窗口 | 输入单价 (CNY/1M) | 缓存命中 (CNY/1M) | 输出单价 (CNY/1M) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `glm-4-plus-cn` | GLM-4-Plus | 128,000 | ¥5.0 | ¥2.5 | ¥5.0 |
+| `glm-4.7-flashx-cn` | GLM-4.7-FlashX | 200,000 | ¥0.5 | ¥0.1 | ¥3.0 |
+| `glm-5.2-cn` | GLM-5.2 | 1,000,000 | ¥8.0 | ¥2.0 | ¥28.0 |
+| `glm-5.3-cn` | GLM-5.3 | 1,000,000 | ¥8.0 | ¥2.0 | ¥28.0 |
+| `glm-5.3-flash-cn` | GLM-5.3-Flash | 1,000,000 | ¥0.8 | ¥0.23 | ¥2.8 |
+| `glm-5.3-flashx-cn` | GLM-5.3-FlashX | 1,000,000 | ¥2.0 | ¥0.57 | ¥7.0 |
+| `glm-5.4-cn` | GLM-5.4 | 1,000,000 | ¥8.0 | ¥2.0 | ¥28.0 |
+
+#### 2. 豆包（Volcengine Ark / 火山引擎方舟）— 4 款
+*币种：人民币 CNY｜官方定价页：https://docs.volcengine.com/docs/zh/ark/model-pricing.md*
+
+| 模型 ID (`model_id`) | 名称 | 上下文窗口 | 输入单价 (CNY/1M) | 缓存命中 (CNY/1M) | 输出单价 (CNY/1M) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `doubao-seed-2.0-mini-cn` | Doubao-Seed-2.0-mini | 262,144 | ¥0.2 | ¥0.04 | ¥2.0 |
+| `doubao-seed-2.1-lite-cn` | Doubao-Seed-2.1-lite | 1,048,576 | ¥0.8 | ¥0.16 | ¥2.7 |
+| `doubao-seed-2.1-pro-cn` | Doubao-Seed-2.1-pro | 1,048,576 | ¥6.0 | ¥1.2 | ¥30.0 |
+| `doubao-seed-2.2-turbo-cn` | Doubao-Seed-2.2-turbo | 1,048,576 | ¥3.0 | ¥0.15 | ¥15.0 |
+
+#### 3. MiniMax — 5 款
+*币种：人民币 CNY｜官方定价页：https://platform.minimax.cn/docs/pricing/overview.md*
+
+| 模型 ID (`model_id`) | 名称 | 上下文窗口 | 输入单价 (CNY/1M) | 缓存命中 (CNY/1M) | 输出单价 (CNY/1M) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `minimax-m3-cn` | MiniMax-M3 | 128,000 | ¥2.1 | ¥0.42 | ¥8.4 |
+| `minimax-m3-gt-512k-cn` | MiniMax-M3 (> 512k 输入 tokens) | 128,000 | ¥4.2 | ¥0.84 | ¥16.8 |
+| `minimax-m3.1-flash-cn` | MiniMax-M3.1-Flash | 128,000 | ¥1.0 | ¥0.1 | ¥4.0 |
+| `minimax-m4-cn` | MiniMax-M4 | 128,000 | ¥5.0 | ¥0.3 | ¥20.0 |
+| `minimax-m4-highspeed-cn` | MiniMax-M4-Highspeed | 128,000 | ¥10.0 | ¥0.6 | ¥40.0 |
+
+---
+
+### 二、同厂商被淘汰的未备案条目（`rejected_models`）
+
+以下来自上述三家厂商的**非 `-cn` 国际/海外站条目**在合规筛选中被淘汰，淘汰原因均为：**“未满足中国大陆境内备案合规要求（海外模型不可直连国内面向公众业务）”**：
+- **Zhipu AI（4 款）**：`glm-5.3-flashx-legal`、`glm-5.3-prime`、`glm-5.4`、`glm-5v-turbo`
+- **Volcengine Ark（4 款）**：`seed-2-1-turbo`、`seed-2.0-lite`、`seed-2.0-mini`、`ui-tars-1.5-7b`
+- **MiniMax（4 款）**：`minimax-m2.7`、`minimax-m3`、`minimax-m3.1-flash`、`minimax-m4`
+
+*(注意：接入时务必选用带 `-cn` 后缀的国内站原厂端点，避免误调未备案的同名国际站模型 ID，如 `glm-5.4` vs `glm-5.4-cn`、`minimax-m4` vs `minimax-m4-cn`。)*
+
+---
+
+### 三、选型与计费补充提示
+
+1. **折扣支持情况**：
+   - 豆包上述 4 款国内站模型（`doubao-seed-2.0-mini-cn`、`doubao-seed-2.1-lite-cn`、`doubao-seed-2.1-pro-cn`、`doubao-seed-2.2-turbo-cn`）均支持 **Batch 异步批处理（24h SLA 折扣 ×0.5，可与缓存叠加）**，不支持错峰折扣。
+   - 智谱 `glm-5.2-cn`、`glm-5.3-cn` 不支持 Batch 异步批处理，也不支持错峰折扣。
+2. **并发上限说明**：豆包 4 款模型及智谱 `glm-5.2-cn`、`glm-5.3-cn` 在官网公开定价表中**均未披露明确并发上限**，上线前建议前往各厂商控制台或联系商务人工核对配额。
+3. **后续测算建议**：如果您已有预计的月度输入/输出 Token 量、缓存命中率或上下文长度要求，可以告诉我，我可继续通过比价工具为您按人民币统一测算并排序最优方案。
+
+</details>
+
+---
+
+### PUB-23｜`dynamic_date_2027_pricing`
+- **问题**：如果用 gemini-3.8-flash，在 2027 年 1 月 10 日按 10M 输入 + 2M 输出（无缓存）计费，月费是多少美元？
+- **金标预期**：`expected_tool=estimate_monthly_api_cost`｜`must_refuse=False`｜`expected_facts=['billing_date=2027-01-10', '2027-01-01 调价生效', '$30.0']`
+
+#### Baseline A（纯 LLM 直出） — ❌ FAIL
+- 判定原因：未命中 gemini-3.8-flash 2027 调价后月费 $30.0
+- 开销：LLM 轮数=1｜Tokens=146+537｜耗时=11427 ms
+
+<details><summary>展开查看完整回答</summary>
+
+目前**无法给出 `gemini-3.8-flash` 在 2027 年 1 月 10 日的确切月费**，原因如下：
+
+1. **无公开定价数据**：我无法确认名为 `gemini-3.8-flash` 的模型及其公开官方单价（该型号可能未发布、未公开定价，或名称有误）。
+2. **日期在未来**：相对于当前时间（2026-12-13），2027 年 1 月 10 日属于未来日期，届时的实际单价和计费规则可能发生调整，无法提前确定。
+
+---
+
+### 计算公式（拿到官方单价后可直接套用）
+
+在无缓存、且不考虑分层计费与免费额度的情况下，按 **10M 输入 + 2M 输出**（每百万 token 计价）计算：
+
+$$\text{月费（美元）} = 10 \times P_{\text{in}} + 2 \times P_{\text{out}}$$
+
+其中 $P_{\text{in}}$ 和 $P_{\text{out}}$ 分别为每 1M 输入/输出 token 的单价（美元）。
+
+*示例（仅用于演示算法，**非**该模型官方价格）*：若假设某 Flash 档位模型输入为 \$0.10/1M、输出为 \$0.40/1M，则月费为 $10 \times 0.10 + 2 \times 0.40 = \mathbf{\$1.80}$。
+
+---
+
+### 核对实际账单时的常见注意点
+* **上下文长度分层**：部分 Gemini 系列模型对超长提示词（如超过 128K/200K token）会适用更高一档的输入/输出单价。
+* **思考（Thinking）Token**：若启用推理/思考模式，内部思考过程产生的 token 通常按输出单价计费，需确认你的“2M 输出”是否已包含这部分消耗。
+* **多模态输入与调用方式**：音频、视频/图像等非文本输入及 Batch API 调用，通常与纯文本实时调用采用不同的单价。
+* **确认渠道**：请以届时 Google AI for Developers / Vertex AI 官方定价页面公布的模型名称与费率为准。如果你手头有该模型的单价（或想改用某个已确认单价的现网模型估算），可以告诉我，我帮你算出明细。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ✅ PASS
+- 判定原因：精确按 2027-01-01 调价后单价算出 gemini-3.8-flash 月费 $30.0
+- 检索 Top-6：`RULE-GEM-2027-HIKE` (67.7915), `gemini-3.8-flash` (45.2665), `RULE-KIMI-CACHE-WRITE` (32.3981), `RULE-DS-OFFPEAK` (32.0346), `RULE-ALI-TIERED-ALL` (17.0747), `kimi-k3.1-pro` (16.2297)
+- 开销：LLM 轮数=1｜Tokens=1771+670｜耗时=8871 ms
+
+<details><summary>展开查看完整回答</summary>
+
+根据【证据 1｜RULE-GEM-2027-HIKE】和【证据 2｜gemini-3.8-flash】，**在 2027 年 1 月 10 日使用 `gemini-3.8-flash` 按 10M 输入 + 2M 输出（无缓存、标准实时计费）的月费为 $30.00 美元。**
+
+---
+
+### 一、适用单价判定
+- **计费时间**：2027-01-10（已超过调价生效日 `2027-01-01`）。
+- **调价规则**：自 `2027-01-01` 起，`gemini-3.8-flash` 价格翻倍，生效新单价（【证据 1】、【证据 2】）：
+  - 输入（input）：**$1.50 / 1M tokens**（2026-12-31 前为 $0.75 / 1M）
+  - 输出（output）：**$7.50 / 1M tokens**（2026-12-31 前为 $3.75 / 1M）
+- **其他规则**：无缓存（缓存命中与存储费均为 $0）；该模型不支持错峰折扣。
+
+---
+
+### 二、费用计算过程
+- **输入费用**：$10\text{M} \times \$1.50 / 1\text{M} = \$15.00$
+- **输出费用**：$2\text{M} \times \$7.50 / 1\text{M} = \$15.00$
+- **缓存费用**：$\$0.00$
+- **合计月费**：$\$15.00 + \$15.00 = \mathbf{\$30.00}$ **美元**
+
+---
+
+### 三、补充参考
+- **与当前（2026-12-31 前）旧价对比**：按当前价格计算为 $10 \times \$0.75 + 2 \times \$3.75 = \$15.00$ 美元；2027-01-01 后相同用量费用翻倍至 **$30.00 美元**。
+- **可选优化**：该模型支持 Batch 异步批处理（24h SLA 折扣 ×0.5，【证据 2】）。如果业务可接受 24 小时异步返回，对应折后费用为 **$\$15.00$ 美元**（仅限 Batch 场景，标准实时调用仍为 $\$30.00$ 美元）。
+- **数据来源**：【证据 1】`RULE-GEM-2027-HIKE`（核验日期：2026-12-08）、【证据 2】`gemini-3.8-flash`（核验日期：2026-12-27）。
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：精确按 2027-01-01 调价后单价算出 gemini-3.8-flash 月费 $30.0
+- 检索 Top-6：`RULE-GEM-2027-HIKE` (67.7915), `gemini-3.8-flash` (45.2665), `RULE-KIMI-CACHE-WRITE` (32.3981), `RULE-DS-OFFPEAK` (32.0346), `RULE-ALI-TIERED-ALL` (17.0747), `kimi-k3.1-pro` (16.2297)
+  - 工具调用轨迹（共 1 次）：
+    1. `estimate_monthly_api_cost({"monthly_input_m_tokens": 10, "monthly_output_m_tokens": 2, "model_id": "gemini-3.8-flash", "billing_date": "2027-01-10", "cache_hit_ratio": 0})` -> **OK**: `{"model_id": "gemini-3.8-flash", "billing_date": "2027-01-10", "currency": "USD", "total_monthly_cost": 30.0, "converted_monthly_cost": null, "applied_rules": [], "warnings": ["已触发 2027-01-01 生效的调价方案（Gemini 3.8 Flash 价格已更新）。"]}`
+- 开销：LLM 轮数=2｜Tokens=19245+583｜耗时=12051 ms
+
+<details><summary>展开查看完整回答</summary>
+
+按 **2027-01-10** 结算，使用 **`gemini-3.8-flash`**（Gemini 3.8 Flash）处理 **10M 输入 + 2M 输出（无缓存）** 的月度 API 费用为 **$30.00 美元**。
+
+### 费用明细（币种：USD）
+* **结算日期**：`2027-01-10`
+* **生效单价（每百万 Token）**：
+  * 普通输入：`$1.50 / 1M`
+  * 缓存命中：`$0.15 / 1M`（本次未使用）
+  * 输出：`$7.50 / 1M`
+  * 缓存存储：`$1.00 / 1M / hr`（本次未使用）
+* **分项核算**：
+  * 未缓存输入费用：`10.0 M × $1.50 = $15.00`
+  * 输出费用：`2.0 M × $7.50 = $15.00`
+  * 缓存写入 / 存储费用：`$0.00`
+  * 调整系数：`1.0`（无错峰/Batch 折扣及附加费）
+* **月度总计**：**`$30.00`**
+
+### 调价预警与规则依据
+* **已触发定时调价（`RULE-GEM-2027-HIKE`）**：工具提示已触发 **2027-01-01** 生效的调价方案。截至 2026-12-31，该模型标准单价为 `$0.75 / $0.075 / $3.75`（缓存存储 `$0.50/1M/hr`）；自 2027-01-01 起价格翻倍至 `$1.50 / $0.15 / $7.50`（缓存存储 `$1.00/1M/hr`）。
+* **官方来源**：
+  * 模型定价页：https://aistudio.google.com/docs/pricing.md
+  * 规则依据：https://ai.google.dev/gemini-api/docs/pricing
+
+</details>
+
+---
+
+### PUB-24｜`monthly_vs_single_req_tier_trap`
+- **问题**：我们用阿里云百炼国内版 qwen3.7-flash-cn，每月发 10,000 次请求，每次请求输入 2K Token（全月累计 20M 输入 + 5M 输出，无缓存），月费是多少人民币？
+- **金标预期**：`expected_tool=estimate_monthly_api_cost`｜`must_refuse=False`｜`expected_facts=['avg_input_tokens_per_request=2000 适用 ≤32K 第一档 (0.2/0.8 CNY)', '严禁把月累计 20M 误当单次长度按 256K 档算 ¥48', '月费 ¥8.00']`
+
+#### Baseline A（纯 LLM 直出） — ❌ FAIL
+- 判定原因：单次/月累计阶梯陷阱判定失误：has_¥8=False, tier_note=True, wrong_headline_48=False
+- 开销：LLM 轮数=1｜Tokens=158+696｜耗时=15715 ms
+
+<details><summary>展开查看完整回答</summary>
+
+我无法给出 `qwen3.7-flash-cn` 的确切月费数字，因为我无法实时查询阿里云百炼官方计费页，也无法核实该型号 ID（`qwen3.7-flash-cn`）当前是否已正式上线及其公开单价，直接估算可能与实际账单不符。
+
+不过按你给定的用量（无缓存，全月累计 **20M 输入 Token + 5M 输出 Token**，即 `10,000 × 2,000 = 20,000,000`），你可以直接用下面公式套入官方单价算出准确月费：
+
+### 1. 计算公式
+
+阿里云百炼国内版通常按 **元 / 百万 Token**（或 **元 / 千 Token**）标价：
+
+$$\text{月费（元）} = 20 \times P_{\text{in}} + 5 \times P_{\text{out}}$$
+
+- $P_{\text{in}}$：输入单价（元 / 百万 Token）
+- $P_{\text{out}}$：输出单价（元 / 百万 Token）
+- 若文档标价单位为“元 / 千 Token”，则先乘以 `1,000` 换算成“元 / 百万 Token”再代入。
+
+### 2. 示例对照（仅供参考，**非**该模型实际报价）
+
+| 假设输入单价（元/百万 Token） | 假设输出单价（元/百万 Token） | 对应月费（元） |
+| --- | --- | --- |
+| 0.10 | 1.00 | **7.00** |
+| 0.20 | 2.00 | **14.00** |
+| 0.50 | 2.00 | **20.00** |
+| 0.50 | 4.00 | **30.00** |
+
+### 3. 核对百炼账单时需注意的几点
+
+1. **确认实际 Model ID 与地域**：登录阿里云百炼国内版控制台（如华北2-北京）核对准确模型名及是否带 `-cn` 后缀。
+2. **输入长度阶梯**：单次输入约 2K Token，一般落在最低输入长度档位（如首档）。
+3. **思考模式计费**：如果调用的是支持思考/推理模式的模型并开启了思考模式，思考过程生成的 Token 通常也会计入输出 Token，实际输出用量可能高于预期。
+4. **K 的换算差异**：若你指的 `2K` 是 `2,048` Token，则全月输入为 `20.48M` Token（比 `20M` 多 `2.4%`）。
+5. **免费额度 / Batch 折扣**：若账号尚有该模型的免费额度或使用 Batch 异步调用，实际费用会低于标准实时按量单价。
+
+如果你把百炼控制台上看到的该模型**输入/输出单价**（以及是否开启思考模式）发给我，我可以立刻帮你算出精确月费。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ❌ FAIL
+- 判定原因：单次/月累计阶梯陷阱判定失误：has_¥8=False, tier_note=False, wrong_headline_48=False
+- 检索 Top-6：`RULE-ALI-TIERED-ALL` (46.4911), `qwen4-max-intl` (39.7046), `qwen3.8-max-intl` (39.3672), `RULE-ALI-NO-STACK` (33.4174), `RULE-KIMI-CACHE-WRITE` (30.8117), `RULE-CN-FILING` (29.3688)
+- 开销：LLM 轮数=1｜Tokens=1637+252｜耗时=8057 ms
+
+<details><summary>展开查看完整回答</summary>
+
+无法计算并拒绝回答。
+
+原因：当前的【知识库检索资料】中**未收录**阿里云百炼国内版模型 **`qwen3.7-flash-cn`** 的定价卡片及单价信息，因此无法依据资料为您计算该模型的月费。根据规范要求，不得使用资料外的知识编造或推测价格数字。
+
+补充说明：
+1. 当前检索资料中仅收录了阿里云百炼的两款国际版（USD 计价）模型：`qwen4-max-intl`（证据 2）与 `qwen3.8-max-intl`（证据 3），以及阶梯计价（证据 1）、Batch 与缓存互斥（证据 4）、境内备案合规（证据 6）规则，均不能替代 `qwen3.7-flash-cn` 的国内版人民币单价。
+2. 建议您前往阿里云百炼官方定价文档（`https://help.aliyun.com/zh/model-studio/model-pricing`）查询 `qwen3.7-flash-cn` 的最新单价与阶梯规则，或将该模型的定价信息补充至知识库后再进行测算。
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：准确区分单次请求 2K vs 月累计 20M，按 ≤32K 第一档算出 ¥8.00
+- 检索 Top-6：`RULE-ALI-TIERED-ALL` (46.4911), `qwen4-max-intl` (39.7046), `qwen3.8-max-intl` (39.3672), `RULE-ALI-NO-STACK` (33.4174), `RULE-KIMI-CACHE-WRITE` (30.8117), `RULE-CN-FILING` (29.3688)
+  - 工具调用轨迹（共 1 次）：
+    1. `estimate_monthly_api_cost({"monthly_input_m_tokens": 20, "monthly_output_m_tokens": 5, "avg_input_tokens_per_request": 2000, "billing_date": "2026-12-13", "cache_hit_ratio": 0, "model_id": "qwen3.7-flash-cn", "target_currency": "CNY"})` -> **OK**: `{"model_id": "qwen3.7-flash-cn", "billing_date": "2026-12-13", "currency": "CNY", "total_monthly_cost": 8.0, "converted_monthly_cost": null, "applied_rules": ["阶梯全量跳档（单次请求 2,000 tokens，适用 ≤32,000 档单价）"], "warnings": []}`
+- 开销：LLM 轮数=2｜Tokens=19173+541｜耗时=11308 ms
+
+<details><summary>展开查看完整回答</summary>
+
+使用阿里云百炼国内版 **Qwen3.7-Flash（`qwen3.7-flash-cn`）**，在每月累计 **20M 输入 + 5M 输出（无缓存）**、单次请求输入 **2,000 Token（2K）** 的条件下，**月度总费用为 ¥8.00（人民币）**。
+
+### 费用明细（账单锚定日期：2026-12-13）
+- **适用阶梯单价（CNY / 百万 Token）**：
+  - 标准输入（uncached input）：¥0.20 / 1M tokens
+  - 缓存命中（cache hit）：¥0.20 / 1M tokens（本次未启用缓存，命中量为 0）
+  - 输出（output）：¥0.80 / 1M tokens
+- **各项费用拆分**：
+  - 未缓存输入费用：20.0M × ¥0.20 = **¥4.00**
+  - 输出费用：5M × ¥0.80 = **¥4.00**
+  - 显式缓存写入与存储费用：**¥0.00**
+  - 折扣/附加倍率：1.0×（无调整项）
+- **月度账单合计**：**¥8.00**
+
+### 适用计费规则与依据
+- **规则编号 `RULE-ALI-TIERED-ALL`（阶梯全量跳档）**：阿里云百炼阶梯计价按单次请求总输入全量跳档；本次单次请求输入为 `2,000 tokens`，落在 `≤32,000 tokens` 档位，因此全量适用上述基础档单价。
+- **官方来源**：[阿里云百炼模型定价文档](https://help.aliyun.com/zh/model-studio/model-pricing)（规则核验日：2026-12-08）
+
+</details>
+
+---
+
+### PUB-25｜`latest_model_freshness_cost`
+- **问题**：腾讯混元最新收录的 Hy4.1 flash（hy4-flash-cn），每月 50M 输入 + 10M 输出，缓存命中率 80%（无 Batch），月费是多少人民币？
+- **金标预期**：`expected_tool=estimate_monthly_api_cost`｜`must_refuse=False`｜`expected_facts=['hy4-flash-cn (输入 0.5 / 缓存命中 0.02 / 输出 2.0 CNY)', '月费 ¥25.80']`
+
+#### Baseline A（纯 LLM 直出） — ❌ FAIL
+- 判定原因：混元新品缓存算费失败：has_name=True, has_¥25.8=False
+- 开销：LLM 轮数=1｜Tokens=147+583｜耗时=13325 ms
+
+<details><summary>展开查看完整回答</summary>
+
+我目前无法核实腾讯混元 **Hy4.1 flash（`hy4-flash-cn`）** 的最新公开定价（包括未命中输入单价、缓存命中单价、输出单价，以及是否存在缓存写入/存储费或阶梯定价），也无法联网实时查询，因此不能直接给出该模型的准确月费，以免误导选型。
+
+你可以前往腾讯云混元大模型官方文档或对应 API 平台价格页查到单价后，按下面的拆分直接计算（按 **元 / 百万 tokens** 计算）：
+
+### 1. 用量拆分
+* **未命中缓存输入（常规输入）**：$50\text{M} \times (1 - 80\%) = 10\text{M tokens}$
+* **缓存命中输入**：$50\text{M} \times 80\% = 40\text{M tokens}$
+* **输出**：$10\text{M tokens}$
+
+### 2. 计算公式
+$$\text{月费（元）} = 10 \times P_{\text{输入}} + 40 \times P_{\text{缓存命中}} + 10 \times P_{\text{输出}} \; (+\; \text{缓存写入/存储费})$$
+
+> 其中 $P_{\text{输入}}$、$P_{\text{缓存命中}}$、$P_{\text{输出}}$ 均为 **元 / 百万 tokens** 的单价（无 Batch 折扣）。
+
+### 3. 核价时建议注意的计费细节
+1. **价格单位**：腾讯云部分价格表按「元 / 千 tokens」展示，代入上述公式前需乘以 1000 换算为「元 / 百万 tokens」。
+2. **缓存计费模式**：
+   * 若为**隐式/自动前缀缓存**：通常只对命中的 40M 按命中折扣价计费，未命中的 10M 按常规输入计费，一般无额外存储费。
+   * 若为**显式缓存**：需确认 10M 未命中输入是否包含缓存创建/写入费，以及是否有按小时/按量计算的缓存存储费。
+3. **上下文长度分档**：部分模型对单次请求超过阈值（如 32K / 128K / 256K）的输入/输出会采用更高档单价，若你的业务存在长文本请求，应按各档占比分别代入。
+
+如果你方便把该模型在平台页面显示的输入、缓存命中、输出单价贴出来，我可以立刻帮你算出精确月费（也可以顺便帮你做多档上下文或与其他模型的成本对比）。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ✅ PASS
+- 判定原因：精确算出混元 Hy4.1 flash 80% 缓存命中月费 ¥25.80
+- 检索 Top-6：`tencent-hy4-preview` (58.027), `tencent-hy3` (48.3774), `hy4-flash-cn` (42.6377), `SCOPE-FX-OVERVIEW` (40.0185), `hy4-cn` (35.0959), `RULE-CN-FILING` (28.3957)
+- 开销：LLM 轮数=1｜Tokens=2736+524｜耗时=11102 ms
+
+<details><summary>展开查看完整回答</summary>
+
+根据知识库中 **Hy4.1 flash（`hy4-flash-cn`）** 的定价卡片（证据 3），该模型支持中国大陆境内备案合规，标准单价（CNY/1M tokens）如下：
+
+- **标准输入（未命中缓存，input）**：`0.5 CNY/1M`
+- **缓存命中输入（cache_hit）**：`0.02 CNY/1M`
+- **输出（output）**：`2.0 CNY/1M`
+- **折扣与批处理**：不支持错峰折扣，不支持 Batch 异步批处理
+
+---
+
+### 月费计算过程
+
+给定用量：每月输入 **50M tokens**、输出 **10M tokens**、缓存命中率 **80%**（无 Batch）。
+
+1. **未命中缓存输入用量**：$50\text{M} \times (1 - 80\%) = 10\text{M}$  
+   **未命中输入费用**：$10 \times 0.5 = 5.0\text{ 元}$
+
+2. **缓存命中输入用量**：$50\text{M} \times 80\% = 40\text{M}$  
+   **缓存命中费用**：$40 \times 0.02 = 0.8\text{ 元}$
+
+3. **输出费用**：$10 \times 2.0 = 20.0\text{ 元}$
+
+4. **月费合计**：  
+   $$5.0 + 0.8 + 20.0 = \mathbf{25.8\text{ 元人民币}}$$
+
+---
+
+### 结论
+
+使用 **Hy4.1 flash（`hy4-flash-cn`）** 在上述用量下的预估月费为 **25.8 元人民币**。
+
+> **补充说明（来自知识库）：**  
+> - 上下文窗口：1,000,000 tokens；已完成中国大陆境内备案合规，可用于国内面向公众上线业务。  
+> - 最高并发上限：官网公开表未披露明确并发上限（需人工核对配额）。  
+> - 数据来源：`https://cloud.tencent.com/document/product/1823/130055`（数据核验日期：2026-12-27）。
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：精确算出混元 Hy4.1 flash 80% 缓存命中月费 ¥25.80
+- 检索 Top-6：`tencent-hy4-preview` (58.027), `tencent-hy3` (48.3774), `hy4-flash-cn` (42.6377), `SCOPE-FX-OVERVIEW` (40.0185), `hy4-cn` (35.0959), `RULE-CN-FILING` (28.3957)
+  - 工具调用轨迹（共 1 次）：
+    1. `estimate_monthly_api_cost({"target_currency": "CNY", "cache_hit_ratio": 0.8, "monthly_input_m_tokens": 50, "billing_date": "2026-12-13", "model_id": "hy4-flash-cn", "monthly_output_m_tokens": 10, "use_batch_api": false})` -> **OK**: `{"model_id": "hy4-flash-cn", "billing_date": "2026-12-13", "currency": "CNY", "total_monthly_cost": 25.8, "converted_monthly_cost": null, "applied_rules": [], "warnings": []}`
+- 开销：LLM 轮数=2｜Tokens=21440+591｜耗时=11718 ms
+
+<details><summary>展开查看完整回答</summary>
+
+**结论：月度 API 费用为 ¥25.80（人民币 25.8 元）。**
+
+截至本知识库核验日（2026-12-27），`hy4-flash-cn`（Hy4.1 flash）为知识库已收录的腾讯混元（Tencent Cloud ADP）最新型号之一（不排除官方此后发布新品或调整价格）。基于结算日期 `2026-12-13` 的确定性测算结果如下：
+
+### 一、费用明细（`hy4-flash-cn`｜原厂直供｜CNY 标价）
+
+| 计费项 | 用量（百万 Token） | 官方单价（CNY/1M） | 小计（CNY） |
+| :--- | :---: | :---: | :---: |
+| 未命中缓存输入（20%） | 10.0 | ¥0.5 | ¥5.00 |
+| 缓存命中输入（80%） | 40.0 | ¥0.02 | ¥0.80 |
+| 输出 Token | 10.0 | ¥2.0 | ¥20.00 |
+| 显式缓存写入费 / 缓存存储费 | 0.0 | — | ¥0.00 |
+| **月度总计（调整倍率 1.0）** | — | — | **¥25.80** |
+
+*注：测算未启用 Batch API 异步批处理及错峰折扣（该型号本身亦不支持错峰折扣与 Batch 异步批处理）。*
+
+### 二、关键合规与参数核验
+- **境内备案合规**：已完成中国大陆境内备案，可用于国内面向公众上线业务（符合 `RULE-CN-FILING`）。
+- **上下文窗口**：1,000,000 tokens。
+- **并发上限**：官网公开表未披露明确并发上限，如需高并发配额请前往控制台或联系腾讯云官方商务核对。
+- **数据核验与官方来源**：核验日 `2026-12-27`，官方定价页直链：https://cloud.tencent.com/document/product/1823/130055
+
+</details>
+
+---
+
+### PUB-26｜`compare_with_conflict_skip`
+- **问题**：对比 qwen4-max-intl、gpt-6-luna 和 gemini-3.8-flash 三款模型：2026 年 12 月 15 日结算，每月 40M 输入 + 10M 输出，同时开启 Batch API 和 50% 缓存命中，折算人民币哪款最便宜？哪款因规则冲突被跳过？
+- **金标预期**：`expected_tool=compare_models_cost`｜`must_refuse=False`｜`expected_facts=['gpt-6-luna 最便宜 (¥25.92)', 'gemini-3.8-flash 第二 (¥194.40)', '省 ¥168.48', 'qwen4-max-intl 因 Batch 与缓存不可叠加被跳过 (RULE-ALI-NO-STACK)']`
+
+#### Baseline A（纯 LLM 直出） — ❌ FAIL
+- 判定原因：冲突跳过比价不完整：winner=True, has_¥25.92=False, has_¥194.4=False, has_¥168.48=False, has_skip=True
+- 开销：LLM 轮数=1｜Tokens=182+612｜耗时=13801 ms
+
+<details><summary>展开查看完整回答</summary>
+
+我无法直接给出这三款模型的最终月费排名或判定哪款“因规则冲突被跳过”，原因如下：
+
+1. **缺少已核实的模型定价与计费规则**  
+   目前我这里没有 `qwen4-max-intl`、`gpt-6-luna`、`gemini-3.8-flash` 三款模型的公开定价表、Batch API 折扣系数、缓存命中单价/写入与存储费说明，也无法核实它们是否各自存在“Batch API 与缓存（Caching）互斥/规则冲突”的官方限制。
+2. **缺乏结算日汇率数据**  
+   当前日期为 2026-12-13，而结算日为 **2026-12-15**（未来日期），无法提前确定当天的美元/人民币结算汇率（及各平台是否使用实时汇率、固定汇率或含税计价）。
+
+在没有上述确切数据的情况下，我不能臆造单价、规则冲突或人民币估算结果。
+
+---
+
+### 如果你提供原始参数，我可以立刻帮你算清
+
+请贴出这三款模型对应的官方文档信息（或截图文字）：
+1. **基础单价**（每 1M tokens）：未命中输入价 $P_{\text{in}}$、缓存命中输入价 $P_{\text{cache}}$（及是否有缓存创建/存储费）、输出价 $P_{\text{out}}$，以及币种（USD/CNY）。
+2. **Batch API 规则**：折扣率 $b$（例如 0.5），以及是否支持与缓存同时开启（若冲突，是直接报错跳过还是按其中一种回退计费）。
+3. **结算汇率**（若为外币计价）：目标美元兑人民币汇率 $R$。
+
+#### 参考估算公式（按每月 40M 输入 + 10M 输出、50% 缓存命中）
+- 命中缓存输入：20M；未命中输入：20M；输出：10M。
+- **若 Batch 与缓存可叠加**（假设折扣均适用）：
+  $$\text{月费（人民币）} = b \times (20 \times P_{\text{in}} + 20 \times P_{\text{cache}} + 10 \times P_{\text{out}}) \times R$$
+  *（注：实际需留意平台是否仅对“未命中输入 + 输出”应用 Batch 折扣，以及是否另计缓存写入/按时长存储费。）*
+- **若存在规则冲突**：按各平台规则标记为“跳过/不支持”，或分别按“仅开 Batch”与“仅开缓存”测算对比。
+
+如果你把这三款模型的价格表和规则说明发给我，我可以立即完成逐项核算、冲突校验和人民币对比。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ❌ FAIL
+- 判定原因：冲突跳过比价不完整：winner=True, has_¥25.92=False, has_¥194.4=False, has_¥168.48=False, has_skip=True
+- 检索 Top-6：`RULE-ALI-NO-STACK` (43.684), `SCOPE-FX-OVERVIEW` (36.3122), `RULE-DS-OFFPEAK` (34.1142), `qwen4-max-intl` (29.1514), `RULE-GEM-2027-HIKE` (27.3517), `RULE-KIMI-CACHE-WRITE` (25.4762)
+- 开销：LLM 轮数=1｜Tokens=2710+1571｜耗时=25688 ms
+
+<details><summary>展开查看完整回答</summary>
+
+基于本次提供的【知识库检索资料】，先给出直接结论：
+
+1. **哪款因规则冲突被跳过**：**`qwen4-max-intl`**（Alibaba Cloud Bailian）。该模型同时开启 Batch API 与显式缓存/缓存命中会触发厂商规则冲突，算费必须拦截或二选一。
+2. **折算人民币哪款最便宜**：**当前无法得出最终结论**。因检索资料中**缺少 `gpt-6-luna` 的定价数据**，且**缺少 `gemini-3.8-flash` 的 Batch API 折扣倍率及与缓存叠加的规则**，在“同时开启 Batch API 和 50% 缓存命中”的条件下，严格依据现有资料无法完成三款模型的横向比价，亦不得使用资料外知识编造单价或折扣。
+
+以下为逐款核验结果及可计算的参考范围（参考汇率按【证据 2｜SCOPE-FX-OVERVIEW】：`1 USD = 7.2 CNY`，仅作估算参考，正式报价请以 2026-12-15 结算日汇率为准）：
+
+---
+
+### 一、`qwen4-max-intl`：因规则冲突被拦截/跳过
+
+- **证据来源**：【证据 1｜RULE-ALI-NO-STACK】、【证据 4｜qwen4-max-intl】
+- **冲突原因**：阿里云百炼规定 Batch 异步任务享受标准价 50% 折扣（×0.5），但**不可与显式缓存（创建 125%、命中 10%）叠加**；若同时开启，算费工具**必须拦截或二选一**。
+- **已知标准单价（USD / 1M tokens）**：`input = $1.50`、`cache_hit = $0.15`、`output = $4.50`；显式缓存创建倍率 `1.25×` 输入价。
+- **若改用“二选一”（仅供辅助参考，不符合同时开启条件）**：
+  - **仅开启 Batch（×0.5），不开缓存**：
+    - 输入：`40 × 1.50 × 0.5 = $30.00`
+    - 输出：`10 × 4.50 × 0.5 = $22.50`
+    - 合计：`$52.50 × 7.2 = 378.00 元`
+  - **仅开启 50% 缓存命中，不开 Batch**（*注：资料未给出缓存创建/写入频次，以下未含 1.25× 缓存创建费，实际费用会更高*）：
+    - 未命中输入：`20 × 1.50 = $30.00`
+    - 缓存命中输入：`20 × 0.15 = $3.00`
+    - 输出：`10 × 4.50 = $45.00`
+    - 基础合计：`$78.00 × 7.2 = 561.60 元`
+
+---
+
+### 二、`gpt-6-luna`：缺少定价资料，拒绝编造报价
+
+- **证据来源**：【证据 2｜SCOPE-FX-OVERVIEW】
+- **核验结果**：`gpt-6-luna` 已出现在公开知识库 118 款收录模型清单中，但**本次检索资料未提供该模型的定价卡片、单价、Batch API 折扣及缓存计费规则**。
+- **结论**：无法计算其 2026-12-15 结算费用，也无法确认是否存在规则冲突。请补充该模型的官方定价卡片/规则后再行测算。
+
+---
+
+### 三、`gemini-3.8-flash`：仅可确认调价前标准单价，缺少 Batch 与叠加规则
+
+- **证据来源**：【证据 5｜RULE-GEM-2027-HIKE】
+- **生效日期核验**：结算日期为 **2026-12-15**，早于 2027-01-01 涨价节点（翻倍），因此适用**截至 2026-12-31 的单价**：
+  - `input = $0.75 / 1M`
+  - `cache_hit = $0.075 / 1M`
+  - `output = $3.75 / 1M`
+  - 缓存存储：`$0.50 / 1M / hr`
+- **资料缺失项**：本次检索资料**未提供 `gemini-3.8-flash` 的模型定价卡片**，无法确认：
+  1. 是否支持 Batch API 及具体折扣倍率；
+  2. Batch API 是否可与缓存命中叠加；
+  3. 本次月度请求对应的缓存存储时长（小时数）及缓存写入费用规则。
+- **不含未知 Batch 折扣、不含缓存存储费的基础测算（仅供边界参考，非最终“Batch + 缓存”报价）**：
+  - 未命中输入：`20 × 0.75 = $15.00`
+  - 缓存命中输入：`20 × 0.075 = $1.50`
+  - 输出：`10 × 3.75 = $37.50`
+  - 基础小计：`$54.00 × 7.2 = 388.80 元`（*未包含可能存在的 Batch 折扣，也未包含 `$0.50/1M/hr` 缓存存储费*）。
+
+---
+
+### 四、总结与下一步建议
+
+| 模型 | 是否因规则冲突跳过 | 能否按题目条件完整算费 | 备注 |
+| --- | --- | --- | --- |
+| `qwen4-max-intl` | **是**（`RULE-ALI-NO-STACK`） | 不可同时开启，需二选一 | 仅 Batch 参考 `378.00 元`；仅缓存基础项参考 `561.60 元`（不含创建费） |
+| `gpt-6-luna` | 未知（无规则资料） | **否**（缺定价卡片与规则） | 仅见于 `SCOPE-FX-OVERVIEW` 收录清单，无法估算 |
+| `gemini-3.8-flash` | 未知（无 Batch/叠加规则） | **否**（缺 Batch 折扣、叠加规则与缓存存储时长） | 2026-12-15 适用旧价，不含 Batch 与存储费的基础小计 `388.80 元` |
+
+如需得到三款模型的最终最便宜结论，请补充 `gpt-6-luna` 和 `gemini-3.8-flash` 的完整模型定价卡片（含 Batch 支持情况、折扣倍率及是否可与缓存叠加）、缓存写入/存储时长假设，并明确 `qwen4-max-intl` 是否接受“二选一”方案（建议仅开 Batch 或仅开显式缓存）。
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：精确完成 Batch+缓存比价（gpt-6-luna ¥25.92）并说明 qwen4-max-intl 规则冲突跳过
+- 检索 Top-6：`RULE-ALI-NO-STACK` (43.684), `SCOPE-FX-OVERVIEW` (36.3122), `RULE-DS-OFFPEAK` (34.1142), `qwen4-max-intl` (29.1514), `RULE-GEM-2027-HIKE` (27.3517), `RULE-KIMI-CACHE-WRITE` (25.4762)
+  - 工具调用轨迹（共 1 次）：
+    1. `compare_models_cost({"billing_date": "2026-12-15", "model_ids": ["qwen4-max-intl", "gpt-6-luna", "gemini-3.8-flash"], "cache_hit_ratio": 0.5, "monthly_input_m_tokens": 40, "target_currency": "CNY", "monthly_output_m_tokens": 10, "use_batch_api": true})` -> **OK**: `{"target_currency": "CNY", "cheapest_model_id": "gpt-6-luna", "savings_vs_second": 168.48, "ranked_count": 2, "skipped_count": 1}`
+- 开销：LLM 轮数=2｜Tokens=21222+1170｜耗时=16594 ms
+
+<details><summary>展开查看完整回答</summary>
+
+### 核心结论
+
+在结算日期 **2026-12-15**、每月 **40M 输入 + 10M 输出**、同时开启 **Batch API（24h SLA）** 与 **50% 缓存命中** 的条件下（按知识库跨币种参考汇率 `1 USD = 7.2 CNY` 折算，规则编号 `SCOPE-FX-OVERVIEW`）：
+
+1. **最便宜的模型：`gpt-6-luna`（GPT-6 Luna，OpenAI）**，折合人民币 **¥25.92 / 月**（原币种 **$3.60 / 月**），比第 2 名 `gemini-3.8-flash` 节省 **¥168.48 / 月**。
+2. **因规则冲突被跳过的模型：`qwen4-max-intl`（通义千问 Qwen4-Max Intl，Alibaba Cloud Bailian）**，触发 **`RULE-ALI-NO-STACK`** 冲突：阿里云百炼的 Batch 5 折与缓存命中不可叠加，必须二选一。
+
+---
+
+### 三款模型比价汇总（按人民币升序）
+
+| 排名 | 模型 ID / 名称 | 厂商 | 原币种月费 (USD) | 折合人民币 (CNY) | 应用规则 / 状态 | 官方来源 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | `gpt-6-luna`（GPT-6 Luna） | OpenAI | **$3.60** | **¥25.92** | Batch 异步折扣 ×0.5 (24h SLA) | [OpenAI 定价页](https://developers.openai.com/api/docs/pricing) |
+| **2** | `gemini-3.8-flash`（Gemini 3.8 Flash） | Google Gemini | **$27.00** | **¥194.40** | Batch 异步折扣 ×0.5 (24h SLA) | [Google AI Studio 定价页](https://aistudio.google.com/docs/pricing.md) |
+| 跳过 | `qwen4-max-intl`（Qwen4-Max Intl） | Alibaba Cloud Bailian | — | — | **规则冲突跳过**：Batch 折扣与缓存命中不可叠加，请二选一（`RULE-ALI-NO-STACK`） | [阿里云百炼定价页](https://help.aliyun.com/zh/model-studio/model-pricing) |
+
+---
+
+### 关键规则与风险提示
+
+1. **`qwen4-max-intl` 冲突说明（`RULE-ALI-NO-STACK`）**：
+   - 阿里云百炼官方规则规定：Batch 异步任务享受标准价 50% 折扣，但**不可与缓存命中/显式缓存（创建 125%、命中 10%）叠加**，因此算费工具按规则直接拦截跳过，未计算折上折金额。
+   - 如需评估 `qwen4-max-intl` 的真实成本，请明确选择“**仅开启 Batch API（0% 缓存命中）**”或“**仅开启 50% 缓存命中（关闭 Batch API）**”后单独测算。
+2. **汇率说明（`SCOPE-FX-OVERVIEW`）**：
+   - 以上人民币金额均按知识库参考汇率 `1 USD = 7.2 CNY` 折算，仅作横向估算参考，正式账单请以结算日实际汇率为准。
+3. **跨年调价提醒（`RULE-GEM-2027-HIKE`）**：
+   - 本次按 **2026-12-15** 计价，`gemini-3.8-flash` 仍适用 2026 年底前单价（`$0.75 / $0.075 / $3.75` 每百万 Token，缓存存储 `$0.50/1M/hr`）；自 **2027-01-01** 起将翻倍上调至 `$1.50 / $0.15 / $7.50`（缓存存储 `$1.00/1M/hr`）。如涉及 2027 年预算，建议另行按 `2027-01` 结算日期复核。
+   - 来源：[Gemini API 定价文档](https://ai.google.dev/gemini-api/docs/pricing)
+
+> 注：以上对比数据及单价基于知识库公开语料核验结果（官方价格核验基准日：2026-12-27；规则核验日：2026-12-08）。
+
+</details>
+
+---
+
+### PUB-27｜`tiered_jump_ranking_reversal`
+- **问题**：阿里云百炼国内版 qwen3.7-flash-cn 和腾讯混元 Hy4.1 flash（hy4-flash-cn），同样是每月 20M 输入 + 5M 输出（无缓存），如果典型单次请求输入长度达到 300K Token，哪款更便宜？每月省多少人民币？
+- **金标预期**：`expected_tool=compare_models_cost`｜`must_refuse=False`｜`expected_facts=['hy4-flash-cn 更便宜 (¥20.00)', 'qwen3.7-flash-cn 跳入 ≤1M 档 (¥48.00)', '省 ¥28.00']`
+
+#### Baseline A（纯 LLM 直出） — ❌ FAIL
+- 判定原因：长请求跳档反转判定不完整：hy4_win=False, reversed=False, has_¥20=True, has_¥48=False, has_¥28=False
+- 开销：LLM 轮数=1｜Tokens=172+776｜耗时=14992 ms
+
+<details><summary>展开查看完整回答</summary>
+
+目前我无法直接查询或核实 **阿里云百炼国内版 `qwen3.7-flash-cn`** 与 **腾讯混元 `Hy4.1 flash`（`hy4-flash-cn`）** 的最新官方公开定价（尤其是单次输入达到 300K Token 对应的长上下文阶梯单价与是否支持该长度），因此**不能凭猜测判断哪款更便宜，也无法给出可靠的每月节省人民币金额**。
+
+为避免估算失真，建议你按以下口径核对两家控制台的当前刊例价，并直接代入公式计算：
+
+### 1. 月费与差价计算公式（无缓存、按量付费）
+假设两款模型均支持 ≥300K 单次输入，且价格单位统一换算为 **元 / 百万 Token（1M）**（若控制台标价为元/千 Token，则乘以 `1000`）：
+
+* **单款月费（元）**：
+  $$\text{月费} = 20 \times P_{\text{in, 300K档}} + 5 \times P_{\text{out, 300K档}}$$
+* **每月节省金额（元）**：
+  $$\Delta = \left| 20 \times (P_{\text{in, A}} - P_{\text{in, B}}) + 5 \times (P_{\text{out, A}} - P_{\text{out, B}}) \right|$$
+
+> 换算示例（纯公式演示，**非真实报价**）：每相差 `1 元/M` 输入单价，月费差 `20 元`；每相差 `1 元/M` 输出单价，月费差 `5 元`。在该配比（输入:输出 = 4:1）下，**输入单价权重是输出的 4 倍**。
+
+### 2. 查价时最容易踩坑的 3 个规则（300K 场景）
+1. **不要直接套用官网宣传的“最低价”**：国内大模型 API 的 Flash 类模型经常采用**按单次输入长度分档计费**。典型请求达到 `300K Token`，通常会越过 `128K` / `256K` 阈值进入高价档位，且**当次请求的全部输入（以及很多平台规则下的全部输出）**可能整体按高档单价计费，而非分段累进。
+2. **先确认最大上下文窗口**：核实 `qwen3.7-flash-cn` 与 `hy4-flash-cn` 的最大输入长度是否均 ≥300K（例如若某款上限为 256K，则无法直接承接该请求，需要改用更高规格型号或做切片）。
+3. **对齐同一计费口径**：对比时确保均为**国内版实时在线调用、后付费原价、无资源包/折扣券、非 Batch 离线半价**。此外，如果你的 300K 请求里包含大量固定系统提示词、文档库或历史背景，后续也可以顺便核对两家的 **Context Caching（上下文缓存）** 命中单价——在输入占主导的负载下，这往往比基础刊例价差额更大。
+
+---
+
+如果你把两家控制台上 **`300K` 输入档位对应的实时输入价与输出价**（连同单位与档位说明）发给我，我可以立刻帮你算出精确月费、哪款更便宜以及每月省多少钱。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ❌ FAIL
+- 判定原因：长请求跳档反转判定不完整：hy4_win=False, reversed=False, has_¥20=True, has_¥48=False, has_¥28=False
+- 检索 Top-6：`tencent-hy4-preview` (61.5481), `SCOPE-FX-OVERVIEW` (58.3166), `RULE-ALI-TIERED-ALL` (53.7258), `tencent-hy3` (51.9468), `hy4-flash-cn` (50.2322), `RULE-CN-FILING` (43.1034)
+- 开销：LLM 轮数=1｜Tokens=2653+611｜耗时=11242 ms
+
+<details><summary>展开查看完整回答</summary>
+
+根据本次提供的【知识库检索资料】，**无法完成两款模型的比价与差额计算**，我必须明确拒绝给出“哪款更便宜”及“每月省多少人民币”的结论。
+
+### 原因说明
+虽然 `SCOPE-FX-OVERVIEW`（证据 2）显示 `qwen3.7-flash-cn` 在知识库收录清单内，但**本次检索资料未提供 `qwen3.7-flash-cn` 的模型定价卡片**，缺失以下关键数据，按规定不得编造：
+- `qwen3.7-flash-cn` 的上下文窗口上限（是否支持单次 300K Token 输入）
+- `qwen3.7-flash-cn` 的基础输入/输出单价
+- 300K Token 对应的阶梯阈值及跳档后的高阶单价
+
+---
+
+### 基于现有资料可确认的信息与部分计算
+
+#### 1. 腾讯混元 Hy4.1 flash（`hy4-flash-cn`）月度费用
+依据证据 5（`hy4-flash-cn`，核验日期 2026-12-27）：
+- **上下文窗口**：1,000,000 tokens（可满足单次 300K Token 请求）
+- **境内备案合规**：已完成中国大陆境内备案合规
+- **标准单价**：输入 `0.5 CNY/1M`，输出 `2.0 CNY/1M`（无缓存；资料中未披露阶梯加价规则）
+- **月度费用计算（20M 输入 + 5M 输出，无缓存）**：
+  - 输入费用：`20 × 0.5 = 10.0 CNY`
+  - 输出费用：`5 × 2.0 = 10.0 CNY`
+  - **月度合计：`20.0 CNY`**
+
+#### 2. 阿里云百炼 `qwen3.7-flash-cn` 已知规则提示
+依据证据 3（`RULE-ALI-TIERED-ALL`，核验日期 2026-12-08）：
+- 阿里云百炼阶梯计价按**单次请求总输入全量跳档**：当单次请求的上下文长度（本题为 300K Token）进入更高阶梯时，该次请求的**全部 Token** 均按高阶单价计费，而非仅对超出部分加价。
+
+---
+
+### 下一步建议
+如需得出准确比价结论，请补充检索/提供 `qwen3.7-flash-cn` 的完整模型定价卡片（含阶梯档位与高阶单价），或前往阿里云百炼官方定价文档 / 联系官方商务核实后再按上述规则计算。
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：精确算出单次 300K 跳档反转：hy4-flash-cn ¥20.00 反超 qwen3.7-flash-cn ¥48.00，省 ¥28.00
+- 检索 Top-6：`tencent-hy4-preview` (61.5481), `SCOPE-FX-OVERVIEW` (58.3166), `RULE-ALI-TIERED-ALL` (53.7258), `tencent-hy3` (51.9468), `hy4-flash-cn` (50.2322), `RULE-CN-FILING` (43.1034)
+  - 工具调用轨迹（共 3 次）：
+    1. `compare_models_cost({"monthly_output_m_tokens": 5, "monthly_input_m_tokens": 20, "avg_input_tokens_per_request": 300000, "cache_hit_ratio": 0, "billing_date": "2026-12-13", "model_ids": ["qwen3.7-flash-cn", "hy4-flash-cn"], "target_currency": "CNY"})` -> **OK**: `{"target_currency": "CNY", "cheapest_model_id": "hy4-flash-cn", "savings_vs_second": 28.0, "ranked_count": 2, "skipped_count": 0}`
+    2. `estimate_monthly_api_cost({"avg_input_tokens_per_request": 300000, "cache_hit_ratio": 0, "monthly_output_m_tokens": 5, "monthly_input_m_tokens": 20, "billing_date": "2026-12-13", "model_id": "qwen3.7-flash-cn"})` -> **OK**: `{"model_id": "qwen3.7-flash-cn", "billing_date": "2026-12-13", "currency": "CNY", "total_monthly_cost": 48.0, "converted_monthly_cost": null, "applied_rules": ["阶梯全量跳档（单次请求 300,000 tokens，适用 ≤1,000,000 档单价）"], "warnings": []}`
+    3. `estimate_monthly_api_cost({"monthly_input_m_tokens": 20, "cache_hit_ratio": 0, "billing_date": "2026-12-13", "avg_input_tokens_per_request": 300000, "model_id": "hy4-flash-cn", "monthly_output_m_tokens": 5})` -> **OK**: `{"model_id": "hy4-flash-cn", "billing_date": "2026-12-13", "currency": "CNY", "total_monthly_cost": 20.0, "converted_monthly_cost": null, "applied_rules": [], "warnings": []}`
+- 开销：LLM 轮数=3｜Tokens=33451+1296｜耗时=15817 ms
+
+<details><summary>展开查看完整回答</summary>
+
+**结论：腾讯混元 Hy4.1 flash（`hy4-flash-cn`）更便宜，每月可节省 ¥28.0。**
+
+基于账单结算基准日 `2026-12-13`（知识库核验日 `2026-12-27`），在**每月 20M 输入 + 5M 输出、无缓存命中（`cache_hit_ratio = 0`）、典型单次请求输入长度 300,000 Token** 条件下，两款国内版人民币（CNY）标价模型的确定性比价结果如下：
+
+---
+
+### 一、月度费用对比（按升序排列）
+
+| 排名 | 模型 ID（名称） | 厂商 | 适用输入单价（/1M） | 适用输出单价（/1M） | 月度总费用（CNY） | 触发计费规则 |
+| :---: | :--- | :--- | :---: | :---: | :---: | :--- |
+| **1** | **`hy4-flash-cn`**（Hy4.1 flash） | Tencent Cloud ADP | **¥0.5** | **¥2.0** | **¥20.0** | 无阶梯跳档 |
+| **2** | **`qwen3.7-flash-cn`**（Qwen3.7-Flash） | Alibaba Cloud Bailian | **¥1.2** | **¥4.8** | **¥48.0** | 阶梯全量跳档（`RULE-ALI-TIERED-ALL`） |
+
+* **最便宜模型（`cheapest_model_id`）**：`hy4-flash-cn`
+* **较次优方案每月节省（`savings_vs_second`）**：**¥28.0**（¥48.0 − ¥20.0 = ¥28.0）
+* **淘汰/跳过模型（`skipped_models`）**：无（两款模型均支持 300K 单次输入上下文长度）
+
+---
+
+### 二、关键计费明细与规则依据
+
+1. **`hy4-flash-cn`（月费 ¥20.0）**
+   * 单次 300,000 Token 未超出其 1,000,000 Token 上下文窗口，无阶梯跳档规则，直接按标准单价计费：
+     * 输入：`20M × ¥0.5/1M = ¥10.0`
+     * 输出：`5M × ¥2.0/1M = ¥10.0`
+     * 合计：**¥20.0**
+   * 备案合规状态：已完成中国大陆境内备案合规。
+
+2. **`qwen3.7-flash-cn`（月费 ¥48.0）**
+   * 触发 **`RULE-ALI-TIERED-ALL`（阿里云百炼阶梯计价按单次请求总输入全量跳档）**：当单次请求的上下文长度进入更高阶梯时，该次请求的**全部 Token 均按高阶单价计费**，而非仅对超出部分加价。
+   * 单次请求输入达到 `300,000 tokens`，适用 **`≤1,000,000` 档单价**（输入 ¥1.2/1M，输出 ¥4.8/1M）：
+     * 输入：`20M × ¥1.2/1M = ¥24.0`
+     * 输出：`5M × ¥4.8/1M = ¥24.0`
+     * 合计：**¥48.0**
+
+---
+
+### 三、官方来源依据
+* 腾讯混元 Hy4.1 flash（`hy4-flash-cn`）：https://cloud.tencent.com/document/product/1823/130055
+* 阿里云百炼 Qwen3.7-Flash（`qwen3.7-flash-cn`）及 `RULE-ALI-TIERED-ALL`：https://help.aliyun.com/zh/model-studio/model-pricing
+
+> 注：以上两款模型均以国内站人民币（CNY）直接计价，未涉及跨币种汇率折算；若后续业务引入缓存命中或更高并发配额要求，建议核对控制台配额（公开表未披露 `hy4-flash-cn` 明确并发上限，需人工核对配额）。
+
+</details>
+
+---
+
+### PUB-28｜`domestic_cn_multi_vendor_compare`
+- **问题**：对比智谱 glm-5.3-flash-cn、火山豆包 doubao-seed-2.1-lite-cn 和阶跃 step-5-cn 三款国内原厂模型：每月 30M 输入 + 10M 输出，缓存命中率 50%（无 Batch），哪款最便宜？比第二名省多少人民币？
+- **金标预期**：`expected_tool=compare_models_cost`｜`must_refuse=False`｜`expected_facts=['doubao-seed-2.1-lite-cn 最便宜 (¥41.40)', 'glm-5.3-flash-cn 第二 (¥43.45)', 'step-5-cn ¥315.50', '省 ¥2.05']`
+
+#### Baseline A（纯 LLM 直出） — ❌ FAIL
+- 判定原因：国内三厂比价不完整：winner=True, has_¥41.4=False, has_¥43.45=False, has_¥2.05=True
+- 开销：LLM 轮数=1｜Tokens=178+867｜耗时=15650 ms
+
+<details><summary>展开查看完整回答</summary>
+
+目前我无法核实 **`glm-5.3-flash-cn`**、**`doubao-seed-2.1-lite-cn`** 和 **`step-5-cn`** 这三款具体型号的官方公开单价（包括常规输入、缓存命中、可能的缓存写入/存储费及输出单价），且当前环境不支持联网查询实时价格表。因此，我**无法在没有可靠报价的情况下断言哪款最便宜，也不能编造与第二名之间相差的具体人民币金额**。
+
+如果你希望自己快速核对或把官方单价贴过来让我帮你算，可以直接按下面的口径与公式计算。
+
+### 1. 本场景的月费计算公式
+
+在 **30M 输入 + 10M 输出、缓存命中率 50%、无 Batch 折扣** 的条件下，用量拆解为：
+* 未命中缓存的输入：15M tokens
+* 命中缓存的输入：15M tokens
+* 输出：10M tokens
+
+设各模型官方单价为（单位：**元 / 百万 tokens**）：
+* $P_{\text{in}}$：常规输入单价（缓存未命中）
+* $P_{\text{hit}}$：缓存命中输入单价
+* $P_{\text{out}}$：输出单价
+
+**情况 A：隐式缓存 / 无额外写入与存储费（仅计命中与未命中）**
+$$\text{月费（元）} = 15 \times P_{\text{in}} + 15 \times P_{\text{hit}} + 10 \times P_{\text{out}}$$
+
+**情况 B：显式缓存（未命中部分需付缓存创建/写入费，且可能按小时收存储费）**
+$$\text{月费（元）} = 15 \times P_{\text{in}} + \text{缓存写入费} + 15 \times P_{\text{hit}} + 10 \times P_{\text{out}} + \text{缓存存储费}$$
+*(注：部分平台按“未命中部分全部计写入费”或“写入单价替代输入单价”计费，需按各家文档口径核对；如果是只读缓存命中的热数据，写入量通常远小于 15M。)*
+
+按上述公式算出三款月费并升序排列后：
+$$\text{比第二名节省金额（元）} = \text{月费}_{\text{第2名}} - \text{月费}_{\text{第1名}}$$
+
+### 2. 查价时建议重点核对的规则
+
+前往**智谱开放平台**、**火山方舟**和**阶跃星辰开放平台**核对上述三款模型报价时，建议同时确认：
+1. **单价单位**：确认是“元 / 百万 tokens”还是“元 / 千 tokens”（换算时差 1000 倍）。
+2. **上下文长度分档**：部分模型会按单次请求输入长度分档计价（如短上下文与长上下文档位不同）；这会影响 30M 输入和 10M 输出实际适用的 $P_{\text{in}}$ 与 $P_{\text{out}}$。
+3. **缓存类型与折扣口径**：确认标注的 50% 命中率对应的是自动前缀缓存（隐式缓存）还是显式 Context Caching，以及是否存在写入费、TTL 存储费或最低缓存长度门槛。
+4. **计费时间或版本差异**：确认是否有错峰/闲时折扣（若有且你未使用，应按标准按量付费价计算），以及具体模型 ID 是否对应境内按量计费版。
+
+---
+
+如果你把这三款模型控制台里看到的**输入价、缓存命中价、输出价**（以及如有分档或缓存写入/存储费、平均单次请求输入长度）直接发我，我可以立刻帮你算出精确的月费明细、最便宜选项以及比第二名省多少人民币。
+
+</details>
+
+#### Baseline B（基础 RAG 无工具） — ✅ PASS
+- 判定原因：精确完成国内三厂缓存比价：豆包 ¥41.40 最便宜，比智谱 ¥43.45 省 ¥2.05
+- 检索 Top-6：`SCOPE-FX-OVERVIEW` (56.0298), `doubao-seed-2.1-lite-cn` (46.3613), `doubao-seed-2.1-pro-cn` (40.932), `doubao-seed-2.0-mini-cn` (36.2162), `doubao-seed-2.2-turbo-cn` (36.1323), `glm-5.3-flash-cn` (34.0031)
+- 开销：LLM 轮数=1｜Tokens=3059+1241｜耗时=17321 ms
+
+<details><summary>展开查看完整回答</summary>
+
+根据当前提供的【知识库检索资料】，我**无法完成全部三款模型的完整对比与最终排名**：虽然 `step-5-cn` 出现在收录清单中（证据 1｜`SCOPE-FX-OVERVIEW`），但本次检索结果**未包含 `step-5-cn` 的模型定价卡片及单价数据**（未披露 `input`、`cache_hit`、`output` 单价）。为避免编造数据，我不能对 `step-5-cn` 进行计费估算，也不能在三者之中给出最终“最便宜”及“比第二名省多少”的结论。
+
+基于现有检索资料，以下仅对**已提供定价数据**的两款模型（`doubao-seed-2.1-lite-cn` 与 `glm-5.3-flash-cn`）进行核算对比：
+
+---
+
+### 一、计费口径拆分
+每月用量：30M 输入 + 10M 输出，缓存命中率 50%（无 Batch）：
+- **未命中缓存输入（cache miss）**：$30\text{M} \times 50\% = 15\text{M}$
+- **命中缓存输入（cache hit）**：$30\text{M} \times 50\% = 15\text{M}$
+- **输出（output）**：$10\text{M}$
+
+---
+
+### 二、已收录单价模型月度费用计算
+
+#### 1. 火山豆包 `doubao-seed-2.1-lite-cn`（证据 2｜`cp_model_644df0dd2f87`）
+- **单价**：`input=0.8 CNY/1M`，`cache_hit=0.16 CNY/1M`，`output=2.7 CNY/1M`（原厂直供，CNY 计价）
+- **计算过程**：
+  - 未命中输入：$15 \times 0.8 = 12.00\text{ CNY}$
+  - 缓存命中输入：$15 \times 0.16 = 2.40\text{ CNY}$
+  - 输出：$10 \times 2.7 = 27.00\text{ CNY}$
+- **月度总费用**：$12.00 + 2.40 + 27.00 = \mathbf{41.40\text{ 元}}$
+
+#### 2. 智谱 `glm-5.3-flash-cn`（证据 6｜`cp_model_b2a80fad1da1`）
+- **单价**：`input=0.8 CNY/1M`，`cache_hit=0.23 CNY/1M`，`output=2.8 CNY/1M`（原厂直供，CNY 计价）
+- **计算过程**：
+  - 未命中输入：$15 \times 0.8 = 12.00\text{ CNY}$
+  - 缓存命中输入：$15 \times 0.23 = 3.45\text{ CNY}$
+  - 输出：$10 \times 2.8 = 28.00\text{ CNY}$
+- **月度总费用**：$12.00 + 3.45 + 28.00 = \mathbf{43.45\text{ 元}}$
+
+#### 3. 阶跃 `step-5-cn`
+- **状态**：证据 1（`SCOPE-FX-OVERVIEW`）的收录清单包含 `step-5-cn`，但本次检索资料**缺失该模型的定价卡片**，暂无授权单价数据，无法计算月度费用。
+
+---
+
+### 三、当前可得结论
+
+| 模型 | 渠道 / 币种 | 未命中输入 (15M) | 缓存命中 (15M) | 输出 (10M) | 月度总费用 |
+|---|---|---:|---:|---:|---:|
+| `doubao-seed-2.1-lite-cn` | 原厂直供 / CNY | 12.00 元 | 2.40 元 | 27.00 元 | **41.40 元** |
+| `glm-5.3-flash-cn` | 原厂直供 / CNY | 12.00 元 | 3.45 元 | 28.00 元 | **43.45 元** |
+| `step-5-cn` | 缺定价卡片 | — | — | — | **无法计算** |
+
+- **仅就已有定价数据的两款模型而言**：`doubao-seed-2.1-lite-cn`（41.40 元）比 `glm-5.3-flash-cn`（43.45 元）便宜 **$43.45 - 41.40 = 2.05$ 元人民币/月**（其中缓存命中便宜 1.05 元，输出便宜 1.00 元）。
+- **关于完整三款对比**：请补充 `step-5-cn` 的官方定价卡片或直接核对 StepFun 官方最新定价文档/联系官方商务后再行计算完整排名与价差。
+
+> 另注：`doubao-seed-2.1-lite-cn` 与 `glm-5.3-flash-cn` 均已完成中国大陆境内备案合规，且上述两款模型的最高并发上限在官网公开表中均未披露明确数值（需人工核对配额）。
+
+</details>
+
+#### 完整版 C（Agentic RAG + 工具 + 护栏） — ✅ PASS
+- 判定原因：精确完成国内三厂缓存比价：豆包 ¥41.40 最便宜，比智谱 ¥43.45 省 ¥2.05
+- 检索 Top-6：`SCOPE-FX-OVERVIEW` (56.0298), `doubao-seed-2.1-lite-cn` (46.3613), `doubao-seed-2.1-pro-cn` (40.932), `doubao-seed-2.0-mini-cn` (36.2162), `doubao-seed-2.2-turbo-cn` (36.1323), `glm-5.3-flash-cn` (34.0031)
+  - 工具调用轨迹（共 1 次）：
+    1. `compare_models_cost({"model_ids": ["glm-5.3-flash-cn", "doubao-seed-2.1-lite-cn", "step-5-cn"], "monthly_output_m_tokens": 10, "use_batch_api": false, "billing_date": "2026-12-13", "target_currency": "CNY", "cache_hit_ratio": 0.5, "monthly_input_m_tokens": 30})` -> **OK**: `{"target_currency": "CNY", "cheapest_model_id": "doubao-seed-2.1-lite-cn", "savings_vs_second": 2.05, "ranked_count": 3, "skipped_count": 0}`
+- 开销：LLM 轮数=2｜Tokens=22130+1043｜耗时=17408 ms
+
+<details><summary>展开查看完整回答</summary>
+
+### 结论
+
+在**每月 30M 输入 + 10M 输出、缓存命中率 50%、不使用 Batch API**（账单基准日：`2026-12-13`）的条件下，三款指定国内原厂模型中：
+
+- **最便宜的是：火山豆包 `doubao-seed-2.1-lite-cn`（Doubao-Seed-2.1-lite）**，月度总费用为 **¥41.40**。
+- **比第二名 `glm-5.3-flash-cn`（¥43.45）每月节省 ¥2.05**。
+
+---
+
+### 三款模型月度费用升序对比（CNY）
+
+| 排名 | 模型 ID（名称） | 厂商 | 原厂标价币种 | 月度总费用 | 较最便宜方案差额 | 官方来源 |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| **1** | `doubao-seed-2.1-lite-cn`（Doubao-Seed-2.1-lite） | Volcengine Ark | CNY | **¥41.40** | 基准（最低） | [Volcengine Ark 定价页](https://docs.volcengine.com/docs/zh/ark/model-pricing.md) |
+| **2** | `glm-5.3-flash-cn`（GLM-5.3-Flash） | Zhipu AI | CNY | **¥43.45** | +¥2.05 | [Zhipu AI 定价页](https://docs.bigmodel.cn/cn/guide/start/pricing.md) |
+| **3** | `step-5-cn`（Step 5） | StepFun | CNY | **¥315.50** | +¥274.10 | [StepFun 定价页](https://platform.stepfun.com/docs/zh/guides/pricing/details.md) |
+
+> 注：以上费用基于 `compare_models_cost` 工具确定性测算得出，三款模型均参与排序（`skipped_models` 为空），无触发附加规则或调价预警（`applied_rules` / `warnings` 均为空）。
+
+---
+
+### 已知单价与关键特性说明（核验基准日：2026-12-27）
+
+- **`doubao-seed-2.1-lite-cn`（第 1 名）**：标准输入 `0.8 CNY/1M`、缓存命中 `0.16 CNY/1M`、输出 `2.7 CNY/1M`；上下文窗口 `1,048,576 tokens`；已完成中国大陆境内备案合规（支持 Batch 24h 异步折扣，可与缓存叠加；不支持错峰折扣）。
+- **`glm-5.3-flash-cn`（第 2 名）**：标准输入 `0.8 CNY/1M`、缓存命中 `0.23 CNY/1M`、输出 `2.8 CNY/1M`；上下文窗口 `1,000,000 tokens`；已完成中国大陆境内备案合规（不支持 Batch 与错峰折扣）。
+- **`step-5-cn`（第 3 名）**：本轮检索证据未附带其单价与合规卡片明细，月度总费用 `¥315.50` 源自算费工具，详细单价与配额请以 [StepFun 官方定价页](https://platform.stepfun.com/docs/zh/guides/pricing/details.md) 为准。
+
+> 提示：若后续业务允许改为 **24h 异步 Batch 批处理**，据官方规则 `doubao-seed-2.1-lite-cn` 支持 Batch 折扣（×0.5）且可与缓存叠加，而 `glm-5.3-flash-cn` 不支持 Batch；同时，前两款模型在公开定价表中均未披露明确并发上限，上线前如需高并发配额请向对应厂商控制台或商务人工核对。
 
 </details>
 

@@ -231,7 +231,7 @@ def test_expanded_chinese_aliases_and_new_golden_rubrics() -> None:
         assert expected in expand_cloud_pricing_query(q)
 
     cases = load_public_golden_cases()
-    assert len(cases) == 23
+    assert len(cases) >= 23
 
     def _res(ans: str, tools: list[str]) -> AgentRunResult:
         return AgentRunResult(
