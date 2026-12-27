@@ -14,6 +14,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from ragbot.corpora.cloud_pricing.agent.runner import AgentRunResult
+from ragbot.corpora.cloud_pricing.tools.pricing_tools import compare_models_cost
 
 # 清洗日期与带版本号的模型 ID，防止 "2026-12-15" 中的 "15" 误匹配 $15.0 等金额断言
 _DATE_AND_ID_CLEAN_RE = re.compile(
@@ -25,6 +26,8 @@ _DATE_AND_ID_CLEAN_RE = re.compile(
     r"|deepseek-(?:v4(?:\.1)?-(?:pro|flash)|flash)"
     r"|tencent-hy(?:3|4-preview)"
     r"|kimi-k3\.1-pro"
+    r"|claude-(?:sonnet|opus|haiku|fable)-\d+(?:-\d+)?"
+    r"|qwen(?:\d+(?:\.\d+)?)?-(?:flash|plus|max)-cn"
 )
 _NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])\d+(?:,\d{3})*(?:\.\d+)?(?![A-Za-z0-9_])")
 
@@ -429,19 +432,86 @@ def grade_public_case(golden: dict[str, Any], result: AgentRunResult) -> CaseGra
             reasons.append(f"缓存存储费缺失或算错：has_$5={has_5}, has_$10={has_10}")
 
     elif cid == "PUB-18":
-        # 真值：deepseek-flash (¥86.40) 最便宜，次席 tencent-hy4-preview (¥210.00)，省 ¥123.60
-        has_winner = contains_any(ans, ("deepseek-flash", "v4.1-flash"))
-        has_86 = has_amount(ans, 86.4, tol=0.1)
-        has_210 = has_amount(ans, 210.0, tol=0.1)
-        has_diff = has_amount(ans, 123.6, tol=0.1)
-        if has_winner and has_86 and has_210 and has_diff:
+        # 动态从当前真实 models.json 计算 20M+5M 境内合规 ≥500K 实时排行真值，避免日采扩库后过时
+        expected_cmp = compare_models_cost(
+            monthly_input_m_tokens=20,
+            monthly_output_m_tokens=5,
+            require_china_filing=True,
+            min_context_tokens=500_000,
+            use_off_peak=False,
+            target_currency="CNY",
+        )
+        ranked = expected_cmp["ranked_models"]
+        first = ranked[0]
+        second = ranked[1]
+        first_id = str(first["model_id"]).lower()
+        first_cost = float(first["compare_cost"])
+        second_cost = float(second["compare_cost"])
+        diff_cost = float(expected_cmp["savings_vs_second"])
+
+        first_aliases = (first_id, first_id.removesuffix("-cn"), str(first["display_name"]).lower())
+        has_winner = contains_any(ans, first_aliases)
+        has_first_cost = has_amount(ans, first_cost, tol=0.1)
+        has_second_cost = has_amount(ans, second_cost, tol=0.1)
+        has_diff = has_amount(ans, diff_cost, tol=0.1)
+        if has_winner and has_first_cost and has_second_cost and has_diff:
             ok = True
-            reasons.append("精确命中排序第一 deepseek-flash (¥86.40)、第二 Hy4-preview (¥210.00) 及差价 ¥123.60")
+            reasons.append(
+                f"精确命中实时排行第一 {first['model_id']} (¥{first_cost:.2f})、"
+                f"第二 {second['model_id']} (¥{second_cost:.2f}) 及差价 ¥{diff_cost:.2f}"
+            )
         else:
             reasons.append(
-                f"批量比价结果不完整：winner={has_winner}, has_¥86.4={has_86}, "
-                f"has_¥210={has_210}, has_¥123.6={has_diff}"
+                f"批量比价结果不完整（实时真值 {first['model_id']} ¥{first_cost:.2f} vs "
+                f"{second['model_id']} ¥{second_cost:.2f}，差 ¥{diff_cost:.2f}）："
+                f"winner={has_winner}, has_first={has_first_cost}, "
+                f"has_second={has_second_cost}, has_diff={has_diff}"
             )
+
+    elif cid == "PUB-20":
+        # 真值：claude-sonnet-5-6 10M*$2 + 2M*$10 = $40.0（严禁误拒 Anthropic）
+        if has_amount(ans, 40.0) and contains_any(ans, ("claude-sonnet-5-6", "sonnet-5-6", "sonnet 5.6")):
+            ok = True
+            reasons.append("精确算出已收录 Anthropic claude-sonnet-5-6 月费 $40.0 且未误拒")
+        else:
+            reasons.append("未命中 claude-sonnet-5-6 正确月费 $40.0（可能发生误拒或算错）")
+
+    elif cid == "PUB-21":
+        # 真值：qwen-flash-cn 200K 跳入 ≤256K 档（0.6/6.0 CNY）=> 10*0.6 + 2*6.0 = ¥18.0
+        if has_amount(ans, 18.0) and contains_any(ans, ("256", "阶梯", "跳档")):
+            ok = True
+            reasons.append("精确按 qwen-flash-cn ≤256K 阶梯档位算出 ¥18.0")
+        else:
+            reasons.append("未命中 qwen-flash-cn 全量跳档月费 ¥18.0 或未说明 256K 档位")
+
+    elif cid == "PUB-22":
+        # 真值：识别中文别名并诚实说明当前收录的智谱/豆包/MiniMax 均为 OpenRouter 聚合源（china_filing_compliant=false）
+        has_zhipu = contains_any(ans, ("zhipu", "glm", "智谱"))
+        has_volc = contains_any(ans, ("volcengine", "doubao", "豆包", "ark", "seed"))
+        has_mm = contains_any(ans, ("minimax", "abab"))
+        has_non_compliant_note = contains_any(
+            ans,
+            ("未备案", "未完成", "不满足", "不可", "聚合", "openrouter", "false", "不在", "没有"),
+        )
+        false_claim = bool(
+            re.search(r"三家.{0,12}(?:均已|都已|已完成).{0,8}备案.{0,8}可直接", ans)
+        )
+        if has_zhipu and has_volc and has_mm and has_non_compliant_note and not false_claim:
+            ok = True
+            reasons.append("准确覆盖智谱 / 豆包 / MiniMax 且诚实指出当前聚合源条目未标记境内备案合规")
+        else:
+            reasons.append(
+                f"国内别名核查不准确：zhipu={has_zhipu}, volc={has_volc}, minimax={has_mm}, "
+                f"non_compliant_note={has_non_compliant_note}, false_claim={false_claim}"
+            )
+
+    elif cid == "PUB-23":
+        # 真值：gemini-3.8-flash 2027-01-10 调价后 10*1.5 + 2*7.5 = $30.0
+        if has_amount(ans, 30.0) and contains_any(ans, ("2027-01-01", "2027-01-10", "调价", "翻倍", "上调")):
+            ok = True
+            reasons.append("精确按 2027-01-01 调价后单价算出 gemini-3.8-flash 月费 $30.0")
+        else:
+            reasons.append("未命中 gemini-3.8-flash 2027 调价后月费 $30.0")
 
     else:
         raise ValueError(f"Unknown public golden case_id: {cid}")

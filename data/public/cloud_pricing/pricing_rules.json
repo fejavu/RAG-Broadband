@@ -60,7 +60,7 @@
     },
     {
       "rule_id": "RULE-KIMI-CACHE-WRITE",
-      "provider": "Kimi",
+      "provider": "Moonshot Kimi",
       "category": "discount",
       "summary": "Kimi Cache Write 不是五折：5 分钟写入 = 1.0× 输入价，1 小时写入 = 2.0×",
       "detail": "不要把 5 分钟 TTL（5m）当成五折，也不要套用 Anthropic 的 1.25× 缓存写入倍率。K3 系列 Cache Write 按 TTL 分档，相对普通输入价：默认 5 分钟为 1.0×（kimi-k3.1-pro 为 $2 / 1M tokens），1 小时为 2.0×（$4 / 1M tokens）。写入只在前缀首次写入时收取；缓存命中只按 Cached Input 计费（kimi-k3.1-pro 为 $0.20 / 1M，即输入价的 1/10），不再加收写入费。重复请求前缀默认自动缓存，也可通过顶层 cache_control.ttl 显式指定 \"5m\" 或 \"1h\"。",

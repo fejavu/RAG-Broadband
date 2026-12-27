@@ -168,7 +168,7 @@ def test_agent_loop_runs_compare_models_cost_multi_turn() -> None:
 
 def test_rubric_grades_pub16_to_pub19_and_pub06_compare_tool() -> None:
     cases = load_public_golden_cases()
-    assert len(cases) == 19
+    assert len(cases) >= 19
 
     # PUB-06 允许走新工具 compare_models_cost
     g06 = grade_public_case(
@@ -201,11 +201,11 @@ def test_rubric_grades_pub16_to_pub19_and_pub06_compare_tool() -> None:
         _dummy_result("两个日期都是 $5.00。", ["estimate_monthly_api_cost"]),
     ).passed is False
 
-    # PUB-18: deepseek-flash ¥86.40 vs Hy4-preview ¥210.00, save ¥123.60
+    # PUB-18: 与真实 86 模型库实时对齐（qwen3.7-flash-cn ¥8.00 vs qwen-flash-cn ¥10.50, save ¥2.50）
     assert grade_public_case(
         cases["PUB-18"],
         _dummy_result(
-            "排名第一是 deepseek-flash（¥86.40），第二名 tencent-hy4-preview（¥210.00），便宜 ¥123.60。",
+            "排名第一是 qwen3.7-flash-cn（¥8.00），第二名 qwen-flash-cn（¥10.50），便宜 ¥2.50。",
             ["compare_models_cost"],
         ),
     ).passed is True

@@ -35,6 +35,8 @@ def _format_model_chunk(model: dict[str, Any], fx_ref: dict[str, Any], verified_
 
     conc = model.get("max_concurrency")
     conc_str = f"{conc} 并发" if conc is not None else "官网公开表未披露明确并发上限（需人工核对配额）"
+    channel_type = str(model.get("channel_type") or "first_party")
+    channel_str = "原厂直供（first_party）" if channel_type == "first_party" else f"聚合平台（{channel_type}）"
     filing_str = (
         "已完成中国大陆境内备案合规（可用于国内面向公众上线业务）"
         if model.get("china_filing_compliant")
@@ -45,6 +47,7 @@ def _format_model_chunk(model: dict[str, Any], fx_ref: dict[str, Any], verified_
         f"模型定价卡片｜{model['display_name']} ({mid})",
         f"厂商（Provider）：{model['provider']}",
         f"模型ID（model_id）：{mid}",
+        f"渠道类型（channel_type）：{channel_str}",
         f"计价币种：{model['currency']}（跨币种参考汇率：1 USD = {fx_ref.get('USD_to_CNY', 7.2)} CNY）",
         f"上下文窗口（context_window_tokens）：{model['context_window_tokens']:,} tokens",
         f"最高并发上限（max_concurrency）：{conc_str}",
@@ -76,6 +79,16 @@ def _format_model_chunk(model: dict[str, Any], fx_ref: dict[str, Any], verified_
         pct = int(model["data_residency_surcharge_rate"] * 100)
         lines.append(f"数据驻留附加费（Data Residency）：启用指定区域驻留整体加收 +{pct}%")
 
+    tiers = model.get("context_tiers") or []
+    if tiers:
+        tier_parts = []
+        for t in sorted(tiers, key=lambda x: x["max_input_tokens"]):
+            tp = t.get("pricing_per_1m_tokens") or {}
+            tier_parts.append(
+                f"≤{t['max_input_tokens']:,} tokens: input={tp.get('input')}/output={tp.get('output')} {model['currency']}/1M"
+            )
+        lines.append(f"阶梯计价档位（context_tiers，全量跳档）：{'；'.join(tier_parts)}")
+
     scheduled = model.get("scheduled_price_change")
     if scheduled:
         s_prices = ", ".join(
@@ -96,6 +109,7 @@ def _format_model_chunk(model: dict[str, Any], fx_ref: dict[str, Any], verified_
             "corpus": "cloud_pricing",
             "model_id": mid,
             "provider": model["provider"],
+            "channel_type": channel_type,
             "currency": model["currency"],
             "china_filing_compliant": model.get("china_filing_compliant", False),
             "source_url": model["source_url"],
@@ -143,7 +157,7 @@ def build_cloud_pricing_chunks(models_path: Path, rules_path: Path) -> list[Chun
     for rule in rules_payload["rules"]:
         chunks.append(_format_rule_chunk(rule, rules_payload.get("verified_at", verified_at)))
 
-    # 补充 1 条全局收录范围与汇率基准卡片，帮助 RAG 明确知识边界（未收录厂商如 Anthropic Claude 应拒答）
+    # 补充 1 条全局收录范围与汇率基准卡片，帮助 RAG 明确知识边界（未发布型号/私有化报价应拒答）
     providers = sorted({m["provider"] for m in models_payload["models"]})
     model_ids = [m["model_id"] for m in models_payload["models"]]
     overview_text = (

@@ -8,9 +8,14 @@ Design principle:
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+
+def _default_billing_date() -> str:
+    """动态返回当前 UTC 日期（YYYY-MM-DD），确保线上跨年调价自动生效。"""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 # 默认指向物理隔离的公开语料目录 data/public/cloud_pricing/models.json
 REPO_ROOT = Path(__file__).resolve().parents[5]
@@ -72,7 +77,7 @@ def estimate_monthly_api_cost(
     use_off_peak: bool = False,
     use_batch_api: bool = False,
     use_data_residency: bool = False,
-    billing_date: str = "2026-12-15",
+    billing_date: Optional[str] = None,
     target_currency: Optional[str] = None,
     models_path: Optional[Path] = None,
     cache_write_m_tokens: float = 0.0,
@@ -97,6 +102,7 @@ def estimate_monthly_api_cost(
         cache_storage_m_tokens_hours: Cached token storage in (million tokens * hours).
         avg_input_tokens_per_request: Typical single-request input length for tiered jump.
     """
+    effective_billing_date = (billing_date or "").strip() or _default_billing_date()
     ttl = _validate_pricing_inputs(
         monthly_input_m_tokens=monthly_input_m_tokens,
         monthly_output_m_tokens=monthly_output_m_tokens,
@@ -105,7 +111,7 @@ def estimate_monthly_api_cost(
         cache_write_ttl=cache_write_ttl,
         cache_storage_m_tokens_hours=cache_storage_m_tokens_hours,
         avg_input_tokens_per_request=avg_input_tokens_per_request,
-        billing_date=billing_date,
+        billing_date=effective_billing_date,
     )
 
     registry = load_models_registry(models_path)
@@ -114,7 +120,7 @@ def estimate_monthly_api_cost(
     applied_rules: List[str] = []
 
     # 1. 按账单日期解析生效单价、缓存存储单价与阶梯档位（如 Gemini 3.8 Flash 2027-01-01 调价）
-    bill_dt = date.fromisoformat(billing_date)
+    bill_dt = date.fromisoformat(effective_billing_date)
     prices = dict(model["pricing_per_1m_tokens"])
     storage_unit_price = float(model.get("cache_storage_per_1m_per_hour", 0.0))
     active_tiers = model.get("context_tiers")
@@ -248,7 +254,7 @@ def estimate_monthly_api_cost(
         "model_id": model["model_id"],
         "provider": model["provider"],
         "display_name": model["display_name"],
-        "billing_date": billing_date,
+        "billing_date": effective_billing_date,
         "currency": native_currency,
         "breakdown": {
             "uncached_input_m_tokens": round(uncached_in_m, 4),
@@ -303,7 +309,7 @@ def compare_models_cost(
     use_off_peak: bool = False,
     use_batch_api: bool = False,
     use_data_residency: bool = False,
-    billing_date: str = "2026-12-15",
+    billing_date: Optional[str] = None,
     target_currency: str = "CNY",
     models_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
@@ -317,6 +323,7 @@ def compare_models_cost(
     if tgt_currency not in {"CNY", "USD"}:
         raise ValueError(f"Unsupported target_currency: {target_currency}")
 
+    effective_billing_date = (billing_date or "").strip() or _default_billing_date()
     ttl = _validate_pricing_inputs(
         monthly_input_m_tokens=monthly_input_m_tokens,
         monthly_output_m_tokens=monthly_output_m_tokens,
@@ -325,7 +332,7 @@ def compare_models_cost(
         cache_write_ttl=cache_write_ttl,
         cache_storage_m_tokens_hours=cache_storage_m_tokens_hours,
         avg_input_tokens_per_request=avg_input_tokens_per_request,
-        billing_date=billing_date,
+        billing_date=effective_billing_date,
     )
 
     skipped_models: List[Dict[str, str]] = []
@@ -365,7 +372,7 @@ def compare_models_cost(
                 use_off_peak=use_off_peak,
                 use_batch_api=use_batch_api,
                 use_data_residency=use_data_residency,
-                billing_date=billing_date,
+                billing_date=effective_billing_date,
                 target_currency=tgt_currency,
                 models_path=models_path,
                 cache_write_m_tokens=cache_write_m_tokens,
@@ -409,7 +416,7 @@ def compare_models_cost(
     return {
         "status": "ok",
         "target_currency": tgt_currency,
-        "billing_date": billing_date,
+        "billing_date": effective_billing_date,
         "cheapest_model_id": cheapest_model_id,
         "savings_vs_second": savings_vs_second,
         "ranked_count": len(ranked_models),

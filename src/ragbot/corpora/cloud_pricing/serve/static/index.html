@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FrontierBrief Pricing · 大模型 API 精准算费与合规选型</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -1457,10 +1454,15 @@
       document.getElementById("starterSection").style.display = "none";
 
       const steps = ["正在检索官方定价与规则..."];
+      let streamingText = "";
       const paintProgress = () => {
+        const streamPreview = streamingText
+          ? `<div class="prose" style="margin-top:12px;">${renderMarkdown(streamingText)}</div>`
+          : "";
         section.innerHTML = `
           <h2 class="asked-question">${escapeHtml(q)}</h2>
           <div class="stream-box">${steps.map((s) => `<div class="stream-line">${escapeHtml(s)}</div>`).join("")}</div>
+          ${streamPreview}
         `;
       };
       paintProgress();
@@ -1518,11 +1520,18 @@
               steps.push(`已匹配 ${(payload.chunks || []).length} 条相关定价与规则依据`);
               paintProgress();
             } else if (evType === "tool_start") {
+              // 清理中间工具轮 LLM 前言文本，避免残留在终轮流式正文顶部
+              streamingText = "";
               steps.push(`正在调用确定性工具：${payload.tool_name}`);
               paintProgress();
             } else if (evType === "tool_result") {
               steps.push(payload.ok ? `工具 ${payload.tool_name} 返回精确结果` : `工具 ${payload.tool_name} 已拦截规则冲突`);
               paintProgress();
+            } else if (evType === "answer_delta") {
+              if (payload.delta) {
+                streamingText += payload.delta;
+                paintProgress();
+              }
             } else if (evType === "done") {
               LAST_LIVE_RESULT = payload;
               doneReceived = true;

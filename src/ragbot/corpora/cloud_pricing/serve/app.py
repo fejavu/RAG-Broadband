@@ -37,9 +37,11 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Str
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel, Field, field_validator  # noqa: E402
 
+from ragbot.core.bm25 import BM25Index  # noqa: E402
 from ragbot.core.config import get_settings  # noqa: E402
 from ragbot.corpora.cloud_pricing.agent.cli import load_public_golden_cases  # noqa: E402
 from ragbot.corpora.cloud_pricing.agent.runner import AgentMode, CloudPricingAgent  # noqa: E402
+from ragbot.corpora.cloud_pricing.retrieve import CloudPricingRetriever  # noqa: E402
 from ragbot.corpora.cloud_pricing.tools.pricing_tools import load_models_registry  # noqa: E402
 from ragbot.corpora.router import get_retriever  # noqa: E402
 from ragbot.obs.trace_store import TraceStore  # noqa: E402
@@ -208,14 +210,61 @@ def create_app(
         max_requests=effective_limit,
         window_seconds=rate_window_seconds,
     )
+    feedback_limiter = SlidingWindowRateLimiter(
+        max_requests=30,
+        window_seconds=60.0,
+    )
     trace_store = TraceStore(effective_db_path)
 
-    # 预加载公开语料元数据、19 道黄金题与只读检索器
+    # 预加载公开语料元数据、黄金题与只读检索器，并支持按文件 mtime/size 热重载
     assert paths.models_path is not None and paths.rules_path is not None
-    registry = load_models_registry(paths.models_path)
-    rules_payload = json.loads(paths.rules_path.read_text(encoding="utf-8"))
     golden_map = load_public_golden_cases(paths.eval_path)
     ablation_json_path = paths.reports_dir / "cloud_pricing_ablation.json"
+
+    class _CorpusState:
+        """线程安全的公开语料状态快照：采集器更新 models.json/BM25 后免重启自动热重载。"""
+
+        def __init__(self) -> None:
+            self._lock = threading.Lock()
+            self._sig: tuple[tuple[int, int] | None, ...] = ()
+            self.registry: dict[str, Any] = load_models_registry(paths.models_path)
+            self.rules_payload: dict[str, Any] = json.loads(paths.rules_path.read_text(encoding="utf-8"))
+            self.reload_count = 0
+            self._sig = self._snapshot_sig()
+
+        def _file_sig(self, p: Path | None) -> tuple[int, int] | None:
+            if p is None or not p.exists():
+                return None
+            st = p.stat()
+            return (st.st_mtime_ns, st.st_size)
+
+        def _snapshot_sig(self) -> tuple[tuple[int, int] | None, ...]:
+            return (
+                self._file_sig(paths.models_path),
+                self._file_sig(paths.rules_path),
+                self._file_sig(paths.index_path),
+            )
+
+        def reload_if_needed(self, target_agent: Any = None, reload_retriever: bool = False) -> bool:
+            current = self._snapshot_sig()
+            if current == self._sig:
+                return False
+            with self._lock:
+                current = self._snapshot_sig()
+                if current == self._sig:
+                    return False
+                new_registry = load_models_registry(paths.models_path)
+                new_rules = json.loads(paths.rules_path.read_text(encoding="utf-8"))
+                if reload_retriever and target_agent is not None and paths.index_path.exists():
+                    new_index = BM25Index.load(paths.index_path)
+                    target_agent._retriever = CloudPricingRetriever(new_index)
+                self.registry = new_registry
+                self.rules_payload = new_rules
+                self._sig = current
+                self.reload_count += 1
+                return True
+
+    corpus_state = _CorpusState()
 
     if agent is None:
         retriever = get_retriever("cloud_pricing", settings=settings)
@@ -306,12 +355,13 @@ def create_app(
 
     @app.get("/api/health")
     async def health() -> dict[str, Any]:
+        corpus_state.reload_if_needed(target_agent=runtime_agent, reload_retriever=(agent is None))
         today_spend, today_requests = trace_store.get_daily_spend_cny()
         return {
             "status": "ok",
             "corpus": "cloud_pricing",
-            "models_count": len(registry["models"]),
-            "rules_count": len(rules_payload["rules"]),
+            "models_count": len(corpus_state.registry["models"]),
+            "rules_count": len(corpus_state.rules_payload["rules"]),
             "golden_cases_count": len(golden_map),
             "rate_limit_per_min": effective_limit,
             "trust_proxy": effective_trust_proxy,
@@ -322,11 +372,15 @@ def create_app(
             "daily_budget_cny": effective_budget,
             "today_spend_cny": today_spend,
             "today_requests": today_requests,
+            "reload_count": corpus_state.reload_count,
         }
 
     @app.get("/api/meta")
     async def get_meta() -> dict[str, Any]:
-        """返回前端初始化所需的 12 款模型清单、8 条规则、19 道黄金预设题及三组评测汇总表。"""
+        """返回前端初始化所需的全部模型清单、规则、黄金预设题及三组评测汇总表。"""
+        corpus_state.reload_if_needed(target_agent=runtime_agent, reload_retriever=(agent is None))
+        registry = corpus_state.registry
+        rules_payload = corpus_state.rules_payload
         ablation = _load_ablation_cache()
         per_case_status: dict[str, dict[str, bool]] = {}
         if ablation:
@@ -364,6 +418,8 @@ def create_app(
                     "supports_batch": m.get("supports_batch", False),
                     "supports_off_peak_discount": m.get("supports_off_peak_discount", False),
                     "pricing_per_1m_tokens": m["pricing_per_1m_tokens"],
+                    "channel_type": m.get("channel_type") or "first_party",
+                    "has_context_tiers": bool(m.get("context_tiers")),
                     "source_url": m.get("source_url", ""),
                 }
                 for m in registry["models"]
@@ -401,6 +457,7 @@ def create_app(
         client_ip, blocked = _check_ask_guards(payload, request)
         if blocked is not None:
             return blocked
+        corpus_state.reload_if_needed(target_agent=runtime_agent, reload_retriever=(agent is None))
 
         try:
             if _has_running_loop():
@@ -443,6 +500,7 @@ def create_app(
         client_ip, blocked = _check_ask_guards(payload, request)
         if blocked is not None:
             return blocked
+        corpus_state.reload_if_needed(target_agent=runtime_agent, reload_retriever=(agent is None))
 
         if not _has_running_loop():
             # 零套接字纯协程测试模式：同步收集事件后按标准 SSE 帧格式吐出
@@ -519,9 +577,17 @@ def create_app(
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
 
-    @app.post("/api/feedback")
-    async def submit_feedback(payload: FeedbackRequest) -> dict[str, Any]:
-        """接收前端 👍/👎 反馈并回填到 SQLite TraceStore，形成线上数据飞轮。"""
+    @app.post("/api/feedback", response_model=None)
+    async def submit_feedback(payload: FeedbackRequest, request: Request) -> dict[str, Any] | JSONResponse:
+        """接收前端 👍/👎 反馈并回填到 SQLite TraceStore，形成线上数据飞轮（带单 IP 限流）。"""
+        client_ip = _extract_client_ip(request, trust_proxy=effective_trust_proxy)
+        allowed, retry_after = feedback_limiter.check_and_record(client_ip)
+        if not allowed:
+            return JSONResponse(
+                status_code=429,
+                headers={"Retry-After": str(retry_after)},
+                content={"detail": f"反馈提交过于频繁，请在 {retry_after} 秒后重试。"},
+            )
         updated = trace_store.update_feedback(payload.trace_id, payload.vote, payload.note)
         if not updated:
             raise HTTPException(status_code=404, detail=f"未找到 trace_id：{payload.trace_id}")

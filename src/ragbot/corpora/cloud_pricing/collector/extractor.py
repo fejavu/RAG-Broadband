@@ -94,6 +94,47 @@ _CURATED_RULE_FIELDS = (
 )
 
 
+_PROVIDER_ALIASES: dict[str, str] = {
+    "Kimi": "Moonshot Kimi",
+    "kimi": "Moonshot Kimi",
+}
+
+
+def _normalize_provider(provider: str) -> str:
+    cleaned = provider.strip()
+    return _PROVIDER_ALIASES.get(cleaned, cleaned)
+
+
+_FLAGSHIP_TIER_TOKENS = ("opus", "fable", "pro", "max", "ultra", "sonnet", "plus", "flash", "mini", "haiku", "lite")
+_PENALIZED_MARKERS = ("preview", "exp", "experimental", "alpha", "beta", "thinking", "coder", "instruct")
+_VERSION_RE = re.compile(r"(?<!\d)(\d+)(?:[.\-](\d+))?")
+
+
+def _openrouter_rank_key(model: dict[str, Any]) -> tuple[int, tuple[int, int], int, int, str]:
+    """按稳定性、版本号、旗舰档位与上下文窗口排序，避免按字母倒序误裁最新旗舰。"""
+    mid = str(model.get("model_id") or "").lower()
+    is_clean = 0 if any(tok in mid for tok in _PENALIZED_MARKERS) else 1
+
+    best_ver = (0, 0)
+    for m in _VERSION_RE.finditer(mid):
+        major = int(m.group(1))
+        if major > 50:
+            # 过滤 2025/2026 日期或 32k/70b 等参数数字，仅保留模型代数
+            continue
+        minor = int(m.group(2)) if m.group(2) is not None else 0
+        if (major, minor) > best_ver:
+            best_ver = (major, minor)
+
+    tier_score = 0
+    for idx, tok in enumerate(_FLAGSHIP_TIER_TOKENS):
+        if tok in mid:
+            tier_score = len(_FLAGSHIP_TIER_TOKENS) - idx
+            break
+
+    ctx = int(model.get("context_window_tokens") or 0)
+    return (is_clean, best_ver, tier_score, ctx, mid)
+
+
 def _today_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -215,7 +256,7 @@ def extract_from_openrouter_snapshot(
     for provider in sorted(by_provider.keys()):
         candidates = sorted(
             by_provider[provider],
-            key=lambda m: m["model_id"],
+            key=_openrouter_rank_key,
             reverse=True,
         )
         selected.extend(candidates[:max_per_provider])
@@ -354,7 +395,7 @@ def _sanitize_extracted_model(
 
     entry: dict[str, Any] = {
         "model_id": mid,
-        "provider": source.provider,
+        "provider": _normalize_provider(source.provider),
         "display_name": str(raw.get("display_name") or mid).strip(),
         "currency": currency,
         "context_window_tokens": ctx,
@@ -463,7 +504,9 @@ def merge_models_registry(
 
     for m in existing_list:
         mid = str(m["model_id"]).lower()
-        merged_by_id[mid] = dict(m)
+        normalized = dict(m)
+        normalized["provider"] = _normalize_provider(str(normalized.get("provider") or ""))
+        merged_by_id[mid] = normalized
         dedup_to_existing[_canonical_dedup_key(mid)] = mid
         original_order.append(mid)
 
@@ -492,7 +535,9 @@ def merge_models_registry(
                     updated[field_name] = base[field_name]
             merged_by_id[existing_key] = updated
         else:
-            new_keys[dkey] = dict(cand)
+            item_copy = dict(cand)
+            item_copy["provider"] = _normalize_provider(str(item_copy.get("provider") or ""))
+            new_keys[dkey] = item_copy
 
     final_models = [merged_by_id[k] for k in original_order]
     final_models.extend(

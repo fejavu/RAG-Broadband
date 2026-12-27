@@ -14,6 +14,8 @@
       "context_window_tokens": 1000000,
       "max_concurrency": 2500,
       "china_filing_compliant": true,
+      "region_edition": "cn_mainland",
+      "channel_type": "first_party",
       "supports_batch": false,
       "supports_kv_cache": true,
       "supports_off_peak_discount": true,
@@ -33,6 +35,8 @@
       "context_window_tokens": 1000000,
       "max_concurrency": 500,
       "china_filing_compliant": true,
+      "region_edition": "cn_mainland",
+      "channel_type": "first_party",
       "supports_batch": false,
       "supports_kv_cache": true,
       "supports_off_peak_discount": true,
@@ -52,6 +56,8 @@
       "context_window_tokens": 256000,
       "max_concurrency": null,
       "china_filing_compliant": true,
+      "region_edition": "cn_mainland",
+      "channel_type": "first_party",
       "supports_batch": false,
       "supports_kv_cache": true,
       "supports_off_peak_discount": false,
@@ -71,6 +77,8 @@
       "context_window_tokens": 1000000,
       "max_concurrency": null,
       "china_filing_compliant": true,
+      "region_edition": "cn_mainland",
+      "channel_type": "first_party",
       "supports_batch": false,
       "supports_kv_cache": true,
       "supports_off_peak_discount": false,
@@ -90,6 +98,8 @@
       "context_window_tokens": 1000000,
       "max_concurrency": null,
       "china_filing_compliant": true,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.5,
       "batch_stackable_with_cache": false,
@@ -112,6 +122,8 @@
       "context_window_tokens": 1000000,
       "max_concurrency": null,
       "china_filing_compliant": true,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.5,
       "batch_stackable_with_cache": false,
@@ -134,6 +146,8 @@
       "context_window_tokens": 1000000,
       "max_concurrency": null,
       "china_filing_compliant": false,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.5,
       "batch_stackable_with_cache": true,
@@ -155,6 +169,8 @@
       "context_window_tokens": 1000000,
       "max_concurrency": null,
       "china_filing_compliant": false,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.5,
       "batch_stackable_with_cache": true,
@@ -186,6 +202,8 @@
       "context_window_tokens": 272000,
       "max_concurrency": null,
       "china_filing_compliant": false,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.5,
       "batch_stackable_with_cache": true,
@@ -208,6 +226,8 @@
       "context_window_tokens": 272000,
       "max_concurrency": null,
       "china_filing_compliant": false,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.5,
       "batch_stackable_with_cache": true,
@@ -230,6 +250,8 @@
       "context_window_tokens": 272000,
       "max_concurrency": null,
       "china_filing_compliant": false,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.5,
       "batch_stackable_with_cache": true,
@@ -246,12 +268,14 @@
     },
     {
       "model_id": "kimi-k3.1-pro",
-      "provider": "Kimi",
+      "provider": "Moonshot Kimi",
       "display_name": "Kimi K3.1 Pro",
       "currency": "USD",
       "context_window_tokens": 1048576,
       "max_concurrency": null,
       "china_filing_compliant": false,
+      "region_edition": "global_intl",
+      "channel_type": "first_party",
       "supports_batch": true,
       "batch_discount_rate": 0.6,
       "batch_stackable_with_cache": false,
@@ -289,6 +313,32 @@
         "cache_hit": 0.15,
         "output": 1.5
       },
+      "context_tiers": [
+        {
+          "max_input_tokens": 128000,
+          "pricing_per_1m_tokens": {
+            "input": 0.15,
+            "cache_hit": 0.15,
+            "output": 1.5
+          }
+        },
+        {
+          "max_input_tokens": 256000,
+          "pricing_per_1m_tokens": {
+            "input": 0.6,
+            "cache_hit": 0.6,
+            "output": 6.0
+          }
+        },
+        {
+          "max_input_tokens": 1000000,
+          "pricing_per_1m_tokens": {
+            "input": 1.2,
+            "cache_hit": 1.2,
+            "output": 12.0
+          }
+        }
+      ],
       "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "verified_at": "2026-12-24"
     },
@@ -381,6 +431,24 @@
         "cache_hit": 2.0,
         "output": 12.0
       },
+      "context_tiers": [
+        {
+          "max_input_tokens": 256000,
+          "pricing_per_1m_tokens": {
+            "input": 2.0,
+            "cache_hit": 2.0,
+            "output": 12.0
+          }
+        },
+        {
+          "max_input_tokens": 1000000,
+          "pricing_per_1m_tokens": {
+            "input": 8.0,
+            "cache_hit": 8.0,
+            "output": 48.0
+          }
+        }
+      ],
       "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "verified_at": "2026-12-24"
     },
@@ -404,6 +472,32 @@
         "cache_hit": 0.2,
         "output": 0.8
       },
+      "context_tiers": [
+        {
+          "max_input_tokens": 32000,
+          "pricing_per_1m_tokens": {
+            "input": 0.2,
+            "cache_hit": 0.2,
+            "output": 0.8
+          }
+        },
+        {
+          "max_input_tokens": 256000,
+          "pricing_per_1m_tokens": {
+            "input": 0.6,
+            "cache_hit": 0.6,
+            "output": 2.4
+          }
+        },
+        {
+          "max_input_tokens": 1000000,
+          "pricing_per_1m_tokens": {
+            "input": 1.2,
+            "cache_hit": 1.2,
+            "output": 4.8
+          }
+        }
+      ],
       "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "verified_at": "2026-12-24"
     },
@@ -427,6 +521,24 @@
         "cache_hit": 2.0,
         "output": 8.0
       },
+      "context_tiers": [
+        {
+          "max_input_tokens": 256000,
+          "pricing_per_1m_tokens": {
+            "input": 2.0,
+            "cache_hit": 2.0,
+            "output": 8.0
+          }
+        },
+        {
+          "max_input_tokens": 1000000,
+          "pricing_per_1m_tokens": {
+            "input": 6.0,
+            "cache_hit": 6.0,
+            "output": 24.0
+          }
+        }
+      ],
       "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "verified_at": "2026-12-24"
     },

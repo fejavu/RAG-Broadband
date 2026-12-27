@@ -69,7 +69,7 @@ def test_kimi_k3_1_pro_in_estimate_and_eligibility_tools() -> None:
         monthly_output_m_tokens=2,
         cache_hit_ratio=0.5,
     )
-    assert cost_std["provider"] == "Kimi"
+    assert cost_std["provider"] == "Moonshot Kimi"
     assert cost_std["currency"] == "USD"
     assert cost_std["total_monthly_cost"] == pytest.approx(31.0, abs=1e-2)
 

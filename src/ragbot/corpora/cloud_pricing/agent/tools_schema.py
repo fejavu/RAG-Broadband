@@ -2,7 +2,7 @@
 
 面试核心设计点（Design Trade-offs）：
 1. 按语料隔离工具集（get_tools_for_corpus）：防止公开版算费工具混入私有语料，或跨语料越权调用。
-2. 动态枚举防替代幻觉（model_id enum）：从 models.json 动态读取当前收录的 12 个合法 model_id 写入 JSON Schema，
+2. 动态枚举防替代幻觉（model_id enum）：从 models.json 动态读取当前收录的全部合法 model_id 写入 JSON Schema，
    从协议层锁死合法入参空间，配合 System Prompt 杜绝模型瞎编 ID 或拿近似模型顶替未收录厂商。
 3. 结构化错误回填（Structured Error Observation）：当工具因业务规则冲突（如百炼 Batch+缓存叠加）抛出 ValueError 时，
    路由器捕获异常并序列化为结构化 JSON 回传给 LLM（role="tool"），让模型如实解释冲突原因，而非进程崩溃或自行心算。
@@ -24,7 +24,7 @@ from ragbot.corpora.cloud_pricing.tools.pricing_tools import (
 
 
 def get_registered_model_ids(models_path: Path | None = None) -> list[str]:
-    """动态读取当前公开语料收录的全部合法 model_id 列表（当前共 12 款）。"""
+    """动态读取当前公开语料收录的全部合法 model_id 列表。"""
     paths = get_settings().get_corpus_paths("cloud_pricing")
     registry = load_models_registry(models_path or paths.models_path)
     return [m["model_id"] for m in registry["models"]]
@@ -42,7 +42,7 @@ def _build_cloud_pricing_tools_schema(models_path: Path | None = None) -> list[d
                     "确定性计算指定大模型的月度 API 账单费用，自动校验错峰折扣、Batch 异步折扣、"
                     "Batch 与缓存互斥冲突、数据驻留加价、跨年定时调价（billing_date）、"
                     "显式缓存写入费（5m/1h）、缓存小时存储费、阶梯全量跳档及跨币种汇率折算。"
-                    "注意：仅限调用 enum 中已收录的模型；未收录/未发布厂商（如 Anthropic Claude、GPT-7）严禁调用其他模型替代！"
+                    "注意：仅限调用 enum 中已收录的模型；未收录/未发布型号或私有化报价（如 GPT-7 Ultra、Claude 4.5 Sonnet 私有化部署报价）严禁调用其他模型替代！"
                 ),
                 "parameters": {
                     "type": "object",
@@ -103,11 +103,10 @@ def _build_cloud_pricing_tools_schema(models_path: Path | None = None) -> list[d
                         "billing_date": {
                             "type": "string",
                             "description": (
-                                "账单结算日期，必须为 YYYY-MM-DD 格式（默认 '2026-12-15'）。"
+                                "账单结算日期，必须为 YYYY-MM-DD 格式；省略时默认取系统当前 UTC 日期。"
                                 "涉及跨年或特定月份调价对比时（如 2026 年 12 月 vs 2027 年 1 月），"
                                 "必须分别传入对应月份日期（如 '2026-12-15' 与 '2027-01-15'）各调用一次工具。"
                             ),
-                            "default": "2026-12-15",
                         },
                         "target_currency": {
                             "type": "string",
@@ -249,8 +248,7 @@ def _build_cloud_pricing_tools_schema(models_path: Path | None = None) -> list[d
                         },
                         "billing_date": {
                             "type": "string",
-                            "description": "账单结算日期（YYYY-MM-DD 格式，默认 '2026-12-15'）。",
-                            "default": "2026-12-15",
+                            "description": "账单结算日期（YYYY-MM-DD 格式；省略时默认取系统当前 UTC 日期）。",
                         },
                         "target_currency": {
                             "type": "string",

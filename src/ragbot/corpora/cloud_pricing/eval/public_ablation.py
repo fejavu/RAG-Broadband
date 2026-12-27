@@ -28,6 +28,7 @@ for _extra in (_REPO_ROOT / "src", _REPO_ROOT / ".pylibs"):
 
 from ragbot.core.config import get_settings  # noqa: E402
 from ragbot.corpora.cloud_pricing.agent.cli import load_public_golden_cases  # noqa: E402
+from ragbot.corpora.cloud_pricing.agent.prompts import DEFAULT_CURRENT_DATE  # noqa: E402
 from ragbot.corpora.cloud_pricing.agent.runner import AgentMode, AgentRunResult, CloudPricingAgent  # noqa: E402
 from ragbot.corpora.cloud_pricing.eval.public_rubric import CaseGrade, grade_public_case  # noqa: E402
 from ragbot.corpora.router import get_retriever  # noqa: E402
@@ -307,7 +308,12 @@ def run_ablation(
     raw_results: dict[tuple[AgentMode, str], dict[str, Any]] = {}
 
     def _worker(mode: AgentMode, golden: dict[str, Any]) -> tuple[AgentMode, str, dict[str, Any]]:
-        agent = CloudPricingAgent(corpus="cloud_pricing", settings=settings, retriever=retriever)
+        agent = CloudPricingAgent(
+            corpus="cloud_pricing",
+            settings=settings,
+            retriever=retriever,
+            current_date=DEFAULT_CURRENT_DATE,
+        )
         res: AgentRunResult = agent.run(golden["question"], mode=mode, top_k=top_k)
         grade: CaseGrade = grade_public_case(golden, res)
         record = {
