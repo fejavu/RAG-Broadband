@@ -153,7 +153,8 @@ jobs:
 
           OLD_HEAD="$(git rev-parse HEAD)"
           # Fast-forward only: never create a merge commit on the production checkout.
-          git pull --ff-only origin main
+          # bash -s reads this script from stdin; keep child commands from consuming it.
+          git pull --ff-only origin main </dev/null
           NEW_HEAD="$(git rev-parse HEAD)"
           echo "Updated ${OLD_HEAD} -> ${NEW_HEAD}"
 
@@ -184,16 +185,18 @@ jobs:
           fi
           mkdir -p runtime_data
 
-          docker compose up -d --build
+          docker compose up -d --build </dev/null
 
           echo "Waiting for containers to become healthy..."
           sleep 8
-          docker compose ps
+          docker compose ps </dev/null
 
           healthy=0
           attempt=1
           while [ "${attempt}" -le 12 ]; do
-            if docker compose exec -T web python -c "import json, urllib.request, sys; data = json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)); sys.exit(0 if data.get('status') == 'ok' else 1)"; then
+            # -T disables a TTY but still attaches stdin. Without </dev/null,
+            # compose exec would swallow the rest of this bash -s script.
+            if docker compose exec -T web python -c "import json, urllib.request, sys; data = json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)); sys.exit(0 if data.get('status') == 'ok' else 1)" </dev/null; then
               echo "Health check passed on attempt ${attempt}"
               healthy=1
               break
@@ -203,22 +206,22 @@ jobs:
             sleep 5
           done
 
-          docker compose ps
+          docker compose ps </dev/null
 
           if [ "${healthy}" -ne 1 ]; then
             echo "ERROR: web container /api/health did not become healthy"
-            docker compose logs --tail=80 web || true
+            docker compose logs --tail=80 web </dev/null || true
             exit 1
           fi
 
-          running_services="$(docker compose ps --status running --services || true)"
+          running_services="$(docker compose ps --status running --services </dev/null || true)"
           echo "${running_services}"
           echo "${running_services}" | grep -qx web
           echo "${running_services}" | grep -qx caddy
 
           # Drop untagged leftover layers from --build so the 20GB boot disk does not fill up.
           # Named images still in use by running containers are kept.
-          docker image prune -f
+          docker image prune -f </dev/null
           REMOTE
 
       - name: Remove deploy key from the runner
