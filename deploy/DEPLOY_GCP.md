@@ -47,3 +47,21 @@ PYTHONPATH=/opt/frontierbrief/src /opt/frontierbrief/.venv/bin/python -m ragbot.
    - **通过**：原子写入 `models.json` → 立即重建 `chunks.json` 与 `bm25.json` → 自动重启 `web` 容器热更新 → 推送变动摘要给 Grok Bot 供你事后抽检；
    - **熔断拦截**：绝不写入 `models.json`、绝不重启 `web`，立即推送 `price_anomaly_alert` 告警给 Grok Bot。
 4. 若需切回严格人工审核 PR 模式，去掉 `systemd` 参数 `--apply-json` 并配置 `GITHUB_REPO` / `GITHUB_TOKEN` 调用 `create_github_pr` 即可。
+
+## 7. 启用 GitHub Actions 自动部署（SSH + Docker Compose）
+前提：已按上文完成首次克隆、`.env` 填写与 `docker compose up -d --build`。自动部署只更新 `/opt/frontierbrief` 上的 `main`，**不会覆盖** `.env` 或 `runtime_data/`。
+
+1. **在 GCE 上生成专用 ed25519 部署密钥**（用实际登录用户执行，例如 `ubuntu`）：
+```bash
+ssh-keygen -t ed25519 -C "github-actions-frontierbrief-deploy" -f ~/.ssh/frontierbrief_gha_deploy -N ""
+cat ~/.ssh/frontierbrief_gha_deploy.pub >> ~/.ssh/authorized_keys
+chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys ~/.ssh/frontierbrief_gha_deploy
+# 确认该用户可无密码执行 docker compose（通常已加入 docker 组）
+docker compose version
+```
+2. **配置 GitHub Repository Secrets**（Settings → Secrets and variables → Actions）：
+   - 必填：`GCE_HOST`（VM 外网 IP 或域名）、`GCE_USER`（SSH 用户）、`GCE_SSH_KEY`（`~/.ssh/frontierbrief_gha_deploy` 私钥全文，含 BEGIN/END 行）。
+   - 可选：`GCE_PORT`（默认 `22`）、`GCE_DEPLOY_PATH`（默认 `/opt/frontierbrief`）。
+3. 之后每次 **push / merge 到 `main`** 都会触发 `.github/workflows/deploy.yml`：SSH 登录 GCE → 安全更新代码 → `docker compose up -d --build` → 在 `web` 容器内请求 `/api/health` → `docker image prune -f`。并发合并会按 `deploy-gce` 队列依次部署。
+4. **手动触发**：GitHub 仓库页打开 **Actions → Deploy GCE Docker Compose → Run workflow**（`workflow_dispatch`）。
+5. 每日采集器若已就地改写受版本控制的 `models.json` / `chunks.json` / `bm25.json`：当本次 `main` 提交**没有**改这些文件时，部署会保留服务器上更新鲜的采集结果；若提交**有意改了**这些文件，则以 Git 中的版本为准。

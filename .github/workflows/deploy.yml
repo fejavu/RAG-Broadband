@@ -1,0 +1,226 @@
+name: Deploy GCE Docker Compose
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Serialize production deploys so overlapping merges to main apply one after another.
+# cancel-in-progress is false: a running deploy is never aborted mid-update.
+concurrency:
+  group: deploy-gce
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: SSH deploy to GCE
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate required secrets
+        env:
+          GCE_HOST: ${{ secrets.GCE_HOST }}
+          GCE_USER: ${{ secrets.GCE_USER }}
+          GCE_SSH_KEY: ${{ secrets.GCE_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in GCE_HOST GCE_USER GCE_SSH_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Required GitHub secret ${name} is not set."
+              missing=1
+            fi
+          done
+          exit "${missing}"
+
+      - name: Deploy over SSH
+        env:
+          GCE_HOST: ${{ secrets.GCE_HOST }}
+          GCE_USER: ${{ secrets.GCE_USER }}
+          GCE_SSH_KEY: ${{ secrets.GCE_SSH_KEY }}
+          GCE_PORT: ${{ secrets.GCE_PORT }}
+          GCE_DEPLOY_PATH: ${{ secrets.GCE_DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+
+          SSH_PORT="${GCE_PORT:-22}"
+          DEPLOY_PATH="${GCE_DEPLOY_PATH:-/opt/frontierbrief}"
+
+          install -m 700 -d "${HOME}/.ssh"
+          # Write the private key from the secret; a trailing newline keeps OpenSSH happy.
+          printf '%s\n' "${GCE_SSH_KEY}" > "${HOME}/.ssh/gce_deploy_key"
+          chmod 600 "${HOME}/.ssh/gce_deploy_key"
+
+          # Pin the host key for this run (native ssh, no third-party action).
+          ssh-keyscan -p "${SSH_PORT}" -T 15 -H "${GCE_HOST}" >> "${HOME}/.ssh/known_hosts"
+          chmod 644 "${HOME}/.ssh/known_hosts"
+
+          SSH_OPTS=(
+            -i "${HOME}/.ssh/gce_deploy_key"
+            -p "${SSH_PORT}"
+            -o IdentitiesOnly=yes
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="${HOME}/.ssh/known_hosts"
+          )
+
+          # Remote script is single-quoted so the runner does not expand remote variables.
+          # DEPLOY_PATH is passed as $1 after a local allow-list check.
+          case "${DEPLOY_PATH}" in
+            *[!A-Za-z0-9._/-]* | "")
+              echo "::error::GCE_DEPLOY_PATH contains unsupported characters: ${DEPLOY_PATH}"
+              exit 1
+              ;;
+          esac
+
+          ssh "${SSH_OPTS[@]}" "${GCE_USER}@${GCE_HOST}" bash -s -- "${DEPLOY_PATH}" <<'REMOTE'
+          set -euo pipefail
+
+          DEPLOY_PATH="${1:?deploy path is required}"
+          cd "${DEPLOY_PATH}"
+
+          if [ ! -d .git ]; then
+            echo "ERROR: ${DEPLOY_PATH} is not a git checkout. Clone the repo there before enabling auto-deploy."
+            exit 1
+          fi
+
+          current_branch="$(git rev-parse --abbrev-ref HEAD)"
+          if [ "${current_branch}" != "main" ]; then
+            echo "ERROR: ${DEPLOY_PATH} is on branch '${current_branch}', expected 'main'."
+            exit 1
+          fi
+
+          # Tracked files rewritten in place by the daily systemd collector
+          # (deploy/systemd/frontierbrief-collector.service --apply-json):
+          #   data/public/cloud_pricing/models.json
+          #   data/public/cloud_pricing/derived/chunks.json
+          #   data/public/cloud_pricing/index/bm25.json
+          # collector_snapshots/ is gitignored, so git never touches it.
+          COLLECTOR_FILES=(
+            "data/public/cloud_pricing/models.json"
+            "data/public/cloud_pricing/derived/chunks.json"
+            "data/public/cloud_pricing/index/bm25.json"
+          )
+
+          is_collector_file() {
+            local candidate="$1"
+            local tracked
+            for tracked in "${COLLECTOR_FILES[@]}"; do
+              if [ "${candidate}" = "${tracked}" ]; then
+                return 0
+              fi
+            done
+            return 1
+          }
+
+          # Never run git clean / git reset --hard / git checkout -f.
+          # .env and runtime_data/ are gitignored and must survive every deploy.
+          # collector_snapshots/, .venv/, and other local runtime files stay too.
+
+          # Refuse unexpected dirty tracked files so a pull cannot silently drop
+          # operator edits. Collector pricing files are handled below.
+          unexpected=0
+          while IFS= read -r dirty_path; do
+            [ -z "${dirty_path}" ] && continue
+            if ! is_collector_file "${dirty_path}"; then
+              echo "ERROR: unexpected local modification to tracked file: ${dirty_path}"
+              unexpected=1
+            fi
+          done < <({ git diff --name-only HEAD; git diff --cached --name-only; } | sort -u)
+          if [ "${unexpected}" -ne 0 ]; then
+            echo "ERROR: resolve unexpected local changes on GCE before deploying."
+            exit 1
+          fi
+
+          BACKUP_DIR="$(mktemp -d)"
+          trap 'rm -rf "${BACKUP_DIR}"' EXIT
+
+          DIRTY_COLLECTOR=()
+          for pricing_file in "${COLLECTOR_FILES[@]}"; do
+            if ! git diff --quiet HEAD -- "${pricing_file}"; then
+              mkdir -p "${BACKUP_DIR}/$(dirname "${pricing_file}")"
+              cp -a "${pricing_file}" "${BACKUP_DIR}/${pricing_file}"
+              DIRTY_COLLECTOR+=("${pricing_file}")
+              # Restore HEAD so git pull --ff-only cannot fail on local collector diffs.
+              git checkout HEAD -- "${pricing_file}"
+              echo "Stashed local collector update for ${pricing_file}"
+            fi
+          done
+
+          OLD_HEAD="$(git rev-parse HEAD)"
+          # Fast-forward only: never create a merge commit on the production checkout.
+          git pull --ff-only origin main
+          NEW_HEAD="$(git rev-parse HEAD)"
+          echo "Updated ${OLD_HEAD} -> ${NEW_HEAD}"
+
+          # Collector-file restore policy (exact behavior):
+          # 1. If the daily collector dirtied a tracked pricing file AND the incoming
+          #    main commits did NOT change that same path, copy the local collector
+          #    version back. This keeps fresher on-box prices/indexes and avoids
+          #    clobbering them with an unrelated code deploy.
+          # 2. If the incoming main commits DID change that path, keep the newly
+          #    pulled committed file and discard the local collector copy. The
+          #    merge is treated as an intentional pricing-data update from git.
+          # 3. If a pricing file was clean before the pull, leave the pulled tree as-is.
+          # 4. .env and runtime_data/ are never written, moved, or deleted.
+          if [ "${#DIRTY_COLLECTOR[@]}" -gt 0 ]; then
+            for pricing_file in "${DIRTY_COLLECTOR[@]}"; do
+              if git diff --quiet "${OLD_HEAD}" "${NEW_HEAD}" -- "${pricing_file}"; then
+                cp -a "${BACKUP_DIR}/${pricing_file}" "${pricing_file}"
+                echo "Preserved local collector data: ${pricing_file} (incoming main did not change this file)"
+              else
+                echo "Incoming main changed ${pricing_file}; using the committed version"
+              fi
+            done
+          fi
+
+          if [ ! -f .env ]; then
+            echo "ERROR: .env is missing in ${DEPLOY_PATH}. Auto-deploy never creates or overwrites .env."
+            exit 1
+          fi
+          mkdir -p runtime_data
+
+          docker compose up -d --build
+
+          echo "Waiting for containers to become healthy..."
+          sleep 8
+          docker compose ps
+
+          healthy=0
+          attempt=1
+          while [ "${attempt}" -le 12 ]; do
+            if docker compose exec -T web python -c "import json, urllib.request, sys; data = json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)); sys.exit(0 if data.get('status') == 'ok' else 1)"; then
+              echo "Health check passed on attempt ${attempt}"
+              healthy=1
+              break
+            fi
+            echo "Health check attempt ${attempt} failed; retrying..."
+            attempt=$((attempt + 1))
+            sleep 5
+          done
+
+          docker compose ps
+
+          if [ "${healthy}" -ne 1 ]; then
+            echo "ERROR: web container /api/health did not become healthy"
+            docker compose logs --tail=80 web || true
+            exit 1
+          fi
+
+          running_services="$(docker compose ps --status running --services || true)"
+          echo "${running_services}"
+          echo "${running_services}" | grep -qx web
+          echo "${running_services}" | grep -qx caddy
+
+          # Drop untagged leftover layers from --build so the 20GB boot disk does not fill up.
+          # Named images still in use by running containers are kept.
+          docker image prune -f
+          REMOTE
+
+      - name: Remove deploy key from the runner
+        if: always()
+        run: rm -f "${HOME}/.ssh/gce_deploy_key"
